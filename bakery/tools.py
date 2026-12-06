@@ -43,6 +43,26 @@ def _aed(x: float) -> float:
     return round(x, 2)
 
 
+def _join_notes(*parts: Optional[str]) -> Optional[str]:
+    joined = "; ".join(p for p in parts if p)
+    return joined or None
+
+
+FEE_TBC = "confirmed by the team after the order (it depends on the district)"
+
+
+def _delivery_fee(subtotal: float, fulfilment: str, custom: bool = False) -> Optional[float]:
+    """Delivery fee in AED; None when the bakery hasn't published it (the team confirms it)."""
+    r = C.DELIVERY_RULES
+    if fulfilment == "pickup":
+        return 0
+    if custom and r.get("custom_order_fee") is not None:
+        return r["custom_order_fee"]
+    if subtotal >= r["free_over"]:
+        return 0
+    return r.get("fee")
+
+
 def _parse_local(ts: str) -> datetime:
     try:
         dt = datetime.fromisoformat(ts.strip())
@@ -81,6 +101,12 @@ class LineItem(_Strict):
 
 class CheckAreaInput(_Strict):
     area: str = Field(min_length=2)
+    emirate: Optional[str] = None
+
+
+class FindDesignsInput(_Strict):
+    query: str = Field(min_length=2)
+    theme: Optional[str] = None
 
 
 class PriceItemsInput(_Strict):
@@ -91,6 +117,7 @@ class PriceItemsInput(_Strict):
 class CustomSpec(_Strict):
     product: Literal["cake", "pie"]
     # cake
+    design_id: Optional[str] = None
     weight_kg: Optional[float] = None
     tiers: Optional[int] = 1
     flavor: Optional[str] = None
@@ -112,6 +139,7 @@ class _OrderBase(_Strict):
     phone: str
     fulfilment: Literal["delivery", "pickup"]
     area: Optional[str] = None
+    emirate: Optional[str] = None
     address: Optional[str] = None
     branch_id: Optional[str] = None
     payment_method: Literal["cash_on_delivery", "card_on_delivery", "payment_link"]
@@ -167,6 +195,7 @@ _CUSTOM_SPEC_SCHEMA = {
     "type": "object",
     "properties": {
         "product": {"type": "string", "enum": ["cake", "pie"]},
+        "design_id": {"type": "string", "description": "Cake only, when the bakery sells catalogue designs: the design_id from find_cake_designs. Omit for the caller's own design."},
         "weight_kg": {"type": "number", "description": "Cake only. Total weight in kg (about 8 servings per kg)."},
         "tiers": {"type": "integer", "enum": [1, 2, 3], "description": "Cake only."},
         "flavor": {"type": "string", "description": "Cake only. One of the custom cake flavors."},
@@ -190,6 +219,7 @@ _ORDER_COMMON = {
     "phone": {"type": "string", "description": "Caller's UAE phone number as they said it."},
     "fulfilment": {"type": "string", "enum": ["delivery", "pickup"]},
     "area": {"type": "string", "description": "Delivery only. Area name, as accepted by check_delivery_area."},
+    "emirate": {"type": "string", "description": "Delivery only. The emirate, as confirmed by check_delivery_area."},
     "address": {"type": "string", "description": "Delivery only. Building/villa, flat number, street and a landmark."},
     "branch_id": {"type": "string", "description": "Pickup only. Branch id from the system prompt."},
     "payment_method": {"type": "string", "enum": C.PAYMENT_METHODS},
@@ -203,7 +233,10 @@ TOOL_DEFINITIONS: list[dict] = [
         "description": "Check whether we deliver to an area and which branch serves it. Call this as soon as the caller says where they are, before quoting delivery times.",
         "input_schema": {
             "type": "object",
-            "properties": {"area": {"type": "string", "description": "Area or neighbourhood name, preferably in English (e.g. 'JLT', 'Al Nahda Sharjah')."}},
+            "properties": {
+                "area": {"type": "string", "description": "Area or neighbourhood name, preferably in English (e.g. 'JLT', 'Al Nahda')."},
+                "emirate": {"type": "string", "description": "Emirate, if known (e.g. 'Dubai', 'Sharjah'). Helps when a district name exists in several emirates."},
+            },
             "required": ["area"],
             "additionalProperties": False,
         },
@@ -222,6 +255,19 @@ TOOL_DEFINITIONS: list[dict] = [
         "name": "quote_custom_order",
         "description": "Price a custom cake or custom pie and get its earliest possible ready time and deposit. Call it once you know the main choices; call it again when they change.",
         "input_schema": _CUSTOM_SPEC_SCHEMA,
+    },
+    {
+        "name": "find_cake_designs",
+        "description": "Search the bakery's catalogue of custom cake designs by what the caller describes (theme, character, occasion, colours). Returns design ids with prices for the base weight. Only for bakeries with a design catalogue.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Words in English, e.g. 'unicorn pink', 'football', 'baby shower boy', 'graduation'."},
+                "theme": {"type": "string", "description": "Optional theme name from the list in the system prompt."},
+            },
+            "required": ["query"],
+            "additionalProperties": False,
+        },
     },
     {
         "name": "place_order",
@@ -289,6 +335,7 @@ class Toolbox:
             "check_delivery_area": (CheckAreaInput, self.check_delivery_area),
             "price_items": (PriceItemsInput, self.price_items),
             "quote_custom_order": (CustomSpec, self.quote_custom_order),
+            "find_cake_designs": (FindDesignsInput, self.find_cake_designs),
             "place_order": (PlaceOrderInput, self.place_order),
             "place_custom_order": (PlaceCustomOrderInput, self.place_custom_order),
             "lookup_orders": (LookupInput, self.lookup_orders),
@@ -311,27 +358,31 @@ class Toolbox:
 
     # ---- area & pricing
     def check_delivery_area(self, a: CheckAreaInput) -> dict:
-        match = C.find_area(a.area)
+        match = C.find_area(a.area, a.emirate)
         if not match:
             return {
                 "served": False,
-                "message": "We don't deliver there. Offer pickup from a branch, or ask for a nearby area name.",
-                "branches": {bid: f"{b['name']}, {b['emirate']}" for bid, b in C.BRANCHES.items()},
+                "message": "Area not found. Ask for the district name and emirate again, or offer pickup from a branch.",
+                "pickup_branches": {bid: f"{b['name']}, {b['emirate']}" for bid, b in C.BRANCHES.items() if b.get("pickup", True)},
             }
         key, info = match
         branch = C.BRANCHES[info["branch"]]
         r = C.DELIVERY_RULES
-        return {
+        eta = info.get("eta_min")
+        out = {
             "served": True,
             "area": key,
+            "emirate": info.get("emirate"),
             "branch_id": info["branch"],
             "branch_name": branch["name"],
-            "asap_eta_minutes": f"{info['eta_min']}-{info['eta_min'] + 15}",
-            "delivery_fee": r["fee"],
+            "same_day_asap": f"about {eta}-{eta + 15} minutes" if eta else "not available here: schedule the delivery",
+            "delivery_fee": r["fee"] if r.get("fee") is not None else FEE_TBC,
             "free_delivery_from": r["free_over"],
             "minimum_order": r["min_order"],
-            "custom_order_delivery_fee": r["custom_order_fee"],
         }
+        if r.get("custom_order_fee") is not None:
+            out["custom_order_delivery_fee"] = r["custom_order_fee"]
+        return out
 
     def _price_lines(self, items: List[LineItem]) -> tuple[list[dict], float]:
         lines, subtotal = [], 0.0
@@ -342,27 +393,111 @@ class Toolbox:
             m = C.MENU[i.item_id]
             total = m["price"] * i.quantity
             subtotal += total
-            lines.append({"item_id": i.item_id, "name": m["en"], "name_ar": m["ar"], "quantity": i.quantity,
+            lines.append({"item_id": i.item_id, "name": m["en"], "name_ar": m.get("ar"), "quantity": i.quantity,
                           "unit_price": m["price"], "line_total": _aed(total)})
         return lines, _aed(subtotal)
 
     def price_items(self, a: PriceItemsInput) -> dict:
         lines, subtotal = self._price_lines(a.items)
         r = C.DELIVERY_RULES
-        fee = 0 if a.fulfilment == "pickup" or subtotal >= r["free_over"] else r["fee"]
-        out = {"lines": lines, "subtotal": subtotal, "delivery_fee": fee, "total": _aed(subtotal + fee),
-               "currency": C.CURRENCY}
+        fee = _delivery_fee(subtotal, a.fulfilment)
+        out = {"lines": lines, "subtotal": subtotal, "currency": C.CURRENCY}
+        if fee is None:
+            out.update(delivery_fee=FEE_TBC, total_before_delivery=subtotal)
+        else:
+            out.update(delivery_fee=fee, total=_aed(subtotal + fee))
         if a.fulfilment == "delivery" and subtotal < r["min_order"]:
             out["below_minimum"] = f"Delivery needs at least {r['min_order']} AED of items; short by {_aed(r['min_order'] - subtotal)} AED."
-        elif a.fulfilment == "delivery" and fee:
+        elif a.fulfilment == "delivery" and fee != 0:
             out["free_delivery_hint"] = f"Add {_aed(r['free_over'] - subtotal)} AED more for free delivery."
         return out
 
     def quote_custom_order(self, s: CustomSpec) -> dict:
         return self._quote(s)
 
+    def find_cake_designs(self, a: FindDesignsInput) -> dict:
+        if not C.DESIGN_CAKES:
+            raise ToolError("There is no design catalogue. Take the caller's design description in design_notes.")
+        words = [w for w in re.findall(r"[a-z0-9]+", a.query.lower()) if len(w) > 1 and w not in {"cake", "cakes", "design"}]
+        theme = (a.theme or "").lower()
+        scored = []
+        for did, d in C.DESIGN_CAKES.items():
+            themes = " ".join(d.get("themes", [])).lower()
+            if theme and theme not in themes:
+                continue
+            text = f"{d['name']} {themes} {d.get('desc') or ''}".lower()
+            squashed = text.replace(" ", "")
+            score = sum(2 if w in text else 1 if w in squashed else 0 for w in words)
+            if score or (theme and not words):
+                scored.append((score, d.get("price_1_5kg") is not None, did, d))
+        scored.sort(key=lambda x: (-x[0], not x[1], x[2]))
+        if not scored:
+            all_themes = sorted({t for d in C.DESIGN_CAKES.values() for t in d.get("themes", [])})
+            return {"found": 0, "themes": all_themes,
+                    "message": "No matching design. Offer a theme from the list, or take the caller's own design (photo on WhatsApp) as a quote request."}
+        return {"found": len(scored), "designs": [
+            {"design_id": did, "name": d["name"], "themes": d.get("themes", []),
+             "price_for_1_5kg": d.get("price_1_5kg") or "on request (team quotes)",
+             "per_extra_half_kg": d.get("extra_per_half_kg"), **({"desc": d["desc"]} if d.get("desc") else {})}
+            for _, _, did, d in scored[:8]]}
+
+    def _quote_design(self, s: CustomSpec) -> dict:
+        cfg = C.CUSTOM_CAKE
+        if s.weight_kg is None:
+            raise ToolError(f"Still need: weight_kg (from {cfg['min_kg']} kg, about {cfg['servings_per_kg']} servings per kg).")
+        step = cfg["step_kg"]
+        kg = round(math.ceil(s.weight_kg / step - 1e-9) * step, 2)
+        if kg < cfg["min_kg"]:
+            raise ToolError(f"Custom cakes start at {cfg['min_kg']} kg (about {int(cfg['min_kg'] * cfg['servings_per_kg'])} servings). "
+                            "For a smaller cake suggest a ready-made one from the menu.")
+        if kg > cfg["max_kg"]:
+            raise ToolError("Very large cakes are handled by the events team: use request_callback.")
+        design = None
+        if s.design_id:
+            design = C.DESIGN_CAKES.get(s.design_id)
+            if not design:
+                raise ToolError("Unknown design_id. Use find_cake_designs to get one.")
+        price, note, breakdown = None, None, []
+        base_kg = cfg["min_kg"]
+        if design and design.get("price_1_5kg"):
+            steps = round((kg - base_kg) / step)
+            if steps == 0:
+                price = design["price_1_5kg"]
+                breakdown.append(f"{design['name']}, {base_kg} kg: {price}")
+            elif design.get("extra_per_half_kg"):
+                price = design["price_1_5kg"] + design["extra_per_half_kg"] * steps
+                breakdown += [f"{design['name']}, {base_kg} kg: {design['price_1_5kg']}",
+                              f"+{steps} x 0.5 kg at {design['extra_per_half_kg']}"]
+            else:
+                note = f"Listed price is {design['price_1_5kg']} AED for {base_kg} kg; the team confirms the price for {kg} kg."
+        else:
+            note = "This design is priced by the team: they send the price and the deposit link after the call."
+        extras = [x for x, on in (("eggless", s.eggless), ("sugar-free", s.sugar_free)) if on]
+        if extras:
+            note = ((note or "") + f" Requested {', '.join(extras)}: the team confirms availability and any price change.").strip()
+        earliest = _next_window_slot(self.now() + timedelta(hours=cfg["lead_h"]))
+        out = {
+            "product": "cake", "design_id": s.design_id, "design_name": design["name"] if design else "caller's own design",
+            "weight_kg": kg, "servings": int(kg * cfg["servings_per_kg"]),
+            "price": _aed(price) if price is not None else None,
+            "quote_required": price is None,
+            "deposit": _aed(price * C.DEPOSIT_RATE) if price is not None else None,
+            "breakdown": breakdown,
+            "lead_time_hours": cfg["lead_h"],
+            "earliest_ready_at": earliest.strftime("%Y-%m-%dT%H:%M"),
+            "earliest_ready_spoken": earliest.strftime("%A %d %B, %H:%M"),
+            "currency": C.CURRENCY,
+        }
+        if note:
+            out["price_note"] = note
+        return out
+
     def _quote(self, s: CustomSpec) -> dict:
         breakdown: list[str] = []
+        if s.product == "cake" and C.CUSTOM_CAKE.get("mode") == "designs":
+            return self._quote_design(s)
+        if s.product == "pie" and not C.CUSTOM_PIE:
+            raise ToolError("We don't make custom pies. Suggest pies or pastries from the menu, or a custom cake.")
         if s.product == "cake":
             cfg = C.CUSTOM_CAKE
             missing = [f for f in ("weight_kg", "flavor") if getattr(s, f) in (None, "")]
@@ -439,22 +574,24 @@ class Toolbox:
             "earliest_ready_at": earliest.strftime("%Y-%m-%dT%H:%M"),
             "earliest_ready_spoken": earliest.strftime("%A %d %B, %H:%M"),
             "currency": C.CURRENCY,
-            "delivery_fee_if_delivered": C.DELIVERY_RULES["custom_order_fee"],
+            "delivery_fee_if_delivered": C.DELIVERY_RULES["custom_order_fee"]
+            if C.DELIVERY_RULES.get("custom_order_fee") is not None else FEE_TBC,
         }
 
     # ---- placing orders
     def _location(self, a: _OrderBase) -> tuple[str, Optional[str], Optional[int]]:
         if a.fulfilment == "pickup":
-            if a.branch_id not in C.BRANCHES:
-                raise ToolError(f"For pickup choose a branch_id: {', '.join(C.BRANCHES)}.")
+            shops = [bid for bid, b in C.BRANCHES.items() if b.get("pickup", True)]
+            if a.branch_id not in shops:
+                raise ToolError(f"For pickup choose one of these branch_ids: {', '.join(shops)}.")
             return a.branch_id, None, None
         if not a.area or not a.address:
             raise ToolError("Delivery needs both the area and the full address (building, flat, street, landmark).")
-        match = C.find_area(a.area)
+        match = C.find_area(a.area, a.emirate)
         if not match:
             raise ToolError(f"We don't deliver to '{a.area}'. Offer pickup instead.")
         key, info = match
-        return info["branch"], key, info["eta_min"]
+        return info["branch"], key, info.get("eta_min")
 
     def _check_time(self, dt: datetime, earliest: datetime) -> None:
         now = self.now()
@@ -473,7 +610,7 @@ class Toolbox:
         r = C.DELIVERY_RULES
         if a.fulfilment == "delivery" and subtotal < r["min_order"]:
             raise ToolError(f"Delivery minimum is {r['min_order']} AED of items; this order is {subtotal} AED.")
-        fee = 0 if a.fulfilment == "pickup" or subtotal >= r["free_over"] else r["fee"]
+        fee = _delivery_fee(subtotal, a.fulfilment)
         now = self.now()
         if a.scheduled_for:
             when = _parse_local(a.scheduled_for)
@@ -483,19 +620,25 @@ class Toolbox:
         else:
             if not _within_window(now):
                 raise ToolError("We're outside delivery hours, so the order must be scheduled. Offer the next morning.")
+            if a.fulfilment == "delivery" and not eta:
+                raise ToolError("Same-day delivery isn't available in this area. Ask for a delivery date and time (scheduled_for).")
             scheduled = None
             eta_text = f"about {eta}-{eta + 15} minutes" if eta else "ready for pickup in about 20 minutes"
         order = self.db.create_order(
             kind="standard", fulfilment=a.fulfilment, branch_id=branch_id, customer_name=a.customer_name,
-            phone=phone, area=area, address=a.address, items=lines, subtotal=subtotal, delivery_fee=fee,
-            total=_aed(subtotal + fee), payment_method=a.payment_method, scheduled_for=scheduled,
-            notes=a.notes, language=self.language,
+            phone=phone, area=area, address=a.address, items=lines, subtotal=subtotal, delivery_fee=fee or 0,
+            total=_aed(subtotal + (fee or 0)), payment_method=a.payment_method, scheduled_for=scheduled,
+            notes=_join_notes(a.notes, "Delivery fee to be confirmed" if fee is None else None), language=self.language,
         )
-        return {
-            "order_code": order["code"], "total": order["total"], "delivery_fee": fee, "timing": eta_text,
-            "branch": C.BRANCHES[branch_id]["name"],
+        out = {
+            "order_code": order["code"], "timing": eta_text, "branch": C.BRANCHES[branch_id]["name"],
             "say": "Give the caller the order code letter by letter, the total and the timing.",
         }
+        if fee is None:
+            out.update(items_total=subtotal, delivery_fee=FEE_TBC)
+        else:
+            out.update(total=order["total"], delivery_fee=fee)
+        return out
 
     def place_custom_order(self, a: PlaceCustomOrderInput) -> dict:
         phone = normalize_uae_phone(a.phone)
@@ -504,23 +647,32 @@ class Toolbox:
         when = _parse_local(a.ready_at)
         earliest = datetime.fromisoformat(quote["earliest_ready_at"]).replace(tzinfo=DUBAI_TZ)
         self._check_time(when, earliest)
-        fee = C.DELIVERY_RULES["custom_order_fee"] if a.fulfilment == "delivery" else 0
-        total = _aed(quote["price"] + fee)
+        price = quote.get("price")
+        fee = _delivery_fee(price or 0, a.fulfilment, custom=True) if price is not None or a.fulfilment == "pickup" else None
+        total = _aed(price + (fee or 0)) if price is not None else 0
         order = self.db.create_order(
             kind="custom", fulfilment=a.fulfilment, branch_id=branch_id, customer_name=a.customer_name,
             phone=phone, area=area, address=a.address, custom={"spec": a.spec.model_dump(exclude_none=True), "quote": quote},
-            subtotal=quote["price"], delivery_fee=fee, total=total, deposit_due=quote["deposit"],
+            subtotal=price or 0, delivery_fee=fee or 0, total=total, deposit_due=quote.get("deposit") or 0,
             payment_method=a.payment_method, scheduled_for=when.strftime("%Y-%m-%dT%H:%M"),
-            notes=a.notes, language=self.language,
+            notes=_join_notes(a.notes, "PRICE TO BE QUOTED" if price is None else None,
+                              "Delivery fee to be confirmed" if fee is None and a.fulfilment == "delivery" else None),
+            language=self.language,
         )
         branch = C.BRANCHES[branch_id]
-        return {
-            "order_code": order["code"], "total": total, "deposit_due": quote["deposit"],
-            "ready_at": when.strftime("%A %d %B %H:%M"), "branch": branch["name"],
-            "deposit_link": f"SMS with payment link will be sent to {phone}",
-            "reference_photos_whatsapp": branch["whatsapp"],
-            "say": "Give the order code, the total, the deposit and that the SMS link confirms the order. Mention photos can be sent on WhatsApp.",
-        }
+        whatsapp = branch.get("whatsapp") or (C.BRANCHES.get(C.CENTRAL_BRANCH or "", {}).get("whatsapp"))
+        out = {"order_code": order["code"], "ready_at": when.strftime("%A %d %B %H:%M"), "branch": branch["name"],
+               **({"reference_photos_whatsapp": whatsapp} if whatsapp else {})}
+        if price is None:
+            out.update(status="quote request",
+                       say="Give the order code. Explain the team will send the price and the deposit link by SMS or WhatsApp, "
+                           "and the order is confirmed once the deposit is paid. Mention design photos can be sent on WhatsApp.")
+        else:
+            out.update(total=total, deposit_due=quote["deposit"], deposit_link=f"SMS with payment link will be sent to {phone}",
+                       say="Give the order code, the total, the deposit and that the SMS link confirms the order. Mention photos can be sent on WhatsApp.")
+            if fee is None:
+                out["delivery_fee"] = FEE_TBC
+        return out
 
     # ---- lookups & handoff
     def lookup_orders(self, a: LookupInput) -> dict:

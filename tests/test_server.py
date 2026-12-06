@@ -128,3 +128,9 @@ def test_speech_disabled_without_key(client):
 def test_russian_call(client):
     r = client.post("/api/calls", json={"language": "ru"}, headers=CODE)
     assert r.json()["language"] == "ru" and "Чем могу помочь" in r.json()["greeting"]
+
+
+def test_public_info_and_demo_notice(client, monkeypatch):
+    from bakery import catalog
+    monkeypatch.setattr(catalog, "DEMO_NOTICE", "Demo, not affiliated")
+    assert client.get("/api/public").json()["demo_notice"] == "Demo, not affiliated"

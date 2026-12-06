@@ -35,12 +35,16 @@ caller speech ──STT──▶ text ──▶ BakeryAgent (Claude + tools) ─
 
 | File | Role |
 |---|---|
-| `bakery/catalog.py` | **The business data**: branches, delivery areas, menu and prices, custom cake/pie rules, policies. *Sample data: replace it with the real chain's.* |
+| `bakery/catalog.py` | Loads the business data: `bakery/data/catalog.json` if present (currently **Katrina Sweets & Confectionery**, built from katrina.ae by `scripts/build_katrina_catalog.py`), else built-in sample data. Tests always use the sample (`tests/sample_catalog.py`). |
 | `bakery/prompts.py` | The system prompt (voice style, languages, rules), built from the catalog, plus greetings |
 | `bakery/tools.py` | The 7 tools the agent calls. All prices, fees, lead times and rules are computed here, never by the model |
 | `bakery/agent.py` | One agent per call: a streaming tool-use loop on the Claude API |
 | `bakery/db.py` | SQLite orders and callbacks |
 | `bakery/server.py` | FastAPI: call API (NDJSON streaming), staff API, the two pages |
+
+**Demo notice.** The catalog's `demo_notice` (or `BAKERY_DEMO_NOTICE`) shows a banner on the call page and makes the agent say it's a demo if a caller asks. Keep it while the page uses a real bakery's name without being its official channel.
+
+**Known gaps in the Katrina data:** the site publishes no delivery fees (the agent says the team confirms the fee) and no payment methods; per-district minimum orders are not used because they conflict with the FAQ.
 
 Design choices:
 

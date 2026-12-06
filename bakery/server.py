@@ -60,6 +60,11 @@ def call_page():
     return FileResponse(STATIC / "call.html")
 
 
+@app.get("/api/public")
+def public_info():
+    return {"bakery": C.BAKERY_NAME, "demo_notice": C.DEMO_NOTICE}
+
+
 @app.get("/healthz")
 def healthz():
     return {"ok": True}
