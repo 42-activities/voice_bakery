@@ -32,6 +32,37 @@ def short(text, n=90):
     return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
+SMALL = {"and", "with", "of", "in", "on", "the", "a", "for", "or"}
+KEEP_UPPER = {"BBQ", "UAE", "DIY", "XL", "XXL", "VIP"}
+
+
+def _word(w: str, first: bool) -> str:
+    if w.upper() in KEEP_UPPER:
+        return w.upper()
+    if not first and w.lower() in SMALL:
+        return w.lower()
+    return w[:1].upper() + w[1:].lower()
+
+
+def nice(raw: str) -> tuple[str, str | None]:
+    """'TOFFEE CREAM COOKIES | 300G' -> ('Toffee Cream Cookies', '300 g'): names a person would say."""
+    name, _, size = (" ".join(raw.split())).partition(" | ")
+    words = re.split(r"(\s+|-|\()", name)
+    out, first = [], True
+    for w in words:
+        if w and w.strip() and w not in "-(":
+            out.append(_word(w, first)); first = False
+        else:
+            out.append(w)
+    name = "".join(out)
+    name = re.sub(r"\((\d+)\s*X\s*(\d+)\s*Pcs\)", r"(\1 x \2 pcs)", name, flags=re.I)
+    name = re.sub(r"\((\d+)\s*Pcs?\)", lambda m: f"({m.group(1)} pc{'s' if m.group(1) != '1' else ''})", name, flags=re.I)
+    size = size.strip() or None
+    if size:
+        size = re.sub(r"(\d)\s*(KG|GR?|ML|L)\b", lambda m: f"{m.group(1)} {m.group(2).lower().rstrip('r') if m.group(2).upper() in ('G','GR') else m.group(2).lower()}", size, flags=re.I)
+    return name, size
+
+
 def main(src: str) -> None:
     d = json.loads(Path(src).read_text())
     used: set = set()
@@ -46,11 +77,12 @@ def main(src: str) -> None:
         for it in items:
             if it.get("price_aed") in (None, 0):
                 continue
+            name, size = nice(it["name"])
             menu[slug(it["name"], used)] = {
-                "en": " ".join(it["name"].split()),
+                "en": name,
                 "cat": cat,
                 "price": it["price_aed"],
-                **({"size": it["size"]} if it.get("size") else {}),
+                **({"size": size} if size else {}),
                 **({"desc": short(it.get("description"))} if it.get("description") else {}),
             }
 
@@ -71,7 +103,7 @@ def main(src: str) -> None:
             did = slug(it["name"], used)
             by_url[key] = did
             designs[did] = {
-                "name": " ".join(it["name"].split()),
+                "name": nice(it["name"])[0],
                 "themes": [] if theme == "Catalogue" else [theme],
                 "price_1_5kg": it.get("price_aed") or None,
                 "extra_per_half_kg": float(m.group(1).replace(",", ".")) if m else None,
