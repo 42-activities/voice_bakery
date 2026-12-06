@@ -1,0 +1,59 @@
+"""Neural text-to-speech through ElevenLabs, proxied by our server.
+
+The browser sends one sentence at a time; we stream back MP3 audio. The API key stays
+on the server. Without ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID the call page falls
+back to the browser's built-in voice.
+"""
+from __future__ import annotations
+
+import os
+from typing import Optional
+
+import httpx
+
+API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
+VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "")
+# Low-latency model for voice agents, 90+ languages (incl. Arabic, Hindi, Urdu).
+MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_v4_turbo")
+OUTPUT_FORMAT = os.environ.get("ELEVENLABS_OUTPUT_FORMAT", "mp3_44100_64")
+BASE_URL = os.environ.get("ELEVENLABS_BASE_URL", "https://api.elevenlabs.io")
+
+MAX_CHARS_PER_REQUEST = 500
+LANG_CODES = {"en": "en", "ar": "ar", "hi": "hi", "ur": "ur"}  # ISO 639-1
+
+_client = httpx.Client(timeout=httpx.Timeout(20.0, connect=5.0))
+
+
+def enabled() -> bool:
+    return bool(API_KEY and VOICE_ID)
+
+
+class TTSError(Exception):
+    pass
+
+
+def stream(text: str, lang: Optional[str] = None, previous_text: Optional[str] = None) -> httpx.Response:
+    """Start a streaming TTS request. The caller must close the returned response."""
+    body: dict = {
+        "text": text,
+        "model_id": MODEL,
+        # a little expressive variation without drifting; normal speed
+        "voice_settings": {"stability": 0.45, "similarity_boost": 0.75, "style": 0.0,
+                           "use_speaker_boost": True, "speed": 1.0},
+    }
+    if lang in LANG_CODES and not MODEL.startswith("eleven_multilingual"):
+        body["language_code"] = LANG_CODES[lang]
+    if previous_text:
+        body["previous_text"] = previous_text[-300:]  # smoother intonation across sentences
+    req = _client.build_request(
+        "POST", f"{BASE_URL}/v1/text-to-speech/{VOICE_ID}/stream",
+        params={"output_format": OUTPUT_FORMAT},
+        headers={"xi-api-key": API_KEY, "accept": "audio/mpeg"},
+        json=body,
+    )
+    resp = _client.send(req, stream=True)
+    if resp.status_code != 200:
+        detail = resp.read()[:300].decode("utf-8", "replace")
+        resp.close()
+        raise TTSError(f"ElevenLabs {resp.status_code}: {detail}")
+    return resp

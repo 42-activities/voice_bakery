@@ -34,6 +34,8 @@ TURNS_PER_CALL = _int_env("TURNS_PER_CALL", 40)
 DAILY_TURN_BUDGET = _int_env("DAILY_TURN_BUDGET", 1000)
 MAX_ACTIVE_CALLS = _int_env("MAX_ACTIVE_CALLS", 50)
 MAX_UTTERANCE_CHARS = _int_env("MAX_UTTERANCE_CHARS", 600)
+TTS_CHARS_PER_CALL = _int_env("TTS_CHARS_PER_CALL", 6000)
+TTS_DAILY_CHAR_BUDGET = _int_env("TTS_DAILY_CHAR_BUDGET", 100000)
 
 _basic = HTTPBasic(auto_error=False, realm="Bakery staff")
 
@@ -85,3 +87,26 @@ class SlidingWindow:
 calls_per_ip = SlidingWindow(CALLS_PER_IP_PER_HOUR, 3600)
 turns_per_ip = SlidingWindow(TURNS_PER_IP_PER_HOUR, 3600)
 daily_turns = SlidingWindow(DAILY_TURN_BUDGET, 86400)
+
+
+class Budget:
+    """At most `limit` units (e.g. characters) per `window` seconds for each key."""
+
+    def __init__(self, limit: int, window: float):
+        self.limit, self.window = limit, window
+        self._events: dict[str, deque] = defaultdict(deque)
+        self._lock = threading.Lock()
+
+    def take(self, key: str, amount: int) -> bool:
+        now = time.time()
+        with self._lock:
+            q = self._events[key]
+            while q and q[0][0] <= now - self.window:
+                q.popleft()
+            if sum(a for _, a in q) + amount > self.limit:
+                return False
+            q.append((now, amount))
+            return True
+
+
+daily_tts_chars = Budget(TTS_DAILY_CHAR_BUDGET, 86400)
