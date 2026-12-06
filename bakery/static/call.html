@@ -139,6 +139,24 @@ function pickVoice(lang) {
 // Sentences are queued and played in order; each one's audio is fetched as soon as it
 // arrives, so the next sentence is usually ready before the current one finishes.
 let neuralVoice = false, speechGen = 0, playing = false, currentAudio = null, lastSpoken = "";
+// Phones only let audio play without a tap on an element that already played during a tap,
+// so every sentence goes through this one element, unlocked by the "Start call" tap.
+const player = new Audio();
+player.setAttribute("playsinline", "");
+const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+function silentWavUrl() {
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + n, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true);
+  v.setUint16(34, 8, true); str(36, "data"); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+function unlockAudio() {  // must run synchronously inside a tap handler
+  try { player.src = silentWavUrl(); player.play().catch(() => {}); } catch (_) {}
+  try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (_) {}
+}
 const speechQueue = [];
 
 // The voice must not change mid-call: requests are limited to the one playing next plus one
@@ -174,9 +192,10 @@ function prefetch() {  // the item about to play, plus one ahead while nothing i
 const maxSpeechMs = (text) => 4000 + 150 * text.length;
 function playUrl(url, text) {
   return new Promise((resolve) => {
-    const a = new Audio(url); currentAudio = a;
+    const a = player; currentAudio = a;
+    a.src = url;
     let timer = setTimeout(done, maxSpeechMs(text));
-    function done() { clearTimeout(timer); a.onended = a.onerror = null; URL.revokeObjectURL(url); resolve(); }
+    function done() { clearTimeout(timer); a.onended = a.onerror = a.onloadedmetadata = null; URL.revokeObjectURL(url); resolve(); }
     a.onended = a.onerror = done;
     a.onloadedmetadata = () => { if (isFinite(a.duration)) { clearTimeout(timer); timer = setTimeout(done, a.duration * 1000 + 1500); } };
     a.play().catch(done);
@@ -237,13 +256,15 @@ function stopSpeaking() {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let micOn = true, recogActive = false, utter = "", liveBubble = null, commitTimer = null;
 
-function canListen() { return !!(SR && callId && micOn && !busy && (speaking === 0 || $("bargeIn").checked)); }
+let needTap = false, micWorked = false;  // iPhone Safari only starts the mic from a tap
+function canListen() { return !!(SR && callId && micOn && !needTap && !busy && (speaking === 0 || $("bargeIn").checked)); }
 
 function updateMicUi() {
   const m = $("mic");
-  m.classList.toggle("listening", !!(callId && micOn && recogActive));
+  m.classList.toggle("listening", !!(callId && micOn && (recogActive || (needTap && !busy && !speaking))));
   if (!callId) m.textContent = "🎙️ Microphone";
   else if (!micOn) m.textContent = "🔇 Muted – tap to unmute";
+  else if (needTap && !busy && !speaking) m.textContent = "🎙️ Tap to talk";
   else if (recogActive) m.textContent = "🎙️ Listening… (tap to mute)";
   else if (busy) m.textContent = "⏳ Thinking…";
   else if (speaking) m.textContent = "🔊 Speaking…";
@@ -254,11 +275,14 @@ function ensureListening() {
   if (!canListen() || recogActive) { updateMicUi(); return; }
   const r = new SR();
   r.lang = RECOG_LANG[$("autoLang").checked ? recogLang : $("lang").value];
-  r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  // Phones handle continuous recognition badly: listen one phrase at a time, restart after each.
+  r.continuous = !MOBILE; r.interimResults = true; r.maxAlternatives = 1;
+  r.onstart = () => { micWorked = true; };
   r.onresult = onResult;
   r.onerror = (e) => {
     if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-      micOn = false; setStatus("Microphone blocked – allow it in the address bar, or type below.");
+      if (micWorked) { needTap = true; setStatus("Tap the green button to talk."); }  // allowed, but only from a tap
+      else { micOn = false; setStatus("Microphone blocked – allow it in the browser settings, or type below."); }
     } else if (e.error === "network") setStatus("Speech recognition network problem – retrying…");
   };
   r.onend = () => {
@@ -323,6 +347,7 @@ setInterval(() => {
 
 // --- call lifecycle
 async function startCall() {
+  unlockAudio();
   localStorage.setItem("accessCode", $("code").value);
   const res = await fetch("/api/calls", { method: "POST", headers: { "Content-Type": "application/json", "X-Access-Code": $("code").value },
     body: JSON.stringify({ language: $("lang").value, caller_phone: $("callerId").value || null }) });
@@ -423,7 +448,9 @@ fetch("/api/public").then((r) => r.json()).then((p) => {
 }).catch(() => {});
 $("start").onclick = startCall;
 $("hangup").onclick = hangUp;
-$("mic").onclick = () => { micOn = !micOn; if (micOn) ensureListening(); else { stopListening(); utter = ""; } updateMicUi(); };
+$("mic").onclick = () => {
+  if (needTap && micOn) { needTap = false; setStatus(""); stopSpeaking(); ensureListening(); return; }  // tap-to-talk
+  micOn = !micOn; if (micOn) ensureListening(); else { stopListening(); utter = ""; } updateMicUi(); };
 $("typeForm").onsubmit = (e) => { e.preventDefault(); const t = $("typed").value.trim(); if (t) { $("typed").value = ""; stopSpeaking(); sendTurn(t); } };
 $("lang").onchange = () => { recogLang = $("lang").value; };
 speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
