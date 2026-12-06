@@ -127,7 +127,7 @@ function detectLang(text) {
   return "en";
 }
 function pickVoice(lang) {
-  const voices = speechSynthesis.getVoices();
+  const voices = speechSynthesis.getVoices().slice().sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0));
   for (const tag of TTS_LANG[lang]) {
     const v = voices.find((v) => v.lang.toLowerCase().startsWith(tag.toLowerCase()));
     if (v) return v;
@@ -149,7 +149,7 @@ async function fetchSpeech(text, lang, previous) {
     if (!neuralVoice || !callId) return null;
     try {
       const r = await fetch("/api/calls/" + callId + "/speech", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, lang, previous_text: previous || null }) });
+        body: JSON.stringify({ text, lang, previous_text: previous || null }), signal: AbortSignal.timeout(15000) });
       if (r.ok) return URL.createObjectURL(await r.blob());
       if (r.status === 429 || r.status === 404 || r.status === 503) {
         const reason = (await r.json().catch(() => ({}))).detail || r.status;
@@ -169,19 +169,28 @@ function loadSpeech(item) {
 function prefetch() {  // the item about to play, plus one ahead while nothing is playing
   speechQueue.slice(0, playing ? 1 : 2).forEach(loadSpeech);
 }
-function playUrl(url) {
+// Each sentence must finish, one way or another: browsers sometimes never fire "ended",
+// and a stuck sentence would leave the agent silent and the mic off.
+const maxSpeechMs = (text) => 4000 + 150 * text.length;
+function playUrl(url, text) {
   return new Promise((resolve) => {
     const a = new Audio(url); currentAudio = a;
-    a.onended = a.onerror = () => { URL.revokeObjectURL(url); resolve(); };
-    a.play().catch(() => resolve());
+    let timer = setTimeout(done, maxSpeechMs(text));
+    function done() { clearTimeout(timer); a.onended = a.onerror = null; URL.revokeObjectURL(url); resolve(); }
+    a.onended = a.onerror = done;
+    a.onloadedmetadata = () => { if (isFinite(a.duration)) { clearTimeout(timer); timer = setTimeout(done, a.duration * 1000 + 1500); } };
+    a.play().catch(done);
   });
 }
+let currentUtterance = null;  // keep a reference: Chrome drops events of garbage-collected utterances
 function browserSay(text, lang) {
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(text); currentUtterance = u;
     const v = pickVoice(lang);
     if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = TTS_LANG[lang][0]; }
-    u.rate = 1.03; u.onend = u.onerror = () => resolve();
+    const timer = setTimeout(() => { speechSynthesis.cancel(); finish(); }, maxSpeechMs(text));
+    function finish() { clearTimeout(timer); u.onend = u.onerror = null; if (currentUtterance === u) currentUtterance = null; resolve(); }
+    u.rate = 1.03; u.onend = u.onerror = finish;
     speechSynthesis.speak(u);
   });
 }
@@ -193,7 +202,7 @@ async function pumpSpeech() {
   loadSpeech(item); prefetch();
   const url = await item.audio;
   if (gen === speechGen) {
-    if (url) await playUrl(url);
+    if (url) await playUrl(url, item.text);
     else {
       if (neuralVoice) { neuralVoice = false; debugMsg("Natural voice failed repeatedly; using the browser voice for the rest of the call."); }
       await browserSay(item.text, item.lang);
@@ -300,6 +309,10 @@ function commitUtterance() {
 }
 
 function maybeListen() { setTimeout(ensureListening, 200); }
+// Safety net: if nothing is playing or queued but the counter says "speaking", reset it.
+setInterval(() => {
+  if (callId && speaking > 0 && !playing && !speechQueue.length) { speaking = 0; updateMicUi(); maybeListen(); }
+}, 3000);
 
 // --- call lifecycle
 async function startCall() {
