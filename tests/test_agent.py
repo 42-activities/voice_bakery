@@ -66,3 +66,9 @@ def test_refusal_is_declined_and_rolled_back(toolbox):
     agent = BakeryAgent(toolbox, client=client)
     events = list(agent.respond("something off-policy"))
     assert "team member" in texts(events) and agent.messages == []
+
+
+def test_russian_apology_on_failure(toolbox):
+    err = anthropic.APIConnectionError(request=httpx.Request("POST", "https://api.anthropic.com"))
+    agent = BakeryAgent(toolbox, client=FakeClient([err]), language="ru")
+    assert "Извините" in texts(agent.respond("Здравствуйте"))

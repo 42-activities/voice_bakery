@@ -31,7 +31,7 @@
   #tools .bad summary { color:var(--err); }
   #tools pre { white-space:pre-wrap; word-break:break-word; margin:4px 0; }
   #mic { width:100%; padding:16px; font-size:16px; }
-  #mic.listening { background:var(--err); border-color:var(--err); }
+  #mic.listening { background:#2e7d32; border-color:#2e7d32; }
   #status { font-size:12px; color:var(--muted); min-height:18px; }
   form { display:flex; gap:6px; } form input { flex:1; }
 </style>
@@ -45,21 +45,22 @@
       <option value="ar">العربية (Arabic)</option>
       <option value="hi">हिन्दी (Hindi)</option>
       <option value="ur">اردو (Urdu)</option>
+      <option value="ru">Русский (Russian)</option>
     </select>
   </label>
   <label>Access code <input id="code" type="password" size="9" autocomplete="off"></label>
   <label>Caller ID <input id="callerId" type="text" value="050 123 4567" size="13"></label>
-  <label><input id="handsFree" type="checkbox" checked> Hands-free</label>
+  <label title="Talk over the agent to interrupt it. Use headphones, or it will hear itself."><input id="bargeIn" type="checkbox"> Interrupt by speaking (headphones)</label>
   <label><input id="autoLang" type="checkbox" checked> Follow reply language</label>
   <button id="start">Start call</button>
   <button id="hangup" class="secondary" disabled>Hang up</button>
   <a href="/admin" target="_blank">Staff dashboard →</a>
 </header>
 <main>
-  <section id="transcript"><div class="sys">Press “Start call”. Use Chrome or Edge for speech recognition; any browser can use the text box.</div></section>
+  <section id="transcript"><div class="sys">Press “Start call” once – then just talk. The agent listens whenever it isn't speaking. Use Chrome or Edge; any browser can use the text box.</div></section>
   <aside>
     <div class="panel">
-      <button id="mic" disabled>🎙️ Tap to speak</button>
+      <button id="mic" disabled>🎙️ Microphone</button>
       <div id="status"></div>
       <form id="typeForm"><input id="typed" type="text" placeholder="…or type what the caller says" disabled><button disabled id="send">Send</button></form>
     </div>
@@ -68,8 +69,8 @@
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
-const RECOG_LANG = { en: "en-US", ar: "ar-AE", hi: "hi-IN", ur: "ur-PK" };
-const TTS_LANG = { en: ["en-GB", "en-US", "en"], ar: ["ar-AE", "ar-SA", "ar"], hi: ["hi-IN", "hi"], ur: ["ur-PK", "ur-IN", "ur", "hi-IN"] };
+const RECOG_LANG = { en: "en-US", ar: "ar-AE", hi: "hi-IN", ur: "ur-PK", ru: "ru-RU" };
+const TTS_LANG = { en: ["en-GB", "en-US", "en"], ar: ["ar-AE", "ar-SA", "ar"], hi: ["hi-IN", "hi"], ur: ["ur-PK", "ur-IN", "ur", "hi-IN"], ru: ["ru-RU", "ru"] };
 
 let callId = null, busy = false, speaking = 0, recog = null, listening = false, recogLang = "en";
 
@@ -83,6 +84,7 @@ function setStatus(t) { $("status").textContent = t; }
 
 // --- language detection from script, so TTS picks a matching voice
 function detectLang(text) {
+  if (/[Ѐ-ӿ]/.test(text)) return "ru";
   if (/[ऀ-ॿ]/.test(text)) return "hi";
   if (/[ٹڈڑںےۓہھ]/.test(text)) return "ur";
   if (/[؀-ۿ]/.test(text)) return "ar";
@@ -129,7 +131,7 @@ async function pumpSpeech() {
   if (playing) return;
   const gen = speechGen, item = speechQueue.shift();
   if (!item) return;
-  playing = true;
+  playing = true; updateMicUi();
   const url = await item.audio;
   if (gen === speechGen) {
     if (url) await playUrl(url); else await browserSay(item.text, item.lang);
@@ -146,6 +148,8 @@ function speak(sentence) {
   lastSpoken = sentence;
   speaking++;
   if ($("autoLang").checked) recogLang = lang;
+  if (!$("bargeIn").checked) stopListening();  // don't let the mic hear the agent's own voice
+  updateMicUi();
   pumpSpeech();
 }
 function stopSpeaking() {
@@ -154,39 +158,84 @@ function stopSpeaking() {
   speechSynthesis.cancel();
 }
 
-// --- speech recognition
+// --- speech recognition: always on during a call. The only tap is "Start call";
+// after that the mic listens whenever the agent isn't thinking or talking, and a
+// pause in the caller's speech sends the turn.
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-function startListening() {
-  if (!SR || !callId || busy || listening) return;
-  stopSpeaking();
-  recog = new SR();
-  recog.lang = RECOG_LANG[$("autoLang").checked ? recogLang : $("lang").value];
-  recog.interimResults = true;
-  recog.maxAlternatives = 1;
-  let finalText = "";
-  const live = addMsg("me", "…");
-  recog.onresult = (e) => {
-    let interim = "";
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
-      else interim += e.results[i][0].transcript;
-    }
-    live.textContent = (finalText + interim) || "…";
-  };
-  recog.onerror = (e) => { if (e.error !== "no-speech" && e.error !== "aborted") setStatus("Mic error: " + e.error); };
-  recog.onend = () => {
-    listening = false; $("mic").classList.remove("listening"); $("mic").textContent = "🎙️ Tap to speak";
-    const text = finalText.trim();
-    if (text) { live.textContent = text; sendTurn(text, false); }
-    else { live.remove(); setStatus("Didn't catch that."); }
-  };
-  recog.start();
-  listening = true; $("mic").classList.add("listening"); $("mic").textContent = "⏹ Listening (" + recog.lang + ") – tap to stop";
-  setStatus("");
+let micOn = true, recogActive = false, utter = "", liveBubble = null, commitTimer = null;
+
+function canListen() { return !!(SR && callId && micOn && !busy && (speaking === 0 || $("bargeIn").checked)); }
+
+function updateMicUi() {
+  const m = $("mic");
+  m.classList.toggle("listening", !!(callId && micOn && recogActive));
+  if (!callId) m.textContent = "🎙️ Microphone";
+  else if (!micOn) m.textContent = "🔇 Muted – tap to unmute";
+  else if (recogActive) m.textContent = "🎙️ Listening… (tap to mute)";
+  else if (busy) m.textContent = "⏳ Thinking…";
+  else if (speaking) m.textContent = "🔊 Speaking…";
+  else m.textContent = "🎙️ Mic on (tap to mute)";
 }
-function maybeListen() {
-  if ($("handsFree").checked && callId && !busy && speaking === 0 && !listening) setTimeout(startListening, 250);
+
+function ensureListening() {
+  if (!canListen() || recogActive) { updateMicUi(); return; }
+  const r = new SR();
+  r.lang = RECOG_LANG[$("autoLang").checked ? recogLang : $("lang").value];
+  r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  r.onresult = onResult;
+  r.onerror = (e) => {
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+      micOn = false; setStatus("Microphone blocked – allow it in the address bar, or type below.");
+    } else if (e.error === "network") setStatus("Speech recognition network problem – retrying…");
+  };
+  r.onend = () => {
+    if (recog !== r) return;  // an older session we already replaced
+    recogActive = false; recog = null;
+    if (utter.trim()) commitUtterance(); else setTimeout(ensureListening, 150);  // Chrome stops after silence: restart
+    updateMicUi();
+  };
+  try { r.start(); recog = r; recogActive = true; } catch (_) { recogActive = false; }
+  updateMicUi();
 }
+
+function stopListening() {
+  clearTimeout(commitTimer);
+  const r = recog; recog = null; recogActive = false;
+  if (r) { try { r.abort(); } catch (_) {} }
+  updateMicUi();
+}
+
+function onResult(e) {
+  let interim = "";
+  for (let i = e.resultIndex; i < e.results.length; i++) {
+    if (e.results[i].isFinal) utter += e.results[i][0].transcript + " ";
+    else interim += e.results[i][0].transcript;
+  }
+  const heard = (utter + interim).trim();
+  if (!heard) return;
+  if (speaking > 0) {           // interrupt mode: the caller talks over the agent
+    if (heard.split(/\s+/).length < 2) return;
+    stopSpeaking();
+  }
+  if (!liveBubble) liveBubble = addMsg("me", "");
+  liveBubble.textContent = heard; liveBubble.scrollIntoView({ block: "end" });
+  clearTimeout(commitTimer);
+  // end of the caller's turn: a short pause after final words, a longer one mid-phrase
+  commitTimer = setTimeout(commitUtterance, interim ? 1600 : 800);
+}
+
+function commitUtterance() {
+  clearTimeout(commitTimer);
+  const text = (utter.trim() || (liveBubble ? liveBubble.textContent.trim() : ""));
+  utter = "";
+  const bubble = liveBubble; liveBubble = null;
+  if (!text || !callId) return;
+  if (bubble) bubble.textContent = text;
+  stopListening();
+  sendTurn(text, false);
+}
+
+function maybeListen() { setTimeout(ensureListening, 200); }
 
 // --- call lifecycle
 async function startCall() {
@@ -196,17 +245,19 @@ async function startCall() {
   const data = await res.json();
   if (!res.ok) { addMsg("sys errmsg", data.detail || "Could not start call"); return; }
   callId = data.call_id; recogLang = data.language; neuralVoice = data.voice === "neural"; lastSpoken = "";
+  micOn = true; utter = ""; liveBubble = null;
   $("transcript").innerHTML = ""; $("tools").innerHTML = "<b>Tool calls</b>";
   ["mic", "typed", "send", "hangup"].forEach((id) => $(id).disabled = false);
   $("start").disabled = true;
   if (!SR) { $("mic").disabled = true; setStatus("Speech recognition not available in this browser – type instead."); }
+  updateMicUi();
   addMsg("sys", neuralVoice ? "Voice: natural (ElevenLabs)" : "Voice: browser built-in");
   addMsg("agent", data.greeting);
   speak(data.greeting);
 }
 async function hangUp() {
   if (callId) fetch("/api/calls/" + callId, { method: "DELETE" });
-  callId = null; stopSpeaking(); if (recog) recog.abort();
+  callId = null; stopSpeaking(); stopListening(); utter = ""; liveBubble = null; updateMicUi();
   ["mic", "typed", "send", "hangup"].forEach((id) => $(id).disabled = true);
   $("start").disabled = false;
   addMsg("sys", "Call ended.");
@@ -229,7 +280,8 @@ function logTool(ev) {
 async function sendTurn(text, echo = true) {
   if (!callId || busy) return;
   if (echo) addMsg("me", text);
-  busy = true; setStatus("Agent is thinking…"); $("mic").disabled = true;
+  stopListening();
+  busy = true; setStatus("Agent is thinking…"); updateMicUi();
   let bubble = null, pending = "";
   const flushSentences = (force) => {
     // speak complete sentences as soon as they arrive, so audio starts early
@@ -269,15 +321,15 @@ async function sendTurn(text, echo = true) {
   } catch (e) {
     addMsg("sys errmsg", "⚠ " + e.message);
   } finally {
-    busy = false; setStatus(""); if (callId && SR) $("mic").disabled = false;
-    maybeListen();
+    busy = false; setStatus(""); updateMicUi();
+    if (speaking === 0) maybeListen();  // otherwise the speech queue resumes listening when it finishes
   }
 }
 
 $("code").value = new URLSearchParams(location.search).get("code") || localStorage.getItem("accessCode") || "";
 $("start").onclick = startCall;
 $("hangup").onclick = hangUp;
-$("mic").onclick = () => { if (listening) recog.stop(); else startListening(); };
+$("mic").onclick = () => { micOn = !micOn; if (micOn) ensureListening(); else { stopListening(); utter = ""; } updateMicUi(); };
 $("typeForm").onsubmit = (e) => { e.preventDefault(); const t = $("typed").value.trim(); if (t) { $("typed").value = ""; stopSpeaking(); sendTurn(t); } };
 $("lang").onchange = () => { recogLang = $("lang").value; };
 speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
