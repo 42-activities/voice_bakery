@@ -78,3 +78,48 @@ def test_admin_endpoints(client, db):
     assert client.patch("/api/orders/B1001", json={"status": "ready"}, auth=STAFF).json()["status"] == "ready"
     assert client.patch("/api/orders/B1001", json={"status": "eaten"}, auth=STAFF).status_code == 400
     assert client.patch("/api/orders/B1001", json={"status": "ready"}).status_code == 401
+
+
+@pytest.fixture
+def fake_elevenlabs(monkeypatch):
+    from bakery import tts
+    import httpx
+    seen = []
+
+    def handler(req):
+        seen.append(req)
+        if b"FAIL" in req.content:
+            return httpx.Response(401, json={"detail": "bad key"})
+        return httpx.Response(200, content=b"ID3fake-mp3", headers={"content-type": "audio/mpeg"})
+
+    monkeypatch.setattr(tts, "API_KEY", "xi-test")
+    monkeypatch.setattr(tts, "VOICE_ID", "voice123")
+    monkeypatch.setattr(tts, "_client", httpx.Client(transport=httpx.MockTransport(handler)))
+    monkeypatch.setattr(sec, "daily_tts_chars", sec.Budget(1000, 86400))
+    return seen
+
+
+def test_speech_proxy(client, fake_elevenlabs):
+    call = client.post("/api/calls", json={"language": "ar"}, headers=CODE).json()
+    assert call["voice"] == "neural"
+    r = client.post(f"/api/calls/{call['call_id']}/speech", json={"text": "أهلاً وسهلاً", "lang": "ar", "previous_text": "Hi"})
+    assert r.status_code == 200 and r.content == b"ID3fake-mp3" and r.headers["content-type"] == "audio/mpeg"
+    req = fake_elevenlabs[0]
+    body = json.loads(req.content)
+    assert req.url.path == "/v1/text-to-speech/voice123/stream" and req.headers["xi-api-key"] == "xi-test"
+    assert body["language_code"] == "ar" and body["previous_text"] == "Hi" and body["model_id"] == "eleven_v4_turbo"
+
+
+def test_speech_limits_and_errors(client, fake_elevenlabs, monkeypatch):
+    cid = client.post("/api/calls", json={}, headers=CODE).json()["call_id"]
+    assert client.post("/api/calls/nope/speech", json={"text": "hi"}).status_code == 404
+    assert client.post(f"/api/calls/{cid}/speech", json={"text": "x" * 600}).status_code == 413
+    assert client.post(f"/api/calls/{cid}/speech", json={"text": "FAIL"}).status_code == 502
+    monkeypatch.setattr(sec, "TTS_CHARS_PER_CALL", 10)
+    assert client.post(f"/api/calls/{cid}/speech", json={"text": "more than ten chars"}).status_code == 429
+
+
+def test_speech_disabled_without_key(client):
+    call = client.post("/api/calls", json={}, headers=CODE).json()
+    assert call["voice"] == "browser"
+    assert client.post(f"/api/calls/{call['call_id']}/speech", json={"text": "hi"}).status_code == 404

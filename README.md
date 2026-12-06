@@ -52,6 +52,11 @@ Design choices:
 - **Safety.** Server-side refusal fallback (`fallbacks: "default"`) is on. Every tool input is validated with pydantic.
   If an API call fails, the turn is rolled back so the caller can just repeat themselves. If an order was already saved in that turn, the history is kept so the order can't be placed twice.
 
+**Voice.** With `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` set, the agent speaks with an ElevenLabs neural voice
+(`bakery/tts.py`, model `eleven_v4_turbo`, which covers English, Arabic, Hindi and Urdu). The server fetches audio sentence by
+sentence and streams it to the page, so the key never reaches the browser; per-call and daily character limits apply.
+Without them, the page falls back to the browser's built-in voice.
+
 Settings (environment variables): `BAKERY_NAME`, `BAKERY_DB` (default `bakery.db`), `BAKERY_MODEL` (default `claude-opus-5-5`),
 `BAKERY_EFFORT` (default `low`; try `medium` if it makes mistakes on complex custom orders).
 

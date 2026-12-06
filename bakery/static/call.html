@@ -97,21 +97,62 @@ function pickVoice(lang) {
   return null;
 }
 
-// --- text to speech queue
+// --- text to speech: neural voice from the server (ElevenLabs), browser voice as fallback.
+// Sentences are queued and played in order; each one's audio is fetched as soon as it
+// arrives, so the next sentence is usually ready before the current one finishes.
+let neuralVoice = false, speechGen = 0, playing = false, currentAudio = null, lastSpoken = "";
+const speechQueue = [];
+
+function fetchSpeech(text, lang, previous) {
+  if (!neuralVoice || !callId) return Promise.resolve(null);
+  return fetch("/api/calls/" + callId + "/speech", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, lang, previous_text: previous || null }) })
+    .then((r) => (r.ok ? r.blob() : null)).then((b) => (b ? URL.createObjectURL(b) : null)).catch(() => null);
+}
+function playUrl(url) {
+  return new Promise((resolve) => {
+    const a = new Audio(url); currentAudio = a;
+    a.onended = a.onerror = () => { URL.revokeObjectURL(url); resolve(); };
+    a.play().catch(() => resolve());
+  });
+}
+function browserSay(text, lang) {
+  return new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(lang);
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = TTS_LANG[lang][0]; }
+    u.rate = 1.03; u.onend = u.onerror = () => resolve();
+    speechSynthesis.speak(u);
+  });
+}
+async function pumpSpeech() {
+  if (playing) return;
+  const gen = speechGen, item = speechQueue.shift();
+  if (!item) return;
+  playing = true;
+  const url = await item.audio;
+  if (gen === speechGen) {
+    if (url) await playUrl(url); else await browserSay(item.text, item.lang);
+  } else if (url) URL.revokeObjectURL(url);
+  if (gen !== speechGen) return;  // stopped meanwhile; stopSpeaking reset the state
+  playing = false; speaking--;
+  if (speechQueue.length) pumpSpeech(); else maybeListen();
+}
 function speak(sentence) {
   sentence = sentence.trim();
   if (!sentence) return;
   const lang = detectLang(sentence);
-  const u = new SpeechSynthesisUtterance(sentence);
-  const v = pickVoice(lang);
-  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = TTS_LANG[lang][0]; }
-  u.rate = 1.03;
+  speechQueue.push({ text: sentence, lang, audio: fetchSpeech(sentence, lang, lastSpoken) });
+  lastSpoken = sentence;
   speaking++;
-  u.onend = u.onerror = () => { speaking--; maybeListen(); };
-  speechSynthesis.speak(u);
   if ($("autoLang").checked) recogLang = lang;
+  pumpSpeech();
 }
-function stopSpeaking() { speechSynthesis.cancel(); speaking = 0; }
+function stopSpeaking() {
+  speechGen++; speechQueue.length = 0; playing = false; speaking = 0;
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  speechSynthesis.cancel();
+}
 
 // --- speech recognition
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -154,11 +195,12 @@ async function startCall() {
     body: JSON.stringify({ language: $("lang").value, caller_phone: $("callerId").value || null }) });
   const data = await res.json();
   if (!res.ok) { addMsg("sys errmsg", data.detail || "Could not start call"); return; }
-  callId = data.call_id; recogLang = data.language;
+  callId = data.call_id; recogLang = data.language; neuralVoice = data.voice === "neural"; lastSpoken = "";
   $("transcript").innerHTML = ""; $("tools").innerHTML = "<b>Tool calls</b>";
   ["mic", "typed", "send", "hangup"].forEach((id) => $(id).disabled = false);
   $("start").disabled = true;
   if (!SR) { $("mic").disabled = true; setStatus("Speech recognition not available in this browser – type instead."); }
+  addMsg("sys", neuralVoice ? "Voice: natural (ElevenLabs)" : "Voice: browser built-in");
   addMsg("agent", data.greeting);
   speak(data.greeting);
 }

@@ -14,10 +14,12 @@ from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
+from starlette.background import BackgroundTask
 from pydantic import BaseModel
 
 from . import catalog as C
 from . import security as sec
+from . import tts
 from .agent import BakeryAgent
 from .db import ORDER_STATUSES, Database
 from .prompts import GREETINGS
@@ -38,6 +40,7 @@ class _Session:
         self.lock = threading.Lock()  # one turn at a time per call
         self.last_used = time.time()
         self.turns = 0
+        self.tts_chars = 0
 
 
 _sessions: dict[str, _Session] = {}
@@ -95,7 +98,8 @@ def start_call(body: StartCall, request: Request):
     sid = uuid.uuid4().hex
     with _sessions_lock:
         _sessions[sid] = _Session(agent)
-    return {"call_id": sid, "greeting": GREETINGS[lang], "language": lang}
+    return {"call_id": sid, "greeting": GREETINGS[lang], "language": lang,
+            "voice": "neural" if tts.enabled() else "browser"}
 
 
 @app.post("/api/calls/{call_id}/turns")
@@ -128,6 +132,39 @@ def take_turn(call_id: str, body: Turn, request: Request):
             session.lock.release()
 
     return StreamingResponse(events(), media_type="application/x-ndjson")
+
+
+class SpeakRequest(BaseModel):
+    text: str
+    lang: Optional[str] = None
+    previous_text: Optional[str] = None
+
+
+@app.post("/api/calls/{call_id}/speech")
+def speech(call_id: str, body: SpeakRequest):
+    """Audio for one sentence of the agent's reply (ElevenLabs, streamed as MP3)."""
+    if not tts.enabled():
+        raise HTTPException(404, "neural voice not configured")
+    session = _sessions.get(call_id)
+    if not session:
+        raise HTTPException(404, "call not found or expired")
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "empty text")
+    if len(text) > tts.MAX_CHARS_PER_REQUEST:
+        raise HTTPException(413, "text too long")
+    if session.tts_chars + len(text) > sec.TTS_CHARS_PER_CALL:
+        raise HTTPException(429, "voice limit for this call reached")
+    if not sec.daily_tts_chars.take("global", len(text)):
+        raise HTTPException(429, "daily voice limit reached")
+    session.tts_chars += len(text)
+    session.last_used = time.time()
+    try:
+        resp = tts.stream(text, body.lang, body.previous_text)
+    except (tts.TTSError, tts.httpx.HTTPError) as e:
+        logging.getLogger(__name__).warning("tts failed: %s", e)
+        raise HTTPException(502, "voice service unavailable")
+    return StreamingResponse(resp.iter_bytes(), media_type="audio/mpeg", background=BackgroundTask(resp.close))
 
 
 @app.delete("/api/calls/{call_id}")
