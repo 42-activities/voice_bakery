@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakery voice agent – call simulator</title>
+<style>
+  :root { --bg:#faf7f2; --card:#fff; --ink:#2b2118; --muted:#7a6c5d; --accent:#b8692e; --agent:#f3e7da; --me:#e3eef9; --err:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Sans Devanagari", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px; border-bottom:1px solid #e8dfd4; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0 12px 0 0; }
+  header a { color:var(--accent); margin-left:auto; }
+  label { font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center; }
+  select, input[type=text] { font:inherit; padding:6px 8px; border:1px solid #d9cdbf; border-radius:6px; background:#fff; }
+  button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 360px; gap:16px; padding:16px 20px; height:calc(100vh - 64px); }
+  #transcript { background:var(--card); border:1px solid #e8dfd4; border-radius:10px; padding:16px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:78%; padding:9px 13px; border-radius:12px; white-space:pre-wrap; unicode-bidi:plaintext; }
+  .agent { background:var(--agent); align-self:flex-start; }
+  .me { background:var(--me); align-self:flex-end; }
+  .sys { align-self:center; color:var(--muted); font-size:12px; }
+  .errmsg { color:var(--err); }
+  aside { display:flex; flex-direction:column; gap:12px; min-height:0; }
+  .panel { background:var(--card); border:1px solid #e8dfd4; border-radius:10px; padding:12px; }
+  #tools { flex:1; overflow-y:auto; font:12px/1.4 ui-monospace, Menlo, monospace; }
+  #tools details { border-bottom:1px solid #f0e9e0; padding:4px 0; }
+  #tools summary { cursor:pointer; }
+  #tools .bad summary { color:var(--err); }
+  #tools pre { white-space:pre-wrap; word-break:break-word; margin:4px 0; }
+  #mic { width:100%; padding:16px; font-size:16px; }
+  #mic.listening { background:var(--err); border-color:var(--err); }
+  #status { font-size:12px; color:var(--muted); min-height:18px; }
+  form { display:flex; gap:6px; } form input { flex:1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📞 Call simulator</h1>
+  <label>Language
+    <select id="lang">
+      <option value="en">English</option>
+      <option value="ar">العربية (Arabic)</option>
+      <option value="hi">हिन्दी (Hindi)</option>
+      <option value="ur">اردو (Urdu)</option>
+    </select>
+  </label>
+  <label>Access code <input id="code" type="password" size="9" autocomplete="off"></label>
+  <label>Caller ID <input id="callerId" type="text" value="050 123 4567" size="13"></label>
+  <label><input id="handsFree" type="checkbox" checked> Hands-free</label>
+  <label><input id="autoLang" type="checkbox" checked> Follow reply language</label>
+  <button id="start">Start call</button>
+  <button id="hangup" class="secondary" disabled>Hang up</button>
+  <a href="/admin" target="_blank">Staff dashboard →</a>
+</header>
+<main>
+  <section id="transcript"><div class="sys">Press “Start call”. Use Chrome or Edge for speech recognition; any browser can use the text box.</div></section>
+  <aside>
+    <div class="panel">
+      <button id="mic" disabled>🎙️ Tap to speak</button>
+      <div id="status"></div>
+      <form id="typeForm"><input id="typed" type="text" placeholder="…or type what the caller says" disabled><button disabled id="send">Send</button></form>
+    </div>
+    <div class="panel" id="tools"><b>Tool calls</b></div>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const RECOG_LANG = { en: "en-US", ar: "ar-AE", hi: "hi-IN", ur: "ur-PK" };
+const TTS_LANG = { en: ["en-GB", "en-US", "en"], ar: ["ar-AE", "ar-SA", "ar"], hi: ["hi-IN", "hi"], ur: ["ur-PK", "ur-IN", "ur", "hi-IN"] };
+
+let callId = null, busy = false, speaking = 0, recog = null, listening = false, recogLang = "en";
+
+function addMsg(cls, text) {
+  const div = document.createElement("div");
+  div.className = "msg " + cls; div.textContent = text;
+  $("transcript").appendChild(div); div.scrollIntoView({ block: "end" });
+  return div;
+}
+function setStatus(t) { $("status").textContent = t; }
+
+// --- language detection from script, so TTS picks a matching voice
+function detectLang(text) {
+  if (/[ऀ-ॿ]/.test(text)) return "hi";
+  if (/[ٹڈڑںےۓہھ]/.test(text)) return "ur";
+  if (/[؀-ۿ]/.test(text)) return "ar";
+  return "en";
+}
+function pickVoice(lang) {
+  const voices = speechSynthesis.getVoices();
+  for (const tag of TTS_LANG[lang]) {
+    const v = voices.find((v) => v.lang.toLowerCase().startsWith(tag.toLowerCase()));
+    if (v) return v;
+  }
+  return null;
+}
+
+// --- text to speech queue
+function speak(sentence) {
+  sentence = sentence.trim();
+  if (!sentence) return;
+  const lang = detectLang(sentence);
+  const u = new SpeechSynthesisUtterance(sentence);
+  const v = pickVoice(lang);
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = TTS_LANG[lang][0]; }
+  u.rate = 1.03;
+  speaking++;
+  u.onend = u.onerror = () => { speaking--; maybeListen(); };
+  speechSynthesis.speak(u);
+  if ($("autoLang").checked) recogLang = lang;
+}
+function stopSpeaking() { speechSynthesis.cancel(); speaking = 0; }
+
+// --- speech recognition
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function startListening() {
+  if (!SR || !callId || busy || listening) return;
+  stopSpeaking();
+  recog = new SR();
+  recog.lang = RECOG_LANG[$("autoLang").checked ? recogLang : $("lang").value];
+  recog.interimResults = true;
+  recog.maxAlternatives = 1;
+  let finalText = "";
+  const live = addMsg("me", "…");
+  recog.onresult = (e) => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+      else interim += e.results[i][0].transcript;
+    }
+    live.textContent = (finalText + interim) || "…";
+  };
+  recog.onerror = (e) => { if (e.error !== "no-speech" && e.error !== "aborted") setStatus("Mic error: " + e.error); };
+  recog.onend = () => {
+    listening = false; $("mic").classList.remove("listening"); $("mic").textContent = "🎙️ Tap to speak";
+    const text = finalText.trim();
+    if (text) { live.textContent = text; sendTurn(text, false); }
+    else { live.remove(); setStatus("Didn't catch that."); }
+  };
+  recog.start();
+  listening = true; $("mic").classList.add("listening"); $("mic").textContent = "⏹ Listening (" + recog.lang + ") – tap to stop";
+  setStatus("");
+}
+function maybeListen() {
+  if ($("handsFree").checked && callId && !busy && speaking === 0 && !listening) setTimeout(startListening, 250);
+}
+
+// --- call lifecycle
+async function startCall() {
+  localStorage.setItem("accessCode", $("code").value);
+  const res = await fetch("/api/calls", { method: "POST", headers: { "Content-Type": "application/json", "X-Access-Code": $("code").value },
+    body: JSON.stringify({ language: $("lang").value, caller_phone: $("callerId").value || null }) });
+  const data = await res.json();
+  if (!res.ok) { addMsg("sys errmsg", data.detail || "Could not start call"); return; }
+  callId = data.call_id; recogLang = data.language;
+  $("transcript").innerHTML = ""; $("tools").innerHTML = "<b>Tool calls</b>";
+  ["mic", "typed", "send", "hangup"].forEach((id) => $(id).disabled = false);
+  $("start").disabled = true;
+  if (!SR) { $("mic").disabled = true; setStatus("Speech recognition not available in this browser – type instead."); }
+  addMsg("agent", data.greeting);
+  speak(data.greeting);
+}
+async function hangUp() {
+  if (callId) fetch("/api/calls/" + callId, { method: "DELETE" });
+  callId = null; stopSpeaking(); if (recog) recog.abort();
+  ["mic", "typed", "send", "hangup"].forEach((id) => $(id).disabled = true);
+  $("start").disabled = false;
+  addMsg("sys", "Call ended.");
+}
+
+function logTool(ev) {
+  const d = document.createElement("details");
+  if (ev.type === "tool_call") {
+    d.innerHTML = "<summary>→ " + ev.name + "</summary><pre></pre>";
+    d.querySelector("pre").textContent = JSON.stringify(ev.input, null, 2);
+  } else {
+    if (ev.is_error) d.className = "bad";
+    d.innerHTML = "<summary>← " + ev.name + (ev.is_error ? " (error)" : "") + "</summary><pre></pre>";
+    let txt = ev.result; try { txt = JSON.stringify(JSON.parse(ev.result), null, 2); } catch (_) {}
+    d.querySelector("pre").textContent = txt;
+  }
+  $("tools").appendChild(d); d.scrollIntoView({ block: "end" });
+}
+
+async function sendTurn(text, echo = true) {
+  if (!callId || busy) return;
+  if (echo) addMsg("me", text);
+  busy = true; setStatus("Agent is thinking…"); $("mic").disabled = true;
+  let bubble = null, pending = "";
+  const flushSentences = (force) => {
+    // speak complete sentences as soon as they arrive, so audio starts early
+    const re = /[^.!?؟۔।\n]*[.!?؟۔।\n]+/g;
+    let m, last = 0;
+    while ((m = re.exec(pending))) { speak(m[0]); last = re.lastIndex; }
+    pending = pending.slice(last);
+    if (force && pending.trim()) { speak(pending); pending = ""; }
+  };
+  try {
+    const res = await fetch("/api/calls/" + callId + "/turns", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || res.statusText); }
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, nl); buf = buf.slice(nl + 1);
+        if (!line.trim()) continue;
+        const ev = JSON.parse(line);
+        if (ev.type === "text") {
+          if (!bubble) bubble = addMsg("agent", "");
+          bubble.textContent += ev.delta; pending += ev.delta; flushSentences(false);
+          bubble.scrollIntoView({ block: "end" }); setStatus("");
+        } else if (ev.type === "tool_call" || ev.type === "tool_result") {
+          logTool(ev);
+          if (ev.type === "tool_call") { bubble = null; flushSentences(true); }  // new bubble after tool use
+        } else if (ev.type === "error") {
+          addMsg("sys errmsg", "⚠ " + ev.message);
+        }
+      }
+    }
+    flushSentences(true);
+  } catch (e) {
+    addMsg("sys errmsg", "⚠ " + e.message);
+  } finally {
+    busy = false; setStatus(""); if (callId && SR) $("mic").disabled = false;
+    maybeListen();
+  }
+}
+
+$("code").value = new URLSearchParams(location.search).get("code") || localStorage.getItem("accessCode") || "";
+$("start").onclick = startCall;
+$("hangup").onclick = hangUp;
+$("mic").onclick = () => { if (listening) recog.stop(); else startListening(); };
+$("typeForm").onsubmit = (e) => { e.preventDefault(); const t = $("typed").value.trim(); if (t) { $("typed").value = ""; stopSpeaking(); sendTurn(t); } };
+$("lang").onchange = () => { recogLang = $("lang").value; };
+speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# runtime, pinned to the versions the tests ran against
+anthropic==0.125.0
+fastapi==0.128.8
+uvicorn[standard]==0.39.0
+pydantic==2.13.5
