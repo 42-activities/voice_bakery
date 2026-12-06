@@ -32,1439 +32,1402 @@
  },
  "menu": {
   "bread-basket": {
-   "en": "BREAD BASKET",
+   "en": "Bread Basket",
    "cat": "breakfast-sandwiches-sweet-breakfast",
    "price": 17.4
   },
   "oatmeal-with-glazed-pear-533gr": {
-   "en": "OATMEAL WITH GLAZED PEAR | 533GR",
+   "en": "Oatmeal with Glazed Pear",
    "cat": "breakfast-sandwiches-sweet-breakfast",
    "price": 34,
-   "size": "533GR",
+   "size": "533 g",
    "desc": "Oats, milk, pear, honey and Granola"
   },
   "granola-with-glazed-banana-and-bluberrie": {
-   "en": "GRANOLA WITH GLAZED BANANA AND BLUBERRIES | 270GR",
+   "en": "Granola with Glazed Banana and Bluberries",
    "cat": "breakfast-sandwiches-sweet-breakfast",
    "price": 34,
-   "size": "270GR",
+   "size": "270 g",
    "desc": "Granola, yogurt, banana and blueberries"
   },
   "syrniki": {
-   "en": "SYRNIKI",
+   "en": "Syrniki",
    "cat": "breakfast-sandwiches-sweet-breakfast",
    "price": 33.72,
    "desc": "Cottage cheese, raspberries, blueberries, blackberries, strawberries, condensed sour…"
   },
   "mango-chia-pudding": {
-   "en": "MANGO CHIA PUDDING",
+   "en": "Mango Chia Pudding",
    "cat": "breakfast-sandwiches-sweet-breakfast",
    "price": 24.4,
    "desc": "Chia seeds, coconut milk, pistachio nut, raspberries, mango sauce."
   },
   "fried-eggs": {
-   "en": "FRIED EGGS",
+   "en": "Fried Eggs",
    "cat": "breakfast-sandwiches-egg-breakfast",
    "price": 33.72,
    "desc": "Fried egg, chicken milk sausage, young lettuce, baby spinach, fresh green pea, cherry…"
   },
   "scramble-egg": {
-   "en": "SCRAMBLE EGG",
+   "en": "Scramble Egg",
    "cat": "breakfast-sandwiches-egg-breakfast",
    "price": 33.72,
    "desc": "Egg, rustical bread, young lettuce, baby spinach, cherry tomatoes, feta cheese, olives,…"
   },
   "omelette": {
-   "en": "OMELETTE",
+   "en": "Omelette",
    "cat": "breakfast-sandwiches-egg-breakfast",
    "price": 33.72,
    "desc": "Egg, rustical bread, young lettuce, baby spinach, cherry tomatoes, feta cheese, olives,…"
   },
   "buckwheat-with-poached-egg-and-parmigian": {
-   "en": "BUCKWHEAT WITH POACHED EGG AND PARMIGIANO | 300GR",
+   "en": "Buckwheat with Poached Egg and Parmigiano",
    "cat": "breakfast-sandwiches-bowls-breakfast",
    "price": 34,
-   "size": "300GR",
+   "size": "300 g",
    "desc": "Buckwheat, mushroom, onion, poached egg, parmesan, spinach, soy sauce"
   },
   "vegetable-poke-bowl": {
-   "en": "VEGETABLE POKE BOWL",
+   "en": "Vegetable Poke Bowl",
    "cat": "breakfast-sandwiches-bowls-breakfast",
    "price": 33.72,
    "desc": "Red and black quinoa, cherry tomatoes, baby spinach, cucumber, fresh green pea, avocado,…"
   },
   "salmon-poke-bowl": {
-   "en": "SALMON POKE BOWL",
+   "en": "Salmon Poke Bowl",
    "cat": "breakfast-sandwiches-bowls-breakfast",
    "price": 33.72,
    "desc": "Red and black quinoa, cherry tomatoes, salted salmon, young lettuce, egg boiled,…"
   },
   "chicken-bowl": {
-   "en": "CHICKEN BOWL",
+   "en": "Chicken Bowl",
    "cat": "breakfast-sandwiches-bowls-breakfast",
    "price": 33.72
   },
   "acai-berries-bowl": {
-   "en": "ACAI BERRIES BOWL",
+   "en": "Acai Berries Bowl",
    "cat": "breakfast-sandwiches-bowls-breakfast",
    "price": 33.72,
    "desc": "Acai puree, oats granola, pistachio nut, strawberries, raspberries, blueberries, banana,…"
   },
   "acai-tropic-bowl": {
-   "en": "ACAI TROPIC BOWL",
+   "en": "Acai Tropic Bowl",
    "cat": "breakfast-sandwiches-bowls-breakfast",
    "price": 33.72
   },
   "bacon-egg-toast": {
-   "en": "BACON EGG TOAST",
+   "en": "Bacon Egg Toast",
    "cat": "breakfast-sandwiches-toasted-breakfast",
    "price": 33.72,
    "desc": "Tartine sourdough bread, cheddar cheese, BBQ aioli sauce, bacon strips, sun dried…"
   },
   "salmon-benedict-toast": {
-   "en": "SALMON BENEDICT TOAST",
+   "en": "Salmon Benedict Toast",
    "cat": "breakfast-sandwiches-toasted-breakfast",
    "price": 33.72,
    "desc": "Brioche bun, red tomatoes, baby spinach, egg boiled, avocado, cherry tomatoes, salted…"
   },
   "avocado-toast": {
-   "en": "AVOCADO TOAST",
+   "en": "Avocado Toast",
    "cat": "breakfast-sandwiches-toasted-breakfast",
    "price": 33.72,
    "desc": "Rustical bread, unagi cream sauce, cherry tomatoes, lettuce gourmet mix, feta cheese,…"
   },
   "avocado-toast-royal": {
-   "en": "AVOCADO TOAST ROYAL",
+   "en": "Avocado Toast Royal",
    "cat": "breakfast-sandwiches-toasted-breakfast",
    "price": 45.35
   },
   "mashed-potato-with-chicken-sausage": {
-   "en": "MASHED POTATO WITH CHICKEN SAUSAGE",
+   "en": "Mashed Potato with Chicken Sausage",
    "cat": "breakfast-sandwiches-kids-breakfast",
    "price": 22.09
   },
   "pasta-with-chicken-sausage-and-cheese": {
-   "en": "PASTA WITH CHICKEN SAUSAGE AND CHEESE",
+   "en": "Pasta with Chicken Sausage and Cheese",
    "cat": "breakfast-sandwiches-kids-breakfast",
    "price": 22.09
   },
   "mozzarella-ciabatta": {
-   "en": "MOZZARELLA CIABATTA",
+   "en": "Mozzarella Ciabatta",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Ciabatta with olives, cream teriyaki sauce, mozzarella cheese, red tomatoes, young…"
   },
   "vegetable-ciabatta": {
-   "en": "VEGETABLE CIABATTA",
+   "en": "Vegetable Ciabatta",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Grain ciabatta, sesame cream sauce, red tomatoes, avocado, young marinated cucumber,…"
   },
   "sandwich-bresaola-meat": {
-   "en": "SANDWICH BRESAOLA MEAT",
+   "en": "Sandwich Bresaola Meat",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Sesame bioche bun, cheddar cheese, BBQ aioli sauce, bresaola meat, young marinated…"
   },
   "sandwich-chicken-cheese": {
-   "en": "SANDWICH CHICKEN CHEESE",
+   "en": "Sandwich Chicken Cheese",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Sesame brioche bun, smoked chicken breast, BBQ aioli sauce, cheddar cheese, red…"
   },
   "wrap-roll-pastrami-meat": {
-   "en": "WRAP ROLL PASTRAMI MEAT",
+   "en": "Wrap Roll Pastrami Meat",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Tortillas bread, BBQ aioli sauce, beef pastrami meat, gauda cheese, baby spinach, sun…"
   },
   "wrap-roll-chicken-cheese": {
-   "en": "WRAP ROLL CHICKEN CHEESE",
+   "en": "Wrap Roll Chicken Cheese",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Tortillas bread, spicy aioli sauce, gauda cheese, smoked chicken breast, red tomatoes,…"
   },
   "croissant-bresaola-meat": {
-   "en": "CROISSANT BRESAOLA MEAT",
+   "en": "Croissant Bresaola Meat",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Butter croissant, unagi cream sauce, cherry tomatoes, bresaola meat, sun dried tomatoes…"
   },
   "croissant-salmon-tobiko": {
-   "en": "CROISSANT SALMON TOBIKO",
+   "en": "Croissant Salmon Tobiko",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Butter croissant, cherry tomatoes, salted salmon, young lettuce, cream teriyaki sauce,…"
   },
   "croissant-truffle-salami": {
-   "en": "CROISSANT TRUFFLE SALAMI",
+   "en": "Croissant Truffle Salami",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Butter croissant, cherry tomatoes, tartufo salami, sesame cream sauce, young marinated…"
   },
   "panini-egg-sandwich": {
-   "en": "PANINI EGG SANDWICH",
+   "en": "Panini Egg Sandwich",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Panini bread, cheddar cheese, cream teriyaki sauce, red tomatoes, boiled egg, mushroom,…"
   },
   "turkey-toast": {
-   "en": "TURKEY TOAST",
+   "en": "Turkey Toast",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Spinach bread, cheddar cheese, smoked turkey, red tomatoes, young lettuce, sesami aioli…"
   },
   "bagel-salmon": {
-   "en": "BAGEL SALMON",
+   "en": "Bagel Salmon",
    "cat": "breakfast-sandwiches-sandwiches",
    "price": 24.42,
    "desc": "Bagel sesame bun, unagi cream sauce, cherry tomatoes, salted salmon, baby spinach,…"
   },
   "arabic-salad": {
-   "en": "ARABIC SALAD",
+   "en": "Arabic Salad",
    "cat": "breakfast-sandwiches-salad",
    "price": 45.35
   },
   "ceasar-salad": {
-   "en": "CEASAR SALAD",
+   "en": "Ceasar Salad",
    "cat": "breakfast-sandwiches-salad",
    "price": 33.72
   },
   "falafel-salad": {
-   "en": "FALAFEL SALAD",
+   "en": "Falafel Salad",
    "cat": "breakfast-sandwiches-salad",
    "price": 24.42
   },
   "hummus-salad": {
-   "en": "HUMMUS SALAD",
+   "en": "Hummus Salad",
    "cat": "breakfast-sandwiches-salad",
    "price": 24.42
   },
   "english-breakfast": {
-   "en": "ENGLISH BREAKFAST",
+   "en": "English Breakfast",
    "cat": "breakfast-sandwiches-special-meals",
    "price": 45.35,
    "desc": "Fried egg, tartine sourdough bread, chicken milk sausage, cherry tomatoes, baby spinach,…"
   },
   "arabic-breakfast": {
-   "en": "ARABIC BREAKFAST",
+   "en": "Arabic Breakfast",
    "cat": "breakfast-sandwiches-special-meals",
    "price": 45.35
   },
   "village-breakfast": {
-   "en": "VILLAGE BREAKFAST",
+   "en": "Village Breakfast",
    "cat": "breakfast-sandwiches-special-meals",
    "price": 45.35
   },
   "skandinavian-breakfast": {
-   "en": "SKANDINAVIAN BREAKFAST",
+   "en": "Skandinavian Breakfast",
    "cat": "breakfast-sandwiches-special-meals",
    "price": 45.35
   },
   "shakshuka": {
-   "en": "SHAKSHUKA",
+   "en": "Shakshuka",
    "cat": "breakfast-sandwiches-special-meals",
    "price": 45.35
   },
   "healthy-green-breakfast-347gr": {
-   "en": "HEALTHY GREEN BREAKFAST | 347gr",
+   "en": "Healthy Green Breakfast",
    "cat": "breakfast-sandwiches-special-meals",
    "price": 34,
-   "size": "347gr",
+   "size": "347 g",
    "desc": "Avocado, Baby spinach, Cucumber, Broccoli , Fresh Zucchini, Celery stick , Green apple ,…"
   },
   "rocher-dark-100g": {
-   "en": "ROCHER DARK 100G",
+   "en": "Rocher Dark 100g",
    "cat": "new-chocolate-selection",
    "price": 23.2,
-   "size": "100G",
    "desc": "Roasted almond in dark chocolate"
   },
   "rocher-milk-100g": {
-   "en": "ROCHER MILK 100G",
+   "en": "Rocher Milk 100g",
    "cat": "new-chocolate-selection",
    "price": 23.2,
-   "size": "100G",
    "desc": "Roasted almond in milk chocolate"
   },
   "dubai-pistachio-chocolate-140gr": {
-   "en": "DUBAI PISTACHIO CHOCOLATE 140GR",
+   "en": "Dubai Pistachio Chocolate 140gr",
    "cat": "new-chocolate-selection",
    "price": 25,
-   "size": "140GR",
    "desc": "Milk chocolate bar with creamy pistachio filling and crispy kunafa inside and pistachio…"
   },
   "dr-slowmo-70gr": {
-   "en": "DR. SLOWMO | 70GR",
+   "en": "Dr. Slowmo",
    "cat": "new-chocolate-selection",
    "price": 22.1,
-   "size": "70GR",
+   "size": "70 g",
    "desc": "Handcrafted milk chocolate figure made from the premium chocolate"
   },
   "mr-teddy-melt-120gr": {
-   "en": "MR. TEDDY MELT | 120GR",
+   "en": "Mr. Teddy Melt",
    "cat": "new-chocolate-selection",
    "price": 33.8,
-   "size": "120GR",
+   "size": "120 g",
    "desc": "Handcrafted milk chocolate figure made from the premium chocolate"
   },
   "pecan-me-crazy-140gr": {
-   "en": "PECAN ME CRAZY | 140GR",
+   "en": "Pecan Me Crazy",
    "cat": "new-chocolate-selection",
    "price": 34,
-   "size": "140GR",
+   "size": "140 g",
    "desc": "Caramel chocolate bar filled with pecan praline and toasty pecan"
   },
   "speculaas-be-caramel-140gr": {
-   "en": "SPECULAAS BE CARAMEL | 140GR",
+   "en": "Speculaas Be Caramel",
    "cat": "new-chocolate-selection",
    "price": 20,
-   "size": "140GR",
+   "size": "140 g",
    "desc": "Milk chocolate bar filled with silky salted caramel and crispy biscuit"
   },
   "fluff-it-up-90gr": {
-   "en": "FLUFF IT UP | 90GR",
+   "en": "Fluff It Up",
    "cat": "new-chocolate-selection",
    "price": 17,
-   "size": "90GR",
+   "size": "90 g",
    "desc": "Milk chocolate bar filled with gooey pink marshmallow"
   },
   "tower-of-dubai-80gr": {
-   "en": "TOWER OF DUBAI | 80GR",
+   "en": "Tower of Dubai",
    "cat": "new-chocolate-selection",
    "price": 33.8,
-   "size": "80GR",
+   "size": "80 g",
    "desc": "Milk chocolate Burj Khalifa, handcrafted and coated in silver, made from premium…"
   },
   "national-day-vanilla-choco-cookies-85gr": {
-   "en": "NATIONAL DAY VANILLA & CHOCO COOKIES | 85GR",
+   "en": "National Day Vanilla & Choco Cookies",
    "cat": "national-day-2026",
    "price": 12,
-   "size": "85GR",
+   "size": "85 g",
    "desc": "Mix of vanilla and chocolate cookies for National Day"
   },
   "christmas-triple-chocolate-tree-70g": {
-   "en": "Christmas Triple Chocolate Tree | 70g",
+   "en": "Christmas Triple Chocolate Tree",
    "cat": "christmas-collection-2026",
    "price": 16,
-   "size": "70g",
+   "size": "70 g",
    "desc": "Сlassic triple chocolate dessert with silky layers of dark, milk and white chocolate…"
   },
   "christmas-santa-2027-110g": {
-   "en": "Christmas Santa 2027 | 110g",
+   "en": "Christmas Santa 2027",
    "cat": "christmas-collection-2026",
    "price": 20,
-   "size": "110g",
+   "size": "110 g",
    "desc": "Delicate coffee mousse with soft chocolate sponge, smooth mandarin cream and refreshing…"
   },
   "christmas-2027-chocolate-cherry-cupcake": {
-   "en": "Christmas 2027 Chocolate-Cherry Cupcake | 95g",
+   "en": "Christmas 2027 Chocolate-Cherry Cupcake",
    "cat": "christmas-collection-2026",
    "price": 19,
-   "size": "95g",
+   "size": "95 g",
    "desc": "Rich chocolate cupcake filled with cherry jam and topped with silky cream cheese frosting"
   },
   "christmas-2027-vanilla-raspberry-cupcake": {
-   "en": "Christmas 2027 Vanilla-Raspberry Cupcake | 95g",
+   "en": "Christmas 2027 Vanilla-Raspberry Cupcake",
    "cat": "christmas-collection-2026",
    "price": 19,
-   "size": "95g",
+   "size": "95 g",
    "desc": "Fluffy vanilla cupcake filled with raspberry jam and topped with smooth cream cheese…"
   },
   "gingy-cookies-2pcs-pack-64g": {
-   "en": "Gingy Cookies (2pcs/pack) | 64g",
+   "en": "Gingy Cookies (2pcs/pack)",
    "cat": "christmas-collection-2026",
    "price": 14,
-   "size": "64g",
+   "size": "64 g",
    "desc": "Classic gingerbread cookies with aromatic spices and colourful icing"
   },
   "gingerbread-house-small-2027-660g": {
-   "en": "Gingerbread House Small 2027 | 660g",
+   "en": "Gingerbread House Small 2027",
    "cat": "christmas-collection-2026",
    "price": 104,
-   "size": "660g",
+   "size": "660 g",
    "desc": "Сharming gingerbread house made with aromatic spices, beautifully decorated with…"
   },
   "traditional-panettone-500gr": {
-   "en": "TRADITIONAL PANETTONE | 500GR",
+   "en": "Traditional Panettone",
    "cat": "christmas-collection-2026",
    "price": 81.2,
-   "size": "500GR",
+   "size": "500 g",
    "desc": "Classic Italian festive treat with sweet candied oranges and fragrant vanilla seeds"
   },
   "milk-chocolate-cranberry-panettone-500gr": {
-   "en": "MILK CHOCOLATE CRANBERRY PANETTONE | 500GR",
+   "en": "Milk Chocolate Cranberry Panettone",
    "cat": "christmas-collection-2026",
    "price": 81.2,
-   "size": "500GR",
+   "size": "500 g",
    "desc": "Classic Italian festive treat filled with dried cranberries, sweet candied oranges,…"
   },
   "honey-cake-6-8-portion-75kg": {
-   "en": "HONEY CAKE | 6-8 Portion - .75KG",
+   "en": "Honey Cake",
    "cat": "signature-cakes",
    "price": 88,
-   "size": "6-8 Portion - .75KG",
+   "size": "6-8 Portion - .75 kg",
    "desc": "Thin layers of honey sponge cake with a mix of whipped & sour cream filling, coated in a…"
   },
   "honey-cake-10-12-portion-1kg": {
-   "en": "HONEY CAKE | 10-12 Portion - 1KG",
+   "en": "Honey Cake",
    "cat": "signature-cakes",
    "price": 109,
-   "size": "10-12 Portion - 1KG",
+   "size": "10-12 Portion - 1 kg",
    "desc": "Thin layers of honey sponge cake with a mix of whipped & sour cream filling, coated in a…"
   },
   "chocolate-sponge-cake-with-ganache-10-12": {
-   "en": "CHOCOLATE SPONGE CAKE WITH GANACHE | 10-12 Portion - 1.1KG",
+   "en": "Chocolate Sponge Cake with Ganache",
    "cat": "signature-cakes",
    "price": 121,
-   "size": "10-12 Portion - 1.1KG",
+   "size": "10-12 Portion - 1.1 kg",
    "desc": "Moist and fluffy chocolate sponge layers with whipped chocolate cream and chocolate…"
   },
   "chocolate-explosion-small-6-8-portion-1": {
-   "en": "CHOCOLATE EXPLOSION SMALL | 6-8 Portion - 1.1KG",
+   "en": "Chocolate Explosion Small",
    "cat": "signature-cakes",
    "price": 139,
-   "size": "6-8 Portion - 1.1KG",
+   "size": "6-8 Portion - 1.1 kg",
    "desc": "Layers of moist chocolate sponge and butter cream with drippings of dark chocolate…"
   },
   "tiramisu-cake-10-12-portion-1-1kg": {
-   "en": "TIRAMISU CAKE | 10-12 Portion - 1.1KG",
+   "en": "Tiramisu Cake",
    "cat": "signature-cakes",
    "price": 139,
-   "size": "10-12 Portion - 1.1KG",
+   "size": "10-12 Portion - 1.1 kg",
    "desc": "Traditional mascarpone mousse layered with soaked in the coffee syrup lady fingers…"
   },
   "fruit-cake-1-2-kg": {
-   "en": "FRUIT CAKE | 1.2 KG",
+   "en": "Fruit Cake",
    "cat": "signature-cakes",
    "price": 126,
-   "size": "1.2 KG",
+   "size": "1.2 kg",
    "desc": "Classic sponge cake with cream cheese frosting, coconut flakes, mango and raspberries."
   },
   "chocolate-swiss-roll-cake-6-8-portion-84": {
-   "en": "CHOCOLATE SWISS ROLL CAKE | 6-8 Portion - .84KG",
+   "en": "Chocolate Swiss Roll Cake",
    "cat": "signature-cakes",
    "price": 110,
-   "size": "6-8 Portion - .84KG",
+   "size": "6-8 Portion - .84 kg",
    "desc": "Moist chocolate sponge cake rolled with layers of chocolate cream and coated in a rich…"
   },
   "profiterole-s-cake-900gr": {
-   "en": "PROFITEROLE`S CAKE | 900GR",
+   "en": "Profiterole`s Cake",
    "cat": "signature-cakes",
    "price": 109,
-   "size": "900GR",
+   "size": "900 g",
    "desc": "Choux pastry balls, each filled with vanilla pastry cream, covered with chocolate mousse…"
   },
   "kyiv-cake-620gr": {
-   "en": "KYIV CAKE | 620GR",
+   "en": "Kyiv Cake",
    "cat": "signature-cakes",
    "price": 92,
-   "size": "620GR",
+   "size": "620 g",
    "desc": "Refined composition of crisp hazelnut meringue layers, delicately filled with vanilla…"
   },
   "baked-cheesecake-blueberry-4-5-portion-6": {
-   "en": "BAKED CHEESECAKE BLUEBERRY | 4-5 Portion - .63KG",
+   "en": "Baked Cheesecake Blueberry",
    "cat": "signature-cakes",
    "price": 77,
-   "size": "4-5 Portion - .63KG",
+   "size": "4-5 Portion - .63 kg",
    "desc": "Cheesecake based on a shortbread cookies crumb and topped with blueberry jam. ( 4 - 5…"
   },
   "honey-pastry-100g": {
-   "en": "HONEY PASTRY | 100G",
+   "en": "Honey Pastry",
    "cat": "pastries-desserts",
    "price": 14,
-   "size": "100G",
+   "size": "100 g",
    "desc": "Sweet, aromatic honey sponge with subtle, melting whipped cream layers."
   },
   "chocolate-fudge-pastry-165g": {
-   "en": "CHOCOLATE FUDGE PASTRY | 165G",
+   "en": "Chocolate Fudge Pastry",
    "cat": "pastries-desserts",
    "price": 22,
-   "size": "165G",
+   "size": "165 g",
    "desc": "Chocolate moist sponge, Dark ganache"
   },
   "kyiv-cake-pastry-100g": {
    "en": "Kyiv Cake Pastry 100g",
    "cat": "pastries-desserts",
    "price": 20,
-   "size": "100g",
    "desc": "Refined composition of crisp hazelnut meringue layers, delicately filled with vanilla…"
   },
   "vanilla-pastry-115g": {
-   "en": "VANILLA PASTRY | 115G",
+   "en": "Vanilla Pastry",
    "cat": "pastries-desserts",
    "price": 15,
-   "size": "115G",
+   "size": "115 g",
    "desc": "Vanilla sponge, White chocolate ganache, Vanilla cream with ganache"
   },
   "san-sebastian-pastry-160g": {
-   "en": "SAN SEBASTIAN PASTRY | 160G",
+   "en": "San Sebastian Pastry",
    "cat": "pastries-desserts",
    "price": 26,
-   "size": "160G",
+   "size": "160 g",
    "desc": "Rich creamy and smooth in texture with vanilla flavour, choco nuts sauce"
   },
   "chocolate-swiss-roll-pastry-165g": {
-   "en": "CHOCOLATE SWISS ROLL PASTRY | 165G",
+   "en": "Chocolate Swiss Roll Pastry",
    "cat": "pastries-desserts",
    "price": 20,
-   "size": "165G",
+   "size": "165 g",
    "desc": "Chocolate sponge, Chocolate cream, Chocolate glaze"
   },
   "hazelnut-swiss-roll-pastry-165g": {
-   "en": "HAZELNUT SWISS ROLL PASTRY | 165G",
+   "en": "Hazelnut Swiss Roll Pastry",
    "cat": "pastries-desserts",
    "price": 20,
-   "size": "165G",
+   "size": "165 g",
    "desc": "Vanilla sponge, Whipped hazelnut cream"
   },
   "souffle-birdy-pastry-100gr": {
-   "en": "SOUFFLE BIRDY PASTRY | 100GR",
+   "en": "Souffle Birdy Pastry",
    "cat": "pastries-desserts",
    "price": 15,
-   "size": "100GR",
+   "size": "100 g",
    "desc": "Cloud-soft vanilla soufflé on a tender sponge wrapped in a delicate layer of dark…"
   },
   "black-forest-honey-pastry-130g": {
-   "en": "BLACK FOREST HONEY PASTRY | 130G",
+   "en": "Black Forest Honey Pastry",
    "cat": "pastries-desserts",
    "price": 16,
-   "size": "130G",
+   "size": "130 g",
    "desc": "Honey sponge, whipped cream, cherry filing, cocoa powder."
   },
   "tiramisu-pastry-115g": {
-   "en": "TIRAMISU PASTRY | 115G",
+   "en": "Tiramisu Pastry",
    "cat": "pastries-desserts",
    "price": 17,
-   "size": "115G",
+   "size": "115 g",
    "desc": "Vanilla sponge, Coffee syrup, Cacao powder, Mascarpone mousse"
   },
   "esterkhazy-pastry-100gr": {
-   "en": "Esterkhazy pastry 100gr",
+   "en": "Esterkhazy Pastry 100gr",
    "cat": "pastries-desserts",
    "price": 21,
-   "size": "100gr",
    "desc": "Nutty meringue layers with smooth vanilla buttercream."
   },
   "mango-pastry-105gr": {
-   "en": "Mango Pastry | 105gr",
+   "en": "Mango Pastry",
    "cat": "pastries-desserts",
    "price": 29,
-   "size": "105gr",
+   "size": "105 g",
    "desc": "Tropical dessert with white chocolate ganache and mango & passion fruit filling"
   },
   "red-velvet-pastry-130g": {
-   "en": "RED VELVET PASTRY | 130G",
+   "en": "Red Velvet Pastry",
    "cat": "pastries-desserts",
    "price": 16,
-   "size": "130G",
+   "size": "130 g",
    "desc": "Red velvet sponge, Cream cheese"
   },
   "carrot-pastry-130g": {
-   "en": "CARROT PASTRY | 130G",
+   "en": "Carrot Pastry",
    "cat": "pastries-desserts",
    "price": 19,
-   "size": "130G",
+   "size": "130 g",
    "desc": "Carrot sponge, Cheese cream, Walnut"
   },
   "napoleon-pastry-160g": {
-   "en": "NAPOLEON PASTRY | 160G",
+   "en": "Napoleon Pastry",
    "cat": "pastries-desserts",
    "price": 19,
-   "size": "160G",
+   "size": "160 g",
    "desc": "Butter pastry cream, Puff pastry"
   },
   "pecan-caramel-pastry-150g": {
-   "en": "PECAN CARAMEL PASTRY | 150G",
+   "en": "Pecan Caramel Pastry",
    "cat": "pastries-desserts",
    "price": 24,
-   "size": "150G",
+   "size": "150 g",
    "desc": "Pecan nut sponge, Salted butter caramel, Pecan nut praline, Milk chocolate glaze"
   },
   "dates-pudding-pastry-120g": {
-   "en": "DATES PUDDING PASTRY | 120G",
+   "en": "Dates Pudding Pastry",
    "cat": "pastries-desserts",
    "price": 17,
-   "size": "120G",
+   "size": "120 g",
    "desc": "Dates sponge, Milk chocolate, Caramelized almonds, Dates"
   },
   "passion-mango-pastry-160g": {
-   "en": "PASSION MANGO PASTRY | 160G",
+   "en": "Passion Mango Pastry",
    "cat": "pastries-desserts",
    "price": 23,
-   "size": "160G",
+   "size": "160 g",
    "desc": "Passion fruit mousse, Mango and Banana, Pistachio sponge."
   },
   "chocolate-mousse-pastry-110g": {
-   "en": "CHOCOLATE MOUSSE PASTRY | 110G",
+   "en": "Chocolate Mousse Pastry",
    "cat": "pastries-desserts",
    "price": 16,
-   "size": "110G",
+   "size": "110 g",
    "desc": "Chocolate sponge, Chocolate mousse, Dark mirror"
   },
   "dubai-chewy-cookie-45gr": {
-   "en": "DUBAI CHEWY COOKIE | 45GR",
+   "en": "Dubai Chewy Cookie",
    "cat": "pastries-desserts",
    "price": 17,
-   "size": "45GR",
+   "size": "45 g",
    "desc": "Soft and gooey marshmallow filled with rich pistachio kunafa, finished with a light…"
   },
   "lotus-dubai-chewy-cookie-50g": {
    "en": "Lotus Dubai Chewy Cookie 50g",
    "cat": "pastries-desserts",
    "price": 17,
-   "size": "50g",
    "desc": "Soft and gooey marshmallow with a rich and crunchy Lotus Biscoff kataifi filling, coated…"
   },
   "blueberry-cheesecake-pastry-160g": {
-   "en": "BLUEBERRY CHEESECAKE PASTRY | 160G",
+   "en": "Blueberry Cheesecake Pastry",
    "cat": "pastries-desserts",
    "price": 22,
-   "size": "160G",
+   "size": "160 g",
    "desc": "Cream cheese mousse, Blueberry filling, Whipped cream, Crushed cookies"
   },
   "baked-cheesecake-strawberry-pastry-170g": {
-   "en": "BAKED CHEESECAKE STRAWBERRY PASTRY | 170G",
+   "en": "Baked Cheesecake Strawberry Pastry",
    "cat": "pastries-desserts",
    "price": 22,
-   "size": "170G",
+   "size": "170 g",
    "desc": "Cream cheese, Crushed cookies,Strawberry."
   },
   "raspberry-tart-pastry-150g": {
-   "en": "RASPBERRY TART PASTRY | 150G",
+   "en": "Raspberry Tart Pastry",
    "cat": "pastries-desserts",
    "price": 34,
-   "size": "150G"
+   "size": "150 g"
   },
   "caramel-nuts-tart-128g": {
-   "en": "CARAMEL NUTS TART | 128G",
+   "en": "Caramel Nuts Tart",
    "cat": "pastries-desserts",
    "price": 27,
-   "size": "128G",
+   "size": "128 g",
    "desc": "Almond shortcrust, home-made caramel, mix of nuts"
   },
   "chocolate-profiterole-box-with-vanilla-c": {
-   "en": "CHOCOLATE PROFITEROLE BOX WITH VANILLA CREAM (3PCS) | 135G",
+   "en": "Chocolate Profiterole Box with Vanilla Cream (3 pcs)",
    "cat": "pastries-desserts",
    "price": 21,
-   "size": "135G",
+   "size": "135 g",
    "desc": "Choux pastry balls filled with vanilla cream and chocolate glazed"
   },
   "raspberry-macaron-pastry-130g": {
-   "en": "RASPBERRY MACARON PASTRY | 130G",
+   "en": "Raspberry Macaron Pastry",
    "cat": "pastries-desserts",
    "price": 30,
-   "size": "130G",
+   "size": "130 g",
    "desc": "Macaron biscuit, Vanilla cream, Raspberry jam, Fresh raspberry"
   },
   "caramel-profiterole-box-3pcs-100gr": {
-   "en": "CARAMEL PROFITEROLE BOX (3PCS) | 100GR",
+   "en": "Caramel Profiterole Box (3 pcs)",
    "cat": "pastries-desserts",
    "price": 19,
-   "size": "100GR",
+   "size": "100 g",
    "desc": "Choux pastry balls filled with caramel cream and caramel glazed"
   },
   "chocolate-nut-brownie-130g": {
-   "en": "CHOCOLATE NUT BROWNIE | 130G",
+   "en": "Chocolate Nut Brownie",
    "cat": "pastries-desserts",
    "price": 21,
-   "size": "130G",
+   "size": "130 g",
    "desc": "Brownie, mix nuts, chocolate glaze"
   },
   "cream-horn-pastry-100gr": {
-   "en": "CREAM HORN PASTRY | 100GR",
+   "en": "Cream Horn Pastry",
    "cat": "pastries-desserts",
    "price": 15,
-   "size": "100GR",
+   "size": "100 g",
    "desc": "Puff pastry, Pastry cream,Icing sugar"
   },
   "choco-roll-82g": {
-   "en": "CHOCO ROLL | 82G",
+   "en": "Choco Roll",
    "cat": "pastries-desserts",
    "price": 9,
-   "size": "82G",
+   "size": "82 g",
    "desc": "Chocolate sponge, nuts, butter cream, cocoa powder."
   },
   "eclair-chocolate-120g": {
-   "en": "ECLAIR CHOCOLATE | 120G",
+   "en": "Eclair Chocolate",
    "cat": "pastries-desserts",
    "price": 21,
-   "size": "120G",
+   "size": "120 g",
    "desc": "Choux pastry, Chocolate pastry cream, Chocolate glaze"
   },
   "eclair-vanilla-105gr": {
-   "en": "ECLAIR VANILLA | 105GR",
+   "en": "Eclair Vanilla",
    "cat": "pastries-desserts",
    "price": 17,
-   "size": "105GR",
+   "size": "105 g",
    "desc": "Delicate choux pastry filled with silky vanilla cream, topped with a rich chocolate glaze"
   },
   "profiterole-s-box-chocolate-cream-420g": {
-   "en": "PROFITEROLE'S BOX (CHOCOLATE CREAM) | 420G",
+   "en": "Profiterole's Box (Chocolate Cream)",
    "cat": "pastries-desserts",
    "price": 42,
-   "size": "420G"
+   "size": "420 g"
   },
   "chocolate-mousse-dessert-cup-110g": {
-   "en": "CHOCOLATE MOUSSE DESSERT CUP | 110G",
+   "en": "Chocolate Mousse Dessert Cup",
    "cat": "pastries-desserts",
    "price": 21,
-   "size": "110G",
+   "size": "110 g",
    "desc": "Swiss chocolate 60% of cocoa, whipping cream, pate bomb-"
   },
   "mini-cakes-assorted-700gr": {
-   "en": "Mini Cakes Assorted | 700gr",
+   "en": "Mini Cakes Assorted",
    "cat": "pastries-desserts",
    "price": 115,
-   "size": "700gr",
+   "size": "700 g",
    "desc": "Red velvet, honey pastry, chocolate fudge, esterkhazy."
   },
   "vanilla-muffin-large-130g": {
-   "en": "VANILLA MUFFIN LARGE | 130G",
+   "en": "Vanilla Muffin Large",
    "cat": "cupcakes-muffins",
    "price": 10,
-   "size": "130G"
+   "size": "130 g"
   },
   "blueberry-muffin-large-150g": {
-   "en": "BLUEBERRY MUFFIN LARGE | 150G",
+   "en": "Blueberry Muffin Large",
    "cat": "cupcakes-muffins",
    "price": 13,
-   "size": "150G",
+   "size": "150 g",
    "desc": "Cupcake, Blueberry filling"
   },
   "red-velvet-muffin-large-170g": {
-   "en": "RED VELVET MUFFIN LARGE | 170G",
+   "en": "Red Velvet Muffin Large",
    "cat": "cupcakes-muffins",
    "price": 13,
-   "size": "170G"
+   "size": "170 g"
   },
   "chocolate-muffin-large-160g": {
-   "en": "CHOCOLATE MUFFIN LARGE | 160G",
+   "en": "Chocolate Muffin Large",
    "cat": "cupcakes-muffins",
    "price": 10,
-   "size": "160G"
+   "size": "160 g"
   },
   "pistachio-muffin-large-140g": {
-   "en": "PISTACHIO MUFFIN LARGE | 140G",
+   "en": "Pistachio Muffin Large",
    "cat": "cupcakes-muffins",
    "price": 15,
-   "size": "140G"
+   "size": "140 g"
   },
   "plain-butter-croissant-70g": {
-   "en": "PLAIN BUTTER CROISSANT | 70G",
+   "en": "Plain Butter Croissant",
    "cat": "baked-snacks",
    "price": 8,
-   "size": "70G"
+   "size": "70 g"
   },
   "almond-butter-croissant-130g": {
-   "en": "ALMOND BUTTER CROISSANT | 130G",
+   "en": "Almond Butter Croissant",
    "cat": "baked-snacks",
    "price": 14,
-   "size": "130G"
+   "size": "130 g"
   },
   "cheese-butter-croissant-80g": {
-   "en": "CHEESE BUTTER CROISSANT | 80G",
+   "en": "Cheese Butter Croissant",
    "cat": "baked-snacks",
    "price": 9,
-   "size": "80G"
+   "size": "80 g"
   },
   "croissant-dulce-de-leche-145gr": {
-   "en": "CROISSANT DULCE DE LECHE | 145GR",
+   "en": "Croissant Dulce De Leche",
    "cat": "baked-snacks",
    "price": 19,
-   "size": "145GR",
+   "size": "145 g",
    "desc": "Croissant filled with a smooth dulce de leche cream and dipped in chocolate with chopped…"
   },
   "chocolate-butter-croissant-80g": {
-   "en": "CHOCOLATE BUTTER CROISSANT | 80G",
+   "en": "Chocolate Butter Croissant",
    "cat": "baked-snacks",
    "price": 12,
-   "size": "80G"
+   "size": "80 g"
   },
   "multiseed-turkey-cheese-croissant-115gr": {
-   "en": "MULTISEED TURKEY CHEESE CROISSANT | 115GR",
+   "en": "Multiseed Turkey Cheese Croissant",
    "cat": "baked-snacks",
    "price": 15,
-   "size": "115GR",
+   "size": "115 g",
    "desc": "Flaky croissant filled with turkey and cheese, topped with mixed seeds."
   },
   "zaatar-butter-croissant-80g": {
-   "en": "ZAATAR BUTTER CROISSANT | 80G",
+   "en": "Zaatar Butter Croissant",
    "cat": "baked-snacks",
    "price": 9,
-   "size": "80G"
+   "size": "80 g"
   },
   "turkey-butter-croissant-110g": {
-   "en": "TURKEY BUTTER CROISSANT | 110G",
+   "en": "Turkey Butter Croissant",
    "cat": "baked-snacks",
    "price": 15,
-   "size": "110G"
+   "size": "110 g"
   },
   "pain-suisse-92g": {
-   "en": "PAIN SUISSE | 92G",
+   "en": "Pain Suisse",
    "cat": "baked-snacks",
    "price": 13,
-   "size": "92G"
+   "size": "92 g"
   },
   "pecan-twist-danish-90g": {
-   "en": "PECAN TWIST DANISH | 90G",
+   "en": "Pecan Twist Danish",
    "cat": "baked-snacks",
    "price": 13,
-   "size": "90G",
+   "size": "90 g",
    "desc": "Puff pastry with pecan praline, coated with honey syrup and pecan nuts"
   },
   "corndog-100g": {
-   "en": "CORNDOG | 100G",
+   "en": "Corndog",
    "cat": "baked-snacks",
    "price": 13,
-   "size": "100G",
+   "size": "100 g",
    "desc": "Chicken sausage, Cornmeal batter"
   },
   "hotdog-roll-100g": {
-   "en": "Hotdog roll 100g",
+   "en": "Hotdog Roll 100g",
    "cat": "baked-snacks",
    "price": 13,
-   "size": "100g",
    "desc": "Sausage wrapped in flaky croissant dough"
   },
   "cinnamon-bun-135gr": {
-   "en": "CINNAMON BUN | 135GR",
+   "en": "Cinnamon Bun",
    "cat": "baked-snacks",
    "price": 10,
-   "size": "135GR",
+   "size": "135 g",
    "desc": "Fluffy cinnamon roll swirled with cinnamon and drizzled with rich cream frosting"
   },
   "cheese-sausage-sandwich-150gr": {
-   "en": "CHEESE SAUSAGE SANDWICH | 150GR",
+   "en": "Cheese Sausage Sandwich",
    "cat": "baked-snacks",
    "price": 15,
-   "size": "150GR",
+   "size": "150 g",
    "desc": "Juicy sausage with melted cheese in soft dough"
   },
   "chicken-curry-puff-115gr": {
-   "en": "CHICKEN CURRY PUFF | 115gr",
+   "en": "Chicken Curry Puff",
    "cat": "baked-snacks",
    "price": 14,
-   "size": "115gr",
+   "size": "115 g",
    "desc": "Butter puff pastry with chicken curry filling."
   },
   "chicken-puff-80g": {
-   "en": "CHICKEN PUFF | 80G",
+   "en": "Chicken Puff",
    "cat": "baked-snacks",
    "price": 12,
-   "size": "80G",
+   "size": "80 g",
    "desc": "Butter puff pastry with chicken filling"
   },
   "danish-chicken-mushroom-90gr": {
-   "en": "DANISH CHICKEN MUSHROOM | 90GR",
+   "en": "Danish Chicken Mushroom",
    "cat": "baked-snacks",
    "price": 13,
-   "size": "90GR",
+   "size": "90 g",
    "desc": "Flaky puff pastry filled with chicken and mushrooms."
   },
   "quiche-salmon-spinach-165gr": {
-   "en": "QUICHE SALMON & SPINACH | 165gr",
+   "en": "Quiche Salmon & Spinach",
    "cat": "baked-snacks",
    "price": 21,
-   "size": "165gr",
+   "size": "165 g",
    "desc": "A classic quiche made with tender salmon, spinach, cheese and a smooth, savory egg…"
   },
   "quiche-vegetables-165gr": {
-   "en": "QUICHE VEGETABLES | 165gr",
+   "en": "Quiche Vegetables",
    "cat": "baked-snacks",
    "price": 15,
-   "size": "165gr",
+   "size": "165 g",
    "desc": "A classic quiche with cheese and vegetable mix - zucchini, spinach, broccoli and capsicum"
   },
   "quiche-chicken-mushroom-165gr": {
-   "en": "QUICHE CHICKEN MUSHROOM | 165gr",
+   "en": "Quiche Chicken Mushroom",
    "cat": "baked-snacks",
    "price": 19,
-   "size": "165gr",
+   "size": "165 g",
    "desc": "A classic quiche with chicken, cheese and mushroom"
   },
   "sochnik-small-40g": {
-   "en": "SOCHNIK SMALL | 40G",
+   "en": "Sochnik Small",
    "cat": "baked-snacks",
    "price": 7,
-   "size": "40G",
+   "size": "40 g",
    "desc": "Shortcrust pastry, Cottage cheese"
   },
   "sochnik-large-100g": {
-   "en": "SOCHNIK LARGE | 100G",
+   "en": "Sochnik Large",
    "cat": "baked-snacks",
    "price": 9,
-   "size": "100G",
+   "size": "100 g",
    "desc": "Shortcrust pastry, Cottage cheese"
   },
   "vatrushka-90gr": {
-   "en": "VATRUSHKA | 90GR",
+   "en": "Vatrushka",
    "cat": "baked-snacks",
    "price": 10,
-   "size": "90GR",
+   "size": "90 g",
    "desc": "A soft bun with sweet cottage cheese filling."
   },
   "cheese-filo-pie-vertuta-cheese-135g": {
-   "en": "CHEESE FILO PIE ( VERTUTA CHEESE ) | 135G",
+   "en": "Cheese Filo Pie ( Vertuta Cheese )",
    "cat": "baked-snacks",
    "price": 17,
-   "size": "135G",
+   "size": "135 g",
    "desc": "Filo dough, Cottage cheese, Leek, Butter"
   },
   "spinach-filo-pie-vertuta-with-spinach-13": {
-   "en": "SPINACH FILO PIE ( VERTUTA WITH SPINACH ) | 135G",
+   "en": "Spinach Filo Pie ( Vertuta with Spinach )",
    "cat": "baked-snacks",
    "price": 17,
-   "size": "135G",
+   "size": "135 g",
    "desc": "Filo dough, Mozarella cheese, Spinach"
   },
   "samosa-filo-pie-w-potato-135gr": {
-   "en": "SAMOSA FILO PIE w/ POTATO | 135gr",
+   "en": "Samosa Filo Pie W/ Potato",
    "cat": "baked-snacks",
    "price": 13,
-   "size": "135gr",
+   "size": "135 g",
    "desc": "Filo dough, potato and green peas filling."
   },
   "crepe-potato-with-mushroom-90g": {
-   "en": "CREPE POTATO WITH MUSHROOM | 90G",
+   "en": "Crepe Potato with Mushroom",
    "cat": "baked-snacks",
    "price": 8,
-   "size": "90G"
+   "size": "90 g"
   },
   "crepe-with-beef-90g": {
-   "en": "CREPE WITH BEEF | 90G",
+   "en": "Crepe with Beef",
    "cat": "baked-snacks",
    "price": 17,
-   "size": "90G"
+   "size": "90 g"
   },
   "cherry-pirozhki-55gr": {
-   "en": "CHERRY PIROZHKI | 55GR",
+   "en": "Cherry Pirozhki",
    "cat": "baked-snacks",
    "price": 9,
-   "size": "55GR"
+   "size": "55 g"
   },
   "pirozhki-with-cabbage-55g": {
-   "en": "PIROZHKI WITH CABBAGE | 55G",
+   "en": "Pirozhki with Cabbage",
    "cat": "baked-snacks",
    "price": 6,
-   "size": "55G"
+   "size": "55 g"
   },
   "pirozhki-with-eggs-and-green-onion-55g": {
-   "en": "PIROZHKI WITH EGGS AND GREEN ONION | 55G",
+   "en": "Pirozhki with Eggs and Green Onion",
    "cat": "baked-snacks",
    "price": 8,
-   "size": "55G"
+   "size": "55 g"
   },
   "plain-milk-chocolate-cookie-65gr": {
-   "en": "Plain - milk chocolate cookie | 65gr",
+   "en": "Plain - Milk Chocolate Cookie",
    "cat": "cookies",
    "price": 10,
-   "size": "65gr",
+   "size": "65 g",
    "desc": "Classic cookie with milk chocolate chips in every bite."
   },
   "matcha-white-chocolate-cookie-65gr": {
-   "en": "Matcha White Chocolate Cookie | 65gr",
+   "en": "Matcha White Chocolate Cookie",
    "cat": "cookies",
    "price": 10,
-   "size": "65gr",
+   "size": "65 g",
    "desc": "Matcha cookie with white chocolate chips in every bite."
   },
   "spiderman-cookies-50gr": {
-   "en": "Spiderman cookies 50gr",
+   "en": "Spiderman Cookies 50gr",
    "cat": "cookies",
    "price": 12,
-   "size": "50gr",
    "desc": "Vanilla and chocolate sable cookies"
   },
   "toffee-cream-cookies-300g": {
-   "en": "TOFFEE CREAM COOKIES | 300G",
+   "en": "Toffee Cream Cookies",
    "cat": "cookies",
    "price": 32,
-   "size": "300G"
+   "size": "300 g"
   },
   "toffee-cream-cookies-500g": {
-   "en": "TOFFEE CREAM COOKIES | 500G",
+   "en": "Toffee Cream Cookies",
    "cat": "cookies",
    "price": 46,
-   "size": "500G"
+   "size": "500 g"
   },
   "pistachio-cookies-150g": {
-   "en": "PISTACHIO COOKIES | 150G",
+   "en": "Pistachio Cookies",
    "cat": "cookies",
    "price": 23,
-   "size": "150G"
+   "size": "150 g"
   },
   "dates-cookies-200g": {
-   "en": "DATES COOKIES | 200G",
+   "en": "Dates Cookies",
    "cat": "cookies",
    "price": 23,
-   "size": "200G",
+   "size": "200 g",
    "desc": "Dates, shortbread"
   },
   "chocolate-chips-cookies-200g": {
-   "en": "CHOCOLATE CHIPS COOKIES | 200G",
+   "en": "Chocolate Chips Cookies",
    "cat": "cookies",
    "price": 30,
-   "size": "200G"
+   "size": "200 g"
   },
   "chocolate-cookies-200g": {
-   "en": "CHOCOLATE COOKIES | 200G",
+   "en": "Chocolate Cookies",
    "cat": "cookies",
    "price": 30,
-   "size": "200G"
+   "size": "200 g"
   },
   "borodinsky-rye-bread-600g": {
-   "en": "BORODINSKY RYE BREAD | 600G",
+   "en": "Borodinsky Rye Bread",
    "cat": "breads-white-brown",
    "price": 16,
-   "size": "600G",
+   "size": "600 g",
    "desc": "Rye Flour, Water, Coriander Powder, Rye Malt Powder, Wheat Flour, Sugar, Wholemeal Wheat…"
   },
   "rye-bread-half-450g": {
-   "en": "RYE BREAD HALF | 450G",
+   "en": "Rye Bread Half",
    "cat": "breads-white-brown",
    "price": 12,
-   "size": "450G",
+   "size": "450 g",
    "desc": "Wheat flour, sourdough, rye flour, sugar, honey, salt, yeast"
   },
   "white-loaf-bread-400g": {
-   "en": "WHITE LOAF BREAD | 400G",
+   "en": "White Loaf Bread",
    "cat": "breads-white-brown",
    "price": 10,
-   "size": "400G",
+   "size": "400 g",
    "desc": "flour, salt and yeast"
   },
   "tartine-sourdough-bread-500g": {
-   "en": "TARTINE SOURDOUGH BREAD | 500G",
+   "en": "Tartine Sourdough Bread",
    "cat": "breads-white-brown",
    "price": 13,
-   "size": "500G",
+   "size": "500 g",
    "desc": "flour, sourdough and salt"
   },
   "bumblebee": {
-   "en": "BUMBLEBEE",
+   "en": "Bumblebee",
    "cat": "cold-beverages-iced-drinks",
    "price": 12.7
   },
   "fresh-orange-juice": {
-   "en": "FRESH ORANGE JUICE",
+   "en": "Fresh Orange Juice",
    "cat": "cold-beverages-iced-drinks",
    "price": 10.4
   },
   "iced-black-coffee": {
-   "en": "ICED BLACK COFFEE",
+   "en": "Iced Black Coffee",
    "cat": "cold-beverages-iced-drinks",
    "price": 8,
    "desc": "16oz 15gm (coffe ground)/60ml(water)/400ml (water)/ 5-6pcs (cube ice)"
   },
   "iced-caffe-latte": {
-   "en": "ICED CAFFE LATTE",
+   "en": "Iced Caffe Latte",
    "cat": "cold-beverages-iced-drinks",
    "price": 9,
    "desc": "16oz 15gm (coffe ground)/60ml (water)/ 400ml(milk)/5-6pcs (cube ice)"
   },
   "iced-dark-chocolate": {
-   "en": "ICED DARK CHOCOLATE",
+   "en": "Iced Dark Chocolate",
    "cat": "cold-beverages-iced-drinks",
    "price": 21
   },
   "iced-matcha-latte": {
-   "en": "ICED MATCHA LATTE",
+   "en": "Iced Matcha Latte",
    "cat": "cold-beverages-iced-drinks",
    "price": 20.9
   },
   "iced-spanish-latte": {
-   "en": "ICED SPANISH LATTE",
+   "en": "Iced Spanish Latte",
    "cat": "cold-beverages-iced-drinks",
    "price": 12.7
   },
   "iced-mocha-latte": {
-   "en": "ICED MOCHA LATTE",
+   "en": "Iced Mocha Latte",
    "cat": "cold-beverages-iced-drinks",
    "price": 12.7
   },
   "banana-salted-caramel-milkshake": {
-   "en": "BANANA & SALTED CARAMEL MILKSHAKE",
+   "en": "Banana & Salted Caramel Milkshake",
    "cat": "cold-beverages-milkshake",
    "price": 21.6,
    "desc": "(Banana & Salted Caramel blended with milk)"
   },
   "choco-cherry-milkshake": {
-   "en": "CHOCO CHERRY MILKSHAKE",
+   "en": "Choco Cherry Milkshake",
    "cat": "cold-beverages-milkshake",
    "price": 21.6,
    "desc": "(Chocolate & Cherry blended with milk)"
   },
   "strawberry-white-chocolate-milkshake": {
-   "en": "STRAWBERRY & WHITE CHOCOLATE MILKSHAKE",
+   "en": "Strawberry & White Chocolate Milkshake",
    "cat": "cold-beverages-milkshake",
    "price": 21.6,
    "desc": "(Strawberry & White Chocolate blended with milk)"
   },
   "vanilla-milkshake": {
-   "en": "VANILLA MILKSHAKE",
+   "en": "Vanilla Milkshake",
    "cat": "cold-beverages-milkshake",
    "price": 21.6,
    "desc": "(Vanilla blended with milk)"
   },
   "superfood-smoothie": {
-   "en": "SUPERFOOD SMOOTHIE",
+   "en": "Superfood Smoothie",
    "cat": "cold-beverages-smoothie",
    "price": 20.4,
    "desc": "(Acai, Banana, Mango, Blueberry)"
   },
   "coco-colada-smoothie": {
-   "en": "COCO COLADA SMOOTHIE",
+   "en": "Coco Colada Smoothie",
    "cat": "cold-beverages-smoothie",
    "price": 20.4,
    "desc": "(Banana, Pineapple, Coconut)"
   },
   "detox-delight-smoothie": {
-   "en": "DETOX DELIGHT SMOOTHIE",
+   "en": "Detox Delight Smoothie",
    "cat": "cold-beverages-smoothie",
    "price": 20.4,
    "desc": "(Spinach, Celery, Broccoli, Mango, Banana, Pineapple)"
   },
   "raspberry-mix-smoothie": {
-   "en": "RASPBERRY MIX SMOOTHIE",
+   "en": "Raspberry Mix Smoothie",
    "cat": "cold-beverages-smoothie",
    "price": 20.4,
    "desc": "(Raspberry, Bٍٍlueberry, Banana)"
   },
   "strawberry-mix-smoothie": {
-   "en": "STRAWBERRY MIX SMOOTHIE",
+   "en": "Strawberry Mix Smoothie",
    "cat": "cold-beverages-smoothie",
    "price": 20.4,
    "desc": "(Strawberry, Banana, Cherry, Papaya)"
   },
   "super-fruity-smoothie": {
-   "en": "SUPER FRUITY SMOOTHIE",
+   "en": "Super Fruity Smoothie",
    "cat": "cold-beverages-smoothie",
    "price": 20.4,
    "desc": "(Melon, Strawberry, Mango)"
   },
   "vitamin-boom-smoothie": {
-   "en": "VITAMIN BOOM SMOOTHIE",
+   "en": "Vitamin Boom Smoothie",
    "cat": "cold-beverages-smoothie",
    "price": 20.4,
    "desc": "(Mango, Pineapple, Passion Fruit)"
   },
   "arabic-coffee-full": {
-   "en": "ARABIC COFFEE FULL",
+   "en": "Arabic Coffee Full",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 25
   },
   "arabic-coffee-half": {
-   "en": "ARABIC COFFEE HALF",
+   "en": "Arabic Coffee Half",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 15
   },
   "black-coffee": {
-   "en": "BLACK COFFEE",
+   "en": "Black Coffee",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 8
   },
   "caffe-latte": {
-   "en": "CAFFE LATTE",
+   "en": "Caffe Latte",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 9,
    "desc": "7.5gm (ground coffe) -30ml(water)-250ml(milk)"
   },
   "cappuccino-coffee": {
-   "en": "CAPPUCCINO COFFEE",
+   "en": "Cappuccino Coffee",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 6.9,
    "desc": "7.5gm (ground coffe) -30ml(water)-250ml(milk)"
   },
   "espresso": {
-   "en": "ESPRESSO",
+   "en": "Espresso",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 6.9,
    "desc": "7.5gm (ground coffe)- 30ml"
   },
   "espresso-coffee-double": {
-   "en": "ESPRESSO COFFEE DOUBLE",
+   "en": "Espresso Coffee Double",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 8.1,
    "desc": "15gm (ground coffe)-60ml"
   },
   "flat-white-coffee": {
-   "en": "FLAT WHITE COFFEE",
+   "en": "Flat White Coffee",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 12.7
   },
   "hot-chocolate-dark": {
-   "en": "HOT CHOCOLATE DARK",
+   "en": "Hot Chocolate Dark",
    "cat": "hot-beverages-coffee-chocolate-drinks",
    "price": 21,
    "desc": "30gm(dark chocolate)/250ml (milk)/cocoa powder on the top"
   },
   "spanish-latte-8oz": {
-   "en": "SPANISH LATTE 8oz",
+   "en": "Spanish Latte 8oz",
    "cat": "hot-beverages-coffee-chocolate-drinks",
-   "price": 12.7,
-   "size": "8oz"
+   "price": 12.7
   },
   "ceylon-earl-grey-tea-large-teapot": {
-   "en": "CEYLON EARL GREY TEA LARGE TEAPOT",
+   "en": "Ceylon Earl Grey Tea Large Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 18
   },
   "ceylon-earl-grey-tea-small-teapot": {
-   "en": "CEYLON EARL GREY TEA SMALL TEAPOT",
+   "en": "Ceylon Earl Grey Tea Small Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 12
   },
   "english-breakfast-tea-large-teapot": {
-   "en": "ENGLISH BREAKFAST TEA LARGE TEAPOT",
+   "en": "English Breakfast Tea Large Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 18
   },
   "english-breakfast-tea-small-teapot": {
-   "en": "ENGLISH BREAKFAST TEA SMALL TEAPOT",
+   "en": "English Breakfast Tea Small Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 12
   },
   "green-tea-jasmine-large-teapot": {
-   "en": "GREEN TEA JASMINE LARGE TEAPOT",
+   "en": "Green Tea Jasmine Large Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 18
   },
   "green-tea-jasmine-small-teapot": {
-   "en": "GREEN TEA JASMINE SMALL TEAPOT",
+   "en": "Green Tea Jasmine Small Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 12
   },
   "green-tea-mint-large-teapot": {
-   "en": "GREEN TEA MINT LARGE TEAPOT",
+   "en": "Green Tea Mint Large Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 18
   },
   "green-tea-mint-small-teapot": {
-   "en": "GREEN TEA MINT SMALL TEAPOT",
+   "en": "Green Tea Mint Small Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 12
   },
   "green-tea-natural-large-teapot": {
-   "en": "GREEN TEA NATURAL LARGE TEAPOT",
+   "en": "Green Tea Natural Large Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 18
   },
   "green-tea-natural-small-teapot": {
-   "en": "GREEN TEA NATURAL SMALL TEAPOT",
+   "en": "Green Tea Natural Small Teapot",
    "cat": "hot-beverages-tea-drinks",
    "price": 12
   },
   "candle-fire-flares-1x2pcs": {
-   "en": "CANDLE FIRE FLARES (1X2PCS)",
+   "en": "Candle Fire Flares (1 x 2 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 13.5,
-   "size": "(1X2PCS)"
+   "price": 13.5
   },
   "candle-number-1-1pc": {
-   "en": "CANDLE NUMBER 1 (1PC)",
+   "en": "Candle Number 1 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-2-1pc": {
-   "en": "CANDLE NUMBER 2 (1PC)",
+   "en": "Candle Number 2 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-3-1pc": {
-   "en": "CANDLE NUMBER 3 (1PC)",
+   "en": "Candle Number 3 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-4-1pc": {
-   "en": "CANDLE NUMBER 4 (1PC)",
+   "en": "Candle Number 4 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-5-1pc": {
-   "en": "CANDLE NUMBER 5 (1PC)",
+   "en": "Candle Number 5 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-6-1pc": {
-   "en": "CANDLE NUMBER 6 (1PC)",
+   "en": "Candle Number 6 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-7-1pc": {
-   "en": "CANDLE NUMBER 7 (1PC)",
+   "en": "Candle Number 7 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-8-1pc": {
-   "en": "CANDLE NUMBER 8 (1PC)",
+   "en": "Candle Number 8 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-9-1pc": {
-   "en": "CANDLE NUMBER 9 (1PC)",
+   "en": "Candle Number 9 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-number-0-1pc": {
-   "en": "CANDLE NUMBER 0 (1PC)",
+   "en": "Candle Number 0 (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1PC)"
+   "price": 8.25
   },
   "candle-mickey-1pc": {
-   "en": "CANDLE MICKEY (1PC)",
+   "en": "Candle Mickey (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 21,
-   "size": "(1PC)"
+   "price": 21
   },
   "candle-minnie-1pc": {
-   "en": "CANDLE MINNIE (1PC)",
+   "en": "Candle Minnie (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 21,
-   "size": "(1PC)"
+   "price": 21
   },
   "candle-real-madrid-1pc": {
-   "en": "CANDLE REAL MADRID (1PC)",
+   "en": "Candle Real Madrid (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 15.75,
-   "size": "(1PC)"
+   "price": 15.75
   },
   "candle-fcb-1pc": {
-   "en": "CANDLE FCB (1PC)",
+   "en": "Candle Fcb (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 15.75,
-   "size": "(1PC)"
+   "price": 15.75
   },
   "candle-soccer-ball-1set": {
-   "en": "CANDLE SOCCER BALL (1SET)",
+   "en": "Candle Soccer Ball (1set)",
    "cat": "candle-toppers-candles",
    "price": 15.75
   },
   "candle-magic-relight-1x10pcs": {
-   "en": "CANDLE MAGIC RELIGHT (1X10PCS)",
+   "en": "Candle Magic Relight (1 x 10 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 10.5,
-   "size": "(1X10PCS)"
+   "price": 10.5
   },
   "candles-display-colour-with-flower-shape": {
-   "en": "CANDLES DISPLAY COLOUR WITH FLOWER SHAPE (1x24PCS)",
+   "en": "Candles Display Colour with Flower Shape (1 x 24 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1x24PCS)"
+   "price": 8.25
   },
   "candles-with-colour-flames-1x6pcs": {
-   "en": "CANDLES WITH COLOUR FLAMES (1x6PCS)",
+   "en": "Candles with Colour Flames (1 x 6 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 15.75,
-   "size": "(1x6PCS)"
+   "price": 15.75
   },
   "candles-display-2d-super-hero-girls-1pc": {
-   "en": "CANDLES DISPLAY 2D SUPER HERO GIRLS (1PC)",
+   "en": "Candles Display 2d Super Hero Girls (1 pc)",
    "cat": "candle-toppers-candles",
-   "price": 15.75,
-   "size": "(1PC)"
+   "price": 15.75
   },
   "candle-stripes-dots-lime-1x16pcs": {
-   "en": "CANDLE STRIPES & DOTS - LIME (1X16PCS)",
+   "en": "Candle Stripes & Dots - Lime (1 x 16 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 13.5,
-   "size": "(1X16PCS)"
+   "price": 13.5
   },
   "candle-stripes-dots-orange-1x16pcs": {
-   "en": "CANDLE STRIPES & DOTS - ORANGE (1X16PCS)",
+   "en": "Candle Stripes & Dots - Orange (1 x 16 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 13.5,
-   "size": "(1X16PCS)"
+   "price": 13.5
   },
   "candle-stripes-dots-purple-1x16pcs": {
-   "en": "CANDLE STRIPES & DOTS - PURPLE (1X16PCS)",
+   "en": "Candle Stripes & Dots - Purple (1 x 16 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 13.5,
-   "size": "(1X16PCS)"
+   "price": 13.5
   },
   "candle-stripes-dots-yellow-1x16pcs": {
-   "en": "CANDLE STRIPES & DOTS - YELLOW (1X16PCS)",
+   "en": "Candle Stripes & Dots - Yellow (1 x 16 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 13.5,
-   "size": "(1X16PCS)"
+   "price": 13.5
   },
   "candle-stripes-green-1x24pcs": {
-   "en": "CANDLE STRIPES GREEN (1X24PCS)",
+   "en": "Candle Stripes Green (1 x 24 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1X24PCS)"
+   "price": 8.25
   },
   "candle-stripes-purple-1x24pcs": {
-   "en": "CANDLE STRIPES PURPLE (1X24PCS)",
+   "en": "Candle Stripes Purple (1 x 24 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1X24PCS)"
+   "price": 8.25
   },
   "candle-stripes-pink-1x24pcs": {
-   "en": "CANDLE STRIPES PINK (1X24PCS)",
+   "en": "Candle Stripes Pink (1 x 24 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1X24PCS)"
+   "price": 8.25
   },
   "candle-stripes-red-1x24pcs": {
-   "en": "CANDLE STRIPES RED (1X24PCS)",
+   "en": "Candle Stripes Red (1 x 24 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1X24PCS)"
+   "price": 8.25
   },
   "candle-stripes-yellow-1x24pcs": {
-   "en": "CANDLE STRIPES YELLOW (1X24PCS)",
+   "en": "Candle Stripes Yellow (1 x 24 pcs)",
    "cat": "candle-toppers-candles",
-   "price": 8.25,
-   "size": "(1X24PCS)"
+   "price": 8.25
   },
   "cake-topper-happy-birthday-gold-plain": {
-   "en": "CAKE TOPPER \"HAPPY BIRTHDAY\" GOLD PLAIN",
+   "en": "Cake Topper \"happy Birthday\" Gold Plain",
    "cat": "candle-toppers-cake-toppers",
    "price": 15
   },
   "cake-topper-happy-birthday-gold-with-hea": {
-   "en": "CAKE TOPPER \"HAPPY BIRTHDAY\" GOLD WITH HEART",
+   "en": "Cake Topper \"happy Birthday\" Gold with Heart",
    "cat": "candle-toppers-cake-toppers",
    "price": 15
   },
   "cake-topper-happy-birthday-gold-circle": {
-   "en": "CAKE TOPPER \"HAPPY BIRTHDAY\" GOLD CIRCLE",
+   "en": "Cake Topper \"happy Birthday\" Gold Circle",
    "cat": "candle-toppers-cake-toppers",
    "price": 15
   },
   "cake-topper-happy-birthday-gold-with-sta": {
-   "en": "CAKE TOPPER \"HAPPY BIRTHDAY\" GOLD WITH STAR",
+   "en": "Cake Topper \"happy Birthday\" Gold with Star",
    "cat": "candle-toppers-cake-toppers",
    "price": 15
   },
   "cake-topper-happy-birthday-gold-small": {
-   "en": "CAKE TOPPER \"HAPPY BIRTHDAY\" GOLD SMALL",
+   "en": "Cake Topper \"happy Birthday\" Gold Small",
    "cat": "candle-toppers-cake-toppers",
    "price": 3
   },
   "cake-topper-happy-birthday-gold-with-but": {
-   "en": "CAKE TOPPER \"HAPPY BIRTHDAY\" GOLD WITH BUTTERFLY",
+   "en": "Cake Topper \"happy Birthday\" Gold with Butterfly",
    "cat": "candle-toppers-cake-toppers",
    "price": 15
   },
   "cake-topper-congrats-grad-gold-with-hat": {
-   "en": "CAKE TOPPER \"CONGRATS GRAD\" GOLD WITH HAT",
+   "en": "Cake Topper \"congrats Grad\" Gold with Hat",
    "cat": "candle-toppers-cake-toppers",
    "price": 15
   },
   "cake-topper-graduation-hat-black": {
-   "en": "CAKE TOPPER \"GRADUATION HAT\" BLACK",
+   "en": "Cake Topper \"graduation Hat\" Black",
    "cat": "candle-toppers-cake-toppers",
    "price": 15
   }
@@ -6820,7 +6783,7 @@
  },
  "design_cakes": {
   "donut-tower-1-mono-color-white-d20-h45": {
-   "name": "DONUT TOWER 1 MONO COLOR(WHITE) (D20 H45)",
+   "name": "Donut Tower 1 Mono Color(White) (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6830,7 +6793,7 @@
    "url": "https://katrina.ae/single/7464"
   },
   "donut-tower-10-pink-green-tropical-theme": {
-   "name": "DONUT TOWER 10 PINK & GREEN TROPICAL THEME (D20 H45)",
+   "name": "Donut Tower 10 Pink & Green Tropical Theme (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6840,7 +6803,7 @@
    "url": "https://katrina.ae/single/7472"
   },
   "donut-tower-11-multi-color-unicorn-d20-h": {
-   "name": "DONUT TOWER 11 MULTI COLOR UNICORN (D20 H45)",
+   "name": "Donut Tower 11 Multi Color Unicorn (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6850,7 +6813,7 @@
    "url": "https://katrina.ae/single/7473"
   },
   "donut-tower-12-white-with-flowers-gold-d": {
-   "name": "DONUT TOWER 12 WHITE WITH FLOWERS & GOLD (D20 H45)",
+   "name": "Donut Tower 12 White with Flowers & Gold (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6860,7 +6823,7 @@
    "url": "https://katrina.ae/single/7474"
   },
   "donut-tower-2-pink-d20-h45": {
-   "name": "DONUT TOWER 2 PINK (D20 H45)",
+   "name": "Donut Tower 2 Pink (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6870,7 +6833,7 @@
    "url": "https://katrina.ae/single/7465"
   },
   "donut-tower-3-white-pink-d20-h45": {
-   "name": "DONUT TOWER 3 WHITE & PINK (D20 H45)",
+   "name": "Donut Tower 3 White & Pink (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6880,7 +6843,7 @@
    "url": "https://katrina.ae/single/7466"
   },
   "donut-tower-4-multi-color-d20-h45": {
-   "name": "DONUT TOWER 4 MULTI COLOR (D20 H45)",
+   "name": "Donut Tower 4 Multi Color (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6890,7 +6853,7 @@
    "url": "https://katrina.ae/single/7467"
   },
   "donut-tower-5-halloween-themed-d20-h45": {
-   "name": "DONUT TOWER 5 HALLOWEEN THEMED (D20 H45)",
+   "name": "Donut Tower 5 Halloween Themed (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6900,7 +6863,7 @@
    "url": "https://katrina.ae/single/7468"
   },
   "donut-tower-7-sea-creatures-d20-h45": {
-   "name": "DONUT TOWER 7 SEA CREATURES (D20 H45)",
+   "name": "Donut Tower 7 Sea Creatures (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6910,7 +6873,7 @@
    "url": "https://katrina.ae/single/7469"
   },
   "donut-tower-8-sharks-d20-h45": {
-   "name": "DONUT TOWER 8 SHARKS (D20 H45)",
+   "name": "Donut Tower 8 Sharks (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6920,7 +6883,7 @@
    "url": "https://katrina.ae/single/7470"
   },
   "donut-tower-9-white-with-sm-flowers-leav": {
-   "name": "DONUT TOWER 9 WHITE WITH SM.FLOWERS & LEAVES (D20 H45)",
+   "name": "Donut Tower 9 White with Sm.flowers & Leaves (D20 H45)",
    "themes": [
     "Tower of Sweets"
    ],
@@ -6930,7 +6893,7 @@
    "url": "https://katrina.ae/single/7471"
   },
   "spiderman-birthday-cake-s001-1-5-kg": {
-   "name": "SPIDERMAN BIRTHDAY CAKE S001 1.5 KG",
+   "name": "Spiderman Birthday Cake S001 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -6940,7 +6903,7 @@
    "url": "https://katrina.ae/single/4955"
   },
   "spiderman-birthday-cake-s002-with-one-to": {
-   "name": "SPIDERMAN BIRTHDAY CAKE S002 WITH ONE TOY 1.5 KG",
+   "name": "Spiderman Birthday Cake S002 with One Toy 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -6950,7 +6913,7 @@
    "url": "https://katrina.ae/single/4956"
   },
   "spiderman-birthday-cake-s003-1-5-kg": {
-   "name": "SPIDERMAN BIRTHDAY CAKE S003 1.5 KG",
+   "name": "Spiderman Birthday Cake S003 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -6960,7 +6923,7 @@
    "url": "https://katrina.ae/single/4957"
   },
   "spiderman-birthday-cake-s004-1-5-kg": {
-   "name": "SPIDERMAN BIRTHDAY CAKE S004 1.5 KG",
+   "name": "Spiderman Birthday Cake S004 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -6970,7 +6933,7 @@
    "url": "https://katrina.ae/single/5576"
   },
   "spiderman-birthday-cake-s006-1-5-kg": {
-   "name": "SPIDERMAN BIRTHDAY CAKE S006 1.5 KG",
+   "name": "Spiderman Birthday Cake S006 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -6980,7 +6943,7 @@
    "url": "https://katrina.ae/single/5578"
   },
   "spiderman-birthday-cake-s007-5-kg": {
-   "name": "SPIDERMAN BIRTHDAY CAKE S007 5 KG",
+   "name": "Spiderman Birthday Cake S007 5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -6990,7 +6953,7 @@
    "url": "https://katrina.ae/single/5685"
   },
   "superheroes-birthday-cake-batman-2-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE (BATMAN) 2 KG",
+   "name": "Superheroes Birthday Cake (Batman) 2 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7000,7 +6963,7 @@
    "url": "https://katrina.ae/single/5669"
   },
   "superheroes-birthday-cake-ninja-turtles": {
-   "name": "SUPERHEROES BIRTHDAY CAKE (NINJA TURTLES) SH016 2 KG",
+   "name": "Superheroes Birthday Cake (Ninja Turtles) Sh016 2 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7010,7 +6973,7 @@
    "url": "https://katrina.ae/single/5675"
   },
   "superheroes-birthday-cake-2-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE 2 KG",
+   "name": "Superheroes Birthday Cake 2 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7019,7 +6982,7 @@
    "url": "https://katrina.ae/single/5668"
   },
   "superheroes-birthday-cake-sh001-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH001 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh001 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7029,7 +6992,7 @@
    "url": "https://katrina.ae/single/4964"
   },
   "superheroes-birthday-cake-sh002-with-one": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH002 WITH ONE TOY 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh002 with One Toy 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7039,7 +7002,7 @@
    "url": "https://katrina.ae/single/4965"
   },
   "superheroes-birthday-cake-sh003-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH003 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh003 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7049,7 +7012,7 @@
    "url": "https://katrina.ae/single/4966"
   },
   "superheroes-birthday-cake-sh004-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH004 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh004 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7059,7 +7022,7 @@
    "url": "https://katrina.ae/single/5579"
   },
   "superheroes-birthday-cake-sh005-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH005 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh005 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7069,7 +7032,7 @@
    "url": "https://katrina.ae/single/5580"
   },
   "superheroes-birthday-cake-sh006-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH006 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh006 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7079,7 +7042,7 @@
    "url": "https://katrina.ae/single/5581"
   },
   "superheroes-birthday-cake-sh007-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH007 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh007 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7089,7 +7052,7 @@
    "url": "https://katrina.ae/single/5582"
   },
   "superheroes-birthday-cake-sh008-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH008 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh008 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7099,7 +7062,7 @@
    "url": "https://katrina.ae/single/5583"
   },
   "superheroes-birthday-cake-sh009-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH009 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh009 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7109,7 +7072,7 @@
    "url": "https://katrina.ae/single/5584"
   },
   "superheroes-birthday-cake-sh010-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH010 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh010 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7119,7 +7082,7 @@
    "url": "https://katrina.ae/single/5585"
   },
   "superheroes-birthday-cake-sh011-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH011 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh011 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7129,7 +7092,7 @@
    "url": "https://katrina.ae/single/5586"
   },
   "superheroes-birthday-cake-sh012-1-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH012 1.5 KG",
+   "name": "Superheroes Birthday Cake Sh012 1.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7139,7 +7102,7 @@
    "url": "https://katrina.ae/single/5587"
   },
   "superheroes-birthday-cake-sh013-2kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH013 2KG",
+   "name": "Superheroes Birthday Cake Sh013 2kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7149,7 +7112,7 @@
    "url": "https://katrina.ae/single/5670"
   },
   "superheroes-birthday-cake-sh014-2-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH014 2.5 KG",
+   "name": "Superheroes Birthday Cake Sh014 2.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7159,7 +7122,7 @@
    "url": "https://katrina.ae/single/5672"
   },
   "superheroes-birthday-cake-sh015-2-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH015 2 KG",
+   "name": "Superheroes Birthday Cake Sh015 2 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7169,7 +7132,7 @@
    "url": "https://katrina.ae/single/5674"
   },
   "superheroes-birthday-cake-sh017-transfor": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH017 (TRANSFORMERS) 2 KG",
+   "name": "Superheroes Birthday Cake Sh017 (Transformers) 2 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7179,7 +7142,7 @@
    "url": "https://katrina.ae/single/5676"
   },
   "superheroes-birthday-cake-sh018-2-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH018 2 KG",
+   "name": "Superheroes Birthday Cake Sh018 2 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7189,7 +7152,7 @@
    "url": "https://katrina.ae/single/5677"
   },
   "superheroes-birthday-cake-sh019-2-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH019 2.5 KG",
+   "name": "Superheroes Birthday Cake Sh019 2.5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7199,7 +7162,7 @@
    "url": "https://katrina.ae/single/5678"
   },
   "superheroes-birthday-cake-sh020-4-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH020 4 KG",
+   "name": "Superheroes Birthday Cake Sh020 4 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7209,7 +7172,7 @@
    "url": "https://katrina.ae/single/5679"
   },
   "superheroes-birthday-cake-sh021-4-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH021 4 KG",
+   "name": "Superheroes Birthday Cake Sh021 4 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7219,7 +7182,7 @@
    "url": "https://katrina.ae/single/5680"
   },
   "superheroes-birthday-cake-sh022-4-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH022 4 KG",
+   "name": "Superheroes Birthday Cake Sh022 4 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7229,7 +7192,7 @@
    "url": "https://katrina.ae/single/5681"
   },
   "superheroes-birthday-cake-sh023-4-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH023 4 KG",
+   "name": "Superheroes Birthday Cake Sh023 4 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7239,7 +7202,7 @@
    "url": "https://katrina.ae/single/5682"
   },
   "superheroes-birthday-cake-sh024-5-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH024 5 KG",
+   "name": "Superheroes Birthday Cake Sh024 5 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7249,7 +7212,7 @@
    "url": "https://katrina.ae/single/5683"
   },
   "superheroes-birthday-cake-sh025-4-kg": {
-   "name": "SUPERHEROES BIRTHDAY CAKE SH025 4 KG",
+   "name": "Superheroes Birthday Cake Sh025 4 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7259,7 +7222,7 @@
    "url": "https://katrina.ae/single/5684"
   },
   "superheroues-birthday-cake-batman-2-2-kg": {
-   "name": "SUPERHEROUES BIRTHDAY CAKE (BATMAN-2) 2 KG",
+   "name": "Superheroues Birthday Cake (Batman-2) 2 Kg",
    "themes": [
     "Superhero Cakes"
    ],
@@ -7269,7 +7232,7 @@
    "url": "https://katrina.ae/single/5671"
   },
   "design-cake-75": {
-   "name": "DESIGN CAKE 75",
+   "name": "Design Cake 75",
    "themes": [
     "Wedding cakes"
    ],
@@ -7278,7 +7241,7 @@
    "url": "https://katrina.ae/single/2909"
   },
   "design-cake-87": {
-   "name": "DESIGN CAKE 87",
+   "name": "Design Cake 87",
    "themes": [
     "Wedding cakes"
    ],
@@ -7287,7 +7250,7 @@
    "url": "https://katrina.ae/single/2961"
   },
   "wedding-cake-w01-18-kg": {
-   "name": "WEDDING CAKE W01 18 KG",
+   "name": "Wedding Cake W01 18 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7297,7 +7260,7 @@
    "url": "https://katrina.ae/single/5956"
   },
   "wedding-cake-w03-5-kg": {
-   "name": "WEDDING CAKE W03 5 KG",
+   "name": "Wedding Cake W03 5 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7307,7 +7270,7 @@
    "url": "https://katrina.ae/single/5966"
   },
   "wedding-cake-w05-10-5-kg": {
-   "name": "WEDDING CAKE W05 10.5 KG",
+   "name": "Wedding Cake W05 10.5 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7317,7 +7280,7 @@
    "url": "https://katrina.ae/single/5963"
   },
   "wedding-cake-w07-14-kg": {
-   "name": "WEDDING CAKE W07 14 KG",
+   "name": "Wedding Cake W07 14 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7327,7 +7290,7 @@
    "url": "https://katrina.ae/single/5974"
   },
   "wedding-cake-w10-10-5-kg": {
-   "name": "WEDDING CAKE W10 10.5 KG",
+   "name": "Wedding Cake W10 10.5 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7336,7 +7299,7 @@
    "url": "https://katrina.ae/single/5958"
   },
   "wedding-cake-w11-19-kg": {
-   "name": "WEDDING CAKE W11 19 KG",
+   "name": "Wedding Cake W11 19 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7346,7 +7309,7 @@
    "url": "https://katrina.ae/single/5971"
   },
   "wedding-cake-w12-12-kg": {
-   "name": "WEDDING CAKE W12 12 KG",
+   "name": "Wedding Cake W12 12 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7355,7 +7318,7 @@
    "url": "https://katrina.ae/single/5959"
   },
   "wedding-cake-w13-7-kg": {
-   "name": "WEDDING CAKE W13 7 KG",
+   "name": "Wedding Cake W13 7 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7365,7 +7328,7 @@
    "url": "https://katrina.ae/single/5967"
   },
   "wedding-cake-w16-4-kg": {
-   "name": "WEDDING CAKE W16 4 KG",
+   "name": "Wedding Cake W16 4 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7375,7 +7338,7 @@
    "url": "https://katrina.ae/single/5965"
   },
   "wedding-cake-w18-24-kg": {
-   "name": "WEDDING CAKE W18 24 KG",
+   "name": "Wedding Cake W18 24 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7385,7 +7348,7 @@
    "url": "https://katrina.ae/single/5960"
   },
   "wedding-cake-w19-15-kg": {
-   "name": "WEDDING CAKE W19 15 KG",
+   "name": "Wedding Cake W19 15 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7395,7 +7358,7 @@
    "url": "https://katrina.ae/single/5964"
   },
   "wedding-cake-w20-9-5-kg": {
-   "name": "WEDDING CAKE W20 9.5 KG",
+   "name": "Wedding Cake W20 9.5 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7405,7 +7368,7 @@
    "url": "https://katrina.ae/single/5973"
   },
   "wedding-cake-w22-15-kg": {
-   "name": "WEDDING CAKE W22 15 KG",
+   "name": "Wedding Cake W22 15 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7415,7 +7378,7 @@
    "url": "https://katrina.ae/single/5957"
   },
   "wedding-cake-w34-10-5-kg": {
-   "name": "WEDDING CAKE W34 10.5 KG",
+   "name": "Wedding Cake W34 10.5 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7425,7 +7388,7 @@
    "url": "https://katrina.ae/single/5961"
   },
   "wedding-cake-w35-10-5-kg": {
-   "name": "WEDDING CAKE W35 10.5 KG",
+   "name": "Wedding Cake W35 10.5 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7435,7 +7398,7 @@
    "url": "https://katrina.ae/single/5975"
   },
   "wedding-cake-w37-5-kg": {
-   "name": "WEDDING CAKE W37 5 KG",
+   "name": "Wedding Cake W37 5 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7445,7 +7408,7 @@
    "url": "https://katrina.ae/single/5962"
   },
   "wedding-cake-w38-2-kg": {
-   "name": "WEDDING CAKE W38 2 KG",
+   "name": "Wedding Cake W38 2 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7455,7 +7418,7 @@
    "url": "https://katrina.ae/single/5972"
   },
   "wedding-cake-w43-4-kg": {
-   "name": "WEDDING CAKE W43 4 KG",
+   "name": "Wedding Cake W43 4 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7465,7 +7428,7 @@
    "url": "https://katrina.ae/single/5968"
   },
   "wedding-cake-w44-5-kg": {
-   "name": "WEDDING CAKE W44 5 KG",
+   "name": "Wedding Cake W44 5 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7475,7 +7438,7 @@
    "url": "https://katrina.ae/single/5969"
   },
   "wedding-cake-w49-2-kg": {
-   "name": "WEDDING CAKE W49 2 KG",
+   "name": "Wedding Cake W49 2 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7485,7 +7448,7 @@
    "url": "https://katrina.ae/single/5970"
   },
   "wedding-cake-w50-4-kg": {
-   "name": "WEDDING CAKE W50 4 KG",
+   "name": "Wedding Cake W50 4 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7495,7 +7458,7 @@
    "url": "https://katrina.ae/single/6097"
   },
   "wedding-cake-w51-4-kg": {
-   "name": "WEDDING CAKE W51 4 KG",
+   "name": "Wedding Cake W51 4 Kg",
    "themes": [
     "Wedding cakes"
    ],
@@ -7504,7 +7467,7 @@
    "url": "https://katrina.ae/single/6239"
   },
   "cartoon-theme-birthday-cake-ct001-with-o": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT001 WITH ONE TOY 1.5 KG",
+   "name": "Cartoon Theme Birthday Cake Ct001 with One Toy 1.5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7514,7 +7477,7 @@
    "url": "https://katrina.ae/single/4967"
   },
   "cartoon-theme-birthday-cake-ct002-with-o": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT002 WITH ONE TOY ONLY 1.5 KG",
+   "name": "Cartoon Theme Birthday Cake Ct002 with One Toy Only 1.5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7524,7 +7487,7 @@
    "url": "https://katrina.ae/single/4968"
   },
   "cartoon-theme-birthday-cake-ct003-with-o": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT003 WITH ONE TOY ONLY 1.5 KG",
+   "name": "Cartoon Theme Birthday Cake Ct003 with One Toy Only 1.5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7534,7 +7497,7 @@
    "url": "https://katrina.ae/single/4969"
   },
   "cartoon-theme-birthday-cake-ct004-1-5-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT004 1.5 KG",
+   "name": "Cartoon Theme Birthday Cake Ct004 1.5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7544,7 +7507,7 @@
    "url": "https://katrina.ae/single/5588"
   },
   "cartoon-theme-birthday-cake-ct005-1-5-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT005 1.5 KG",
+   "name": "Cartoon Theme Birthday Cake Ct005 1.5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7554,7 +7517,7 @@
    "url": "https://katrina.ae/single/5589"
   },
   "cartoon-theme-birthday-cake-ct006-1-5-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT006 1.5 KG",
+   "name": "Cartoon Theme Birthday Cake Ct006 1.5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7564,7 +7527,7 @@
    "url": "https://katrina.ae/single/5590"
   },
   "cartoon-theme-birthday-cake-ct007-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT007 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct007 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7574,7 +7537,7 @@
    "url": "https://katrina.ae/single/5781"
   },
   "cartoon-theme-birthday-cake-ct008-5-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT008 5 kg",
+   "name": "Cartoon Theme Birthday Cake Ct008 5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7584,7 +7547,7 @@
    "url": "https://katrina.ae/single/5784"
   },
   "cartoon-theme-birthday-cake-ct009-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT009 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct009 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7594,7 +7557,7 @@
    "url": "https://katrina.ae/single/5787"
   },
   "cartoon-theme-birthday-cake-ct010-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT010 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct010 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7604,7 +7567,7 @@
    "url": "https://katrina.ae/single/5788"
   },
   "cartoon-theme-birthday-cake-ct011-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT011 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct011 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7614,7 +7577,7 @@
    "url": "https://katrina.ae/single/5789"
   },
   "cartoon-theme-birthday-cake-ct012-3-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT012 3 kg",
+   "name": "Cartoon Theme Birthday Cake Ct012 3 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7624,7 +7587,7 @@
    "url": "https://katrina.ae/single/5790"
   },
   "cartoon-theme-birthday-cake-ct013-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT013 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct013 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7634,7 +7597,7 @@
    "url": "https://katrina.ae/single/5791"
   },
   "cartoon-theme-birthday-cake-ct014-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT014 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct014 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7644,7 +7607,7 @@
    "url": "https://katrina.ae/single/5792"
   },
   "cartoon-theme-birthday-cake-ct015-2-5-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT015 2.5 kg",
+   "name": "Cartoon Theme Birthday Cake Ct015 2.5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7654,7 +7617,7 @@
    "url": "https://katrina.ae/single/5793"
   },
   "cartoon-theme-birthday-cake-ct016-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT016 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct016 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7664,7 +7627,7 @@
    "url": "https://katrina.ae/single/5794"
   },
   "cartoon-theme-birthday-cake-ct017-2-5-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT017 2.5 kg",
+   "name": "Cartoon Theme Birthday Cake Ct017 2.5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7674,7 +7637,7 @@
    "url": "https://katrina.ae/single/5795"
   },
   "cartoon-theme-birthday-cake-ct018-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT018 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct018 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7684,7 +7647,7 @@
    "url": "https://katrina.ae/single/5796"
   },
   "cartoon-theme-birthday-cake-ct019-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT019 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct019 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7694,7 +7657,7 @@
    "url": "https://katrina.ae/single/5797"
   },
   "cartoon-theme-birthday-cake-ct020-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT020 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct020 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7704,7 +7667,7 @@
    "url": "https://katrina.ae/single/5798"
   },
   "cartoon-theme-birthday-cake-ct021-3-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT021 3 kg",
+   "name": "Cartoon Theme Birthday Cake Ct021 3 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7714,7 +7677,7 @@
    "url": "https://katrina.ae/single/5799"
   },
   "cartoon-theme-birthday-cake-ct022-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT022 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct022 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7724,7 +7687,7 @@
    "url": "https://katrina.ae/single/5800"
   },
   "cartoon-theme-birthday-cake-ct023-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT023 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct023 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7734,7 +7697,7 @@
    "url": "https://katrina.ae/single/5801"
   },
   "cartoon-theme-birthday-cake-ct024-4-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT024 4 kg",
+   "name": "Cartoon Theme Birthday Cake Ct024 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7744,7 +7707,7 @@
    "url": "https://katrina.ae/single/5803"
   },
   "cartoon-theme-birthday-cake-ct025-4-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT025 4 kg",
+   "name": "Cartoon Theme Birthday Cake Ct025 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7754,7 +7717,7 @@
    "url": "https://katrina.ae/single/5804"
   },
   "cartoon-theme-birthday-cake-ct026-4-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT026 4 kg",
+   "name": "Cartoon Theme Birthday Cake Ct026 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7764,7 +7727,7 @@
    "url": "https://katrina.ae/single/5805"
   },
   "cartoon-theme-birthday-cake-ct027-4-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT027 4 kg",
+   "name": "Cartoon Theme Birthday Cake Ct027 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7774,7 +7737,7 @@
    "url": "https://katrina.ae/single/5806"
   },
   "cartoon-theme-birthday-cake-ct028-5-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT028 5 kg",
+   "name": "Cartoon Theme Birthday Cake Ct028 5 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7784,7 +7747,7 @@
    "url": "https://katrina.ae/single/5807"
   },
   "cartoon-theme-birthday-cake-ct029-4-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT029 4 kg",
+   "name": "Cartoon Theme Birthday Cake Ct029 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7794,7 +7757,7 @@
    "url": "https://katrina.ae/single/5808"
   },
   "cartoon-theme-birthday-cake-ct030-4-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT030 4 kg",
+   "name": "Cartoon Theme Birthday Cake Ct030 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7804,7 +7767,7 @@
    "url": "https://katrina.ae/single/5809"
   },
   "cartoon-theme-birthday-cake-ct031-4-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT031 4 kg",
+   "name": "Cartoon Theme Birthday Cake Ct031 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7814,7 +7777,7 @@
    "url": "https://katrina.ae/single/5810"
   },
   "cartoon-theme-birthday-cake-ct032-4-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT032 4 kg",
+   "name": "Cartoon Theme Birthday Cake Ct032 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7824,7 +7787,7 @@
    "url": "https://katrina.ae/single/5811"
   },
   "cartoon-theme-birthday-cake-ct033-2-kg": {
-   "name": "CARTOON THEME BIRTHDAY CAKE CT033 2 kg",
+   "name": "Cartoon Theme Birthday Cake Ct033 2 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7834,7 +7797,7 @@
    "url": "https://katrina.ae/single/5812"
   },
   "design-cake-106": {
-   "name": "DESIGN CAKE 106",
+   "name": "Design Cake 106",
    "themes": [
     "Movies cakes"
    ],
@@ -7843,7 +7806,7 @@
    "url": "https://katrina.ae/single/2995"
   },
   "design-cake-107": {
-   "name": "DESIGN CAKE 107",
+   "name": "Design Cake 107",
    "themes": [
     "Movies cakes"
    ],
@@ -7852,7 +7815,7 @@
    "url": "https://katrina.ae/single/2996"
   },
   "design-cake-15": {
-   "name": "DESIGN CAKE 15",
+   "name": "Design Cake 15",
    "themes": [
     "Movies cakes"
    ],
@@ -7861,7 +7824,7 @@
    "url": "https://katrina.ae/single/2681"
   },
   "fortnite-birthday-cake-ft001-with-one-to": {
-   "name": "FORTNITE BIRTHDAY CAKE FT001 WITH ONE TOY",
+   "name": "Fortnite Birthday Cake Ft001 with One Toy",
    "themes": [
     "Movies cakes"
    ],
@@ -7871,7 +7834,7 @@
    "url": "https://katrina.ae/single/4958"
   },
   "fortnite-birthday-cake-ft002-with-one-to": {
-   "name": "FORTNITE BIRTHDAY CAKE FT002 WITH ONE TOY",
+   "name": "Fortnite Birthday Cake Ft002 with One Toy",
    "themes": [
     "Movies cakes"
    ],
@@ -7881,7 +7844,7 @@
    "url": "https://katrina.ae/single/4959"
   },
   "fortnite-birthday-cake-ft003": {
-   "name": "FORTNITE BIRTHDAY CAKE FT003",
+   "name": "Fortnite Birthday Cake Ft003",
    "themes": [
     "Movies cakes"
    ],
@@ -7891,7 +7854,7 @@
    "url": "https://katrina.ae/single/4960"
   },
   "girls-birthday-cake-g032-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G032 4 KG",
+   "name": "Girls Birthday Cake G032 4 Kg",
    "themes": [
     "Movies cakes"
    ],
@@ -7901,7 +7864,7 @@
    "url": "https://katrina.ae/single/5734"
   },
   "animal-cake-ac001-2-kg": {
-   "name": "ANIMAL CAKE AC001 2 KG",
+   "name": "Animal Cake Ac001 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -7911,7 +7874,7 @@
    "url": "https://katrina.ae/single/5852"
   },
   "animal-cake-ac002-2-kg": {
-   "name": "ANIMAL CAKE AC002 2 KG",
+   "name": "Animal Cake Ac002 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -7921,7 +7884,7 @@
    "url": "https://katrina.ae/single/5853"
   },
   "animal-cake-ac003-2-kg": {
-   "name": "ANIMAL CAKE AC003 2 KG",
+   "name": "Animal Cake Ac003 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -7931,7 +7894,7 @@
    "url": "https://katrina.ae/single/5854"
   },
   "animal-cake-ac004-2-kg": {
-   "name": "ANIMAL CAKE AC004 2 KG",
+   "name": "Animal Cake Ac004 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -7941,7 +7904,7 @@
    "url": "https://katrina.ae/single/5855"
   },
   "animal-cake-ac005-2-kg": {
-   "name": "ANIMAL CAKE AC005 2 KG",
+   "name": "Animal Cake Ac005 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -7951,7 +7914,7 @@
    "url": "https://katrina.ae/single/5856"
   },
   "animal-cake-ac006": {
-   "name": "ANIMAL CAKE AC006",
+   "name": "Animal Cake Ac006",
    "themes": [
     "Animals cakes"
    ],
@@ -7960,7 +7923,7 @@
    "url": "https://katrina.ae/single/5857"
   },
   "animal-cake-ac007-2-kg": {
-   "name": "ANIMAL CAKE AC007 2 KG",
+   "name": "Animal Cake Ac007 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -7970,7 +7933,7 @@
    "url": "https://katrina.ae/single/5858"
   },
   "animal-cake-ac008-4-kg": {
-   "name": "ANIMAL CAKE AC008 4 KG",
+   "name": "Animal Cake Ac008 4 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -7980,7 +7943,7 @@
    "url": "https://katrina.ae/single/5859"
   },
   "animal-cake-ac009-3-kg": {
-   "name": "ANIMAL CAKE AC009 3 KG",
+   "name": "Animal Cake Ac009 3 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -7990,7 +7953,7 @@
    "url": "https://katrina.ae/single/5860"
   },
   "animal-cake-ac010-5-kg": {
-   "name": "ANIMAL CAKE AC010 5 KG",
+   "name": "Animal Cake Ac010 5 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8000,7 +7963,7 @@
    "url": "https://katrina.ae/single/5861"
   },
   "animal-cake-ac011-5-kg": {
-   "name": "ANIMAL CAKE AC011 5 KG",
+   "name": "Animal Cake Ac011 5 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8010,7 +7973,7 @@
    "url": "https://katrina.ae/single/5862"
   },
   "animal-cake-ac012-2-kg": {
-   "name": "ANIMAL CAKE AC012 2 KG",
+   "name": "Animal Cake Ac012 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8020,7 +7983,7 @@
    "url": "https://katrina.ae/single/5863"
   },
   "animal-cake-ac013-2-kg": {
-   "name": "ANIMAL CAKE AC013 2 KG",
+   "name": "Animal Cake Ac013 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8030,7 +7993,7 @@
    "url": "https://katrina.ae/single/5864"
   },
   "animal-cake-ac014-2-kg": {
-   "name": "ANIMAL CAKE AC014 2 KG",
+   "name": "Animal Cake Ac014 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8040,7 +8003,7 @@
    "url": "https://katrina.ae/single/5876"
   },
   "animal-cake-ac015-2-kg": {
-   "name": "ANIMAL CAKE AC015 2 KG",
+   "name": "Animal Cake Ac015 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8050,7 +8013,7 @@
    "url": "https://katrina.ae/single/5877"
   },
   "animal-cake-ac017-3-kg": {
-   "name": "ANIMAL CAKE AC017 3 KG",
+   "name": "Animal Cake Ac017 3 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8060,7 +8023,7 @@
    "url": "https://katrina.ae/single/5878"
   },
   "animal-cake-ac018-5-kg": {
-   "name": "ANIMAL CAKE AC018 5 KG",
+   "name": "Animal Cake Ac018 5 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8070,7 +8033,7 @@
    "url": "https://katrina.ae/single/5879"
   },
   "animal-cake-ac019-2-5-kg": {
-   "name": "ANIMAL CAKE AC019 2.5 KG",
+   "name": "Animal Cake Ac019 2.5 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8080,7 +8043,7 @@
    "url": "https://katrina.ae/single/5880"
   },
   "animal-cake-ac020-2-kg": {
-   "name": "ANIMAL CAKE AC020 2 KG",
+   "name": "Animal Cake Ac020 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8090,7 +8053,7 @@
    "url": "https://katrina.ae/single/5881"
   },
   "animal-cake-ac021-2-kg": {
-   "name": "ANIMAL CAKE AC021 2 KG",
+   "name": "Animal Cake Ac021 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8100,7 +8063,7 @@
    "url": "https://katrina.ae/single/5882"
   },
   "animal-cake-ac022-5-kg": {
-   "name": "ANIMAL CAKE AC022 5 KG",
+   "name": "Animal Cake Ac022 5 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8110,7 +8073,7 @@
    "url": "https://katrina.ae/single/5883"
   },
   "animal-cake-ac023-2-kg": {
-   "name": "ANIMAL CAKE AC023 2 KG",
+   "name": "Animal Cake Ac023 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8120,7 +8083,7 @@
    "url": "https://katrina.ae/single/5884"
   },
   "animal-cake-ac024-5-kg": {
-   "name": "ANIMAL CAKE AC024 5 KG",
+   "name": "Animal Cake Ac024 5 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8130,7 +8093,7 @@
    "url": "https://katrina.ae/single/5885"
   },
   "animal-cake-ac025-2-kg": {
-   "name": "ANIMAL CAKE AC025 2 KG",
+   "name": "Animal Cake Ac025 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8140,7 +8103,7 @@
    "url": "https://katrina.ae/single/5886"
   },
   "animal-cake-ac026-2-kg": {
-   "name": "ANIMAL CAKE AC026 2 KG",
+   "name": "Animal Cake Ac026 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8150,7 +8113,7 @@
    "url": "https://katrina.ae/single/5887"
   },
   "animal-cake-ac027-4-kg": {
-   "name": "ANIMAL CAKE AC027 4 KG",
+   "name": "Animal Cake Ac027 4 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8160,7 +8123,7 @@
    "url": "https://katrina.ae/single/5888"
   },
   "animal-cake-ac028-4-kg": {
-   "name": "ANIMAL CAKE AC028 4 KG",
+   "name": "Animal Cake Ac028 4 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8170,7 +8133,7 @@
    "url": "https://katrina.ae/single/5889"
   },
   "animal-cake-ac029-2-kg": {
-   "name": "ANIMAL CAKE AC029 2 KG",
+   "name": "Animal Cake Ac029 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8180,7 +8143,7 @@
    "url": "https://katrina.ae/single/5890"
   },
   "animal-cake-ac030-2-kg": {
-   "name": "ANIMAL CAKE AC030 2 KG",
+   "name": "Animal Cake Ac030 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8190,7 +8153,7 @@
    "url": "https://katrina.ae/single/5892"
   },
   "animal-cake-ac031-4-kg": {
-   "name": "ANIMAL CAKE AC031 4 KG",
+   "name": "Animal Cake Ac031 4 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8200,7 +8163,7 @@
    "url": "https://katrina.ae/single/5893"
   },
   "animal-cake-ac032-2-kg": {
-   "name": "ANIMAL CAKE AC032 2 KG",
+   "name": "Animal Cake Ac032 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8210,7 +8173,7 @@
    "url": "https://katrina.ae/single/5894"
   },
   "animal-cake-ac033-2-kg": {
-   "name": "ANIMAL CAKE AC033 2 KG",
+   "name": "Animal Cake Ac033 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8220,7 +8183,7 @@
    "url": "https://katrina.ae/single/5895"
   },
   "animal-cake-ac034-2-kg": {
-   "name": "ANIMAL CAKE AC034 2 KG",
+   "name": "Animal Cake Ac034 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8230,7 +8193,7 @@
    "url": "https://katrina.ae/single/5896"
   },
   "animal-cake-ac035-2-kg": {
-   "name": "ANIMAL CAKE AC035 2 KG",
+   "name": "Animal Cake Ac035 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8240,7 +8203,7 @@
    "url": "https://katrina.ae/single/5897"
   },
   "animal-cake-ac036-2-kg": {
-   "name": "ANIMAL CAKE AC036 2 KG",
+   "name": "Animal Cake Ac036 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8250,7 +8213,7 @@
    "url": "https://katrina.ae/single/5898"
   },
   "animal-cake-ac037-2-kg": {
-   "name": "ANIMAL CAKE AC037 2 KG",
+   "name": "Animal Cake Ac037 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8260,7 +8223,7 @@
    "url": "https://katrina.ae/single/5899"
   },
   "animal-cake-ac038-3-kg": {
-   "name": "ANIMAL CAKE AC038 3 KG",
+   "name": "Animal Cake Ac038 3 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8270,7 +8233,7 @@
    "url": "https://katrina.ae/single/5900"
   },
   "animal-cake-ac039-2-kg": {
-   "name": "ANIMAL CAKE AC039 2 KG",
+   "name": "Animal Cake Ac039 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8280,7 +8243,7 @@
    "url": "https://katrina.ae/single/5901"
   },
   "animal-cake-ac040-2-kg": {
-   "name": "ANIMAL CAKE AC040 2 KG",
+   "name": "Animal Cake Ac040 2 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8290,7 +8253,7 @@
    "url": "https://katrina.ae/single/5902"
   },
   "animal-cake-ac041-4-kg": {
-   "name": "ANIMAL CAKE AC041 4 KG",
+   "name": "Animal Cake Ac041 4 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8300,7 +8263,7 @@
    "url": "https://katrina.ae/single/5903"
   },
   "animal-cake-ac042-4-kg": {
-   "name": "ANIMAL CAKE AC042 4 KG",
+   "name": "Animal Cake Ac042 4 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8310,7 +8273,7 @@
    "url": "https://katrina.ae/single/5904"
   },
   "animal-cake-ac043-4-kg": {
-   "name": "ANIMAL CAKE AC043 4 KG",
+   "name": "Animal Cake Ac043 4 Kg",
    "themes": [
     "Animals cakes"
    ],
@@ -8319,7 +8282,7 @@
    "url": "https://katrina.ae/single/5905"
   },
   "design-cake-09": {
-   "name": "DESIGN CAKE 09",
+   "name": "Design Cake 09",
    "themes": [
     "Animals cakes"
    ],
@@ -8328,7 +8291,7 @@
    "url": "https://katrina.ae/single/2629"
   },
   "design-cake-24": {
-   "name": "DESIGN CAKE 24",
+   "name": "Design Cake 24",
    "themes": [
     "Animals cakes"
    ],
@@ -8337,7 +8300,7 @@
    "url": "https://katrina.ae/single/2737"
   },
   "military-cake-mlc-001-2-kg": {
-   "name": "MILITARY CAKE MLC 001 2 KG",
+   "name": "Military Cake Mlc 001 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8347,7 +8310,7 @@
    "url": "https://katrina.ae/single/5838"
   },
   "military-cake-mlc-002-2-kg": {
-   "name": "MILITARY CAKE MLC 002 2 KG",
+   "name": "Military Cake Mlc 002 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8357,7 +8320,7 @@
    "url": "https://katrina.ae/single/5839"
   },
   "military-cake-mlc-003-2-kg": {
-   "name": "MILITARY CAKE MLC 003 2 KG",
+   "name": "Military Cake Mlc 003 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8367,7 +8330,7 @@
    "url": "https://katrina.ae/single/5840"
   },
   "military-cake-mlc-005-2-kg": {
-   "name": "MILITARY CAKE MLC 005 2 KG",
+   "name": "Military Cake Mlc 005 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8377,7 +8340,7 @@
    "url": "https://katrina.ae/single/5842"
   },
   "military-cake-mlc-006-2-kg": {
-   "name": "MILITARY CAKE MLC 006 2 KG",
+   "name": "Military Cake Mlc 006 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8387,7 +8350,7 @@
    "url": "https://katrina.ae/single/5843"
   },
   "military-cake-mlc-007-2-kg": {
-   "name": "MILITARY CAKE MLC 007 2 KG",
+   "name": "Military Cake Mlc 007 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8397,7 +8360,7 @@
    "url": "https://katrina.ae/single/5844"
   },
   "military-cake-mlc-008-2kg": {
-   "name": "MILITARY CAKE MLC 008 2KG",
+   "name": "Military Cake Mlc 008 2kg",
    "themes": [
     "Military cakes"
    ],
@@ -8407,7 +8370,7 @@
    "url": "https://katrina.ae/single/5845"
   },
   "military-cake-mlc-009-2-kg": {
-   "name": "MILITARY CAKE MLC 009 2 KG",
+   "name": "Military Cake Mlc 009 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8417,7 +8380,7 @@
    "url": "https://katrina.ae/single/5846"
   },
   "military-cake-mlc-010-2-kg": {
-   "name": "MILITARY CAKE MLC 010 2 KG",
+   "name": "Military Cake Mlc 010 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8427,7 +8390,7 @@
    "url": "https://katrina.ae/single/5847"
   },
   "military-cake-mlc-011-2-kg": {
-   "name": "MILITARY CAKE MLC 011 2 KG",
+   "name": "Military Cake Mlc 011 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8437,7 +8400,7 @@
    "url": "https://katrina.ae/single/5848"
   },
   "military-cake-mlc-012-2-kg": {
-   "name": "MILITARY CAKE MLC 012 2 KG",
+   "name": "Military Cake Mlc 012 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8447,7 +8410,7 @@
    "url": "https://katrina.ae/single/5849"
   },
   "military-cake-mlc-013-3-kg": {
-   "name": "MILITARY CAKE MLC 013 3 KG",
+   "name": "Military Cake Mlc 013 3 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8457,7 +8420,7 @@
    "url": "https://katrina.ae/single/5850"
   },
   "military-cake-mlc-014-2-kg": {
-   "name": "MILITARY CAKE MLC 014 2 KG",
+   "name": "Military Cake Mlc 014 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8467,7 +8430,7 @@
    "url": "https://katrina.ae/single/5851"
   },
   "military-cake-mlc-015-2-kg": {
-   "name": "MILITARY CAKE MLC 015 2 KG",
+   "name": "Military Cake Mlc 015 2 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8477,7 +8440,7 @@
    "url": "https://katrina.ae/single/5874"
   },
   "military-cake-mlc-016-3-kg": {
-   "name": "MILITARY CAKE MLC 016 3 KG",
+   "name": "Military Cake Mlc 016 3 Kg",
    "themes": [
     "Military cakes"
    ],
@@ -8487,7 +8450,7 @@
    "url": "https://katrina.ae/single/5875"
   },
   "baby-shark-birthday-cake-bs-001-1-5-kg": {
-   "name": "BABY SHARK BIRTHDAY CAKE BS 001 1.5 KG",
+   "name": "Baby Shark Birthday Cake Bs 001 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8496,7 +8459,7 @@
    "url": "https://katrina.ae/single/5607"
   },
   "baby-shark-birthday-cake-bs-003-1-5-kg": {
-   "name": "BABY SHARK BIRTHDAY CAKE BS 003 1.5 KG",
+   "name": "Baby Shark Birthday Cake Bs 003 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8505,7 +8468,7 @@
    "url": "https://katrina.ae/single/5609"
   },
   "boys-birthday-cake-b001-1-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B001 1.5 KG",
+   "name": "Boys Birthday Cake B001 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8515,7 +8478,7 @@
    "url": "https://katrina.ae/single/5627"
   },
   "boys-birthday-cake-b002-1-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B002 1.5 KG",
+   "name": "Boys Birthday Cake B002 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8525,7 +8488,7 @@
    "url": "https://katrina.ae/single/5628"
   },
   "boys-birthday-cake-b003-1-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B003 1.5 KG",
+   "name": "Boys Birthday Cake B003 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8535,7 +8498,7 @@
    "url": "https://katrina.ae/single/5629"
   },
   "boys-birthday-cake-b004-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B004 2 KG",
+   "name": "Boys Birthday Cake B004 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8545,7 +8508,7 @@
    "url": "https://katrina.ae/single/5695"
   },
   "boys-birthday-cake-b005-10-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B005 10.5 KG",
+   "name": "Boys Birthday Cake B005 10.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8554,7 +8517,7 @@
    "url": "https://katrina.ae/single/5752"
   },
   "boys-birthday-cake-b005-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B005 2 KG",
+   "name": "Boys Birthday Cake B005 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8564,7 +8527,7 @@
    "url": "https://katrina.ae/single/5753"
   },
   "boys-birthday-cake-b006-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B006 2 KG",
+   "name": "Boys Birthday Cake B006 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8574,7 +8537,7 @@
    "url": "https://katrina.ae/single/5754"
   },
   "boys-birthday-cake-b007-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B007 2 KG",
+   "name": "Boys Birthday Cake B007 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8584,7 +8547,7 @@
    "url": "https://katrina.ae/single/5755"
   },
   "boys-birthday-cake-b008-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B008 2 KG",
+   "name": "Boys Birthday Cake B008 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8594,7 +8557,7 @@
    "url": "https://katrina.ae/single/5757"
   },
   "boys-birthday-cake-b009-2-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B009 2.5 KG",
+   "name": "Boys Birthday Cake B009 2.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8604,7 +8567,7 @@
    "url": "https://katrina.ae/single/5758"
   },
   "boys-birthday-cake-b010-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B010 2 KG",
+   "name": "Boys Birthday Cake B010 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8614,7 +8577,7 @@
    "url": "https://katrina.ae/single/5759"
   },
   "boys-birthday-cake-b011-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B011 2 KG",
+   "name": "Boys Birthday Cake B011 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8624,7 +8587,7 @@
    "url": "https://katrina.ae/single/5760"
   },
   "boys-birthday-cake-b012-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B012 2 KG",
+   "name": "Boys Birthday Cake B012 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8634,7 +8597,7 @@
    "url": "https://katrina.ae/single/5761"
   },
   "boys-birthday-cake-b013-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B013 2 KG",
+   "name": "Boys Birthday Cake B013 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8644,7 +8607,7 @@
    "url": "https://katrina.ae/single/5762"
   },
   "boys-birthday-cake-b014-2-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B014 2.5 KG",
+   "name": "Boys Birthday Cake B014 2.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8654,7 +8617,7 @@
    "url": "https://katrina.ae/single/5763"
   },
   "boys-birthday-cake-b015-2-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B015 2.5 KG",
+   "name": "Boys Birthday Cake B015 2.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8664,7 +8627,7 @@
    "url": "https://katrina.ae/single/5764"
   },
   "boys-birthday-cake-b016-2-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B016 2.5 KG",
+   "name": "Boys Birthday Cake B016 2.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8674,7 +8637,7 @@
    "url": "https://katrina.ae/single/5765"
   },
   "boys-birthday-cake-b017-4-kg": {
-   "name": "BOYS BIRTHDAY CAKE B017 4 KG",
+   "name": "Boys Birthday Cake B017 4 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8684,7 +8647,7 @@
    "url": "https://katrina.ae/single/5766"
   },
   "boys-birthday-cake-b018-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B018 2 KG",
+   "name": "Boys Birthday Cake B018 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8694,7 +8657,7 @@
    "url": "https://katrina.ae/single/5767"
   },
   "boys-birthday-cake-b019-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B019 2 KG",
+   "name": "Boys Birthday Cake B019 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8704,7 +8667,7 @@
    "url": "https://katrina.ae/single/5768"
   },
   "boys-birthday-cake-b020-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B020 2 KG",
+   "name": "Boys Birthday Cake B020 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8714,7 +8677,7 @@
    "url": "https://katrina.ae/single/5769"
   },
   "boys-birthday-cake-b021-2-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B021 2.5 KG",
+   "name": "Boys Birthday Cake B021 2.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8724,7 +8687,7 @@
    "url": "https://katrina.ae/single/5770"
   },
   "boys-birthday-cake-b022-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B022 2 KG",
+   "name": "Boys Birthday Cake B022 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8734,7 +8697,7 @@
    "url": "https://katrina.ae/single/5771"
   },
   "boys-birthday-cake-b023-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B023 2 KG",
+   "name": "Boys Birthday Cake B023 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8744,7 +8707,7 @@
    "url": "https://katrina.ae/single/5773"
   },
   "boys-birthday-cake-b024-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B024 2 KG",
+   "name": "Boys Birthday Cake B024 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8754,7 +8717,7 @@
    "url": "https://katrina.ae/single/5774"
   },
   "boys-birthday-cake-b025-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B025 2 KG",
+   "name": "Boys Birthday Cake B025 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8764,7 +8727,7 @@
    "url": "https://katrina.ae/single/5775"
   },
   "boys-birthday-cake-b026-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B026 2 KG",
+   "name": "Boys Birthday Cake B026 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8774,7 +8737,7 @@
    "url": "https://katrina.ae/single/5778"
   },
   "boys-birthday-cake-b027-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B027 2 KG",
+   "name": "Boys Birthday Cake B027 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8784,7 +8747,7 @@
    "url": "https://katrina.ae/single/5779"
   },
   "boys-birthday-cake-b028-10-kg": {
-   "name": "BOYS BIRTHDAY CAKE B028 10 KG",
+   "name": "Boys Birthday Cake B028 10 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8794,7 +8757,7 @@
    "url": "https://katrina.ae/single/5783"
   },
   "boys-birthday-cake-b029-5-kg": {
-   "name": "BOYS BIRTHDAY CAKE B029 5 KG",
+   "name": "Boys Birthday Cake B029 5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8804,7 +8767,7 @@
    "url": "https://katrina.ae/single/5785"
   },
   "boys-birthday-cake-b030-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B030 2 KG",
+   "name": "Boys Birthday Cake B030 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8813,7 +8776,7 @@
    "url": "https://katrina.ae/single/6094"
   },
   "boys-birthday-cake-b031-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B031 2 KG",
+   "name": "Boys Birthday Cake B031 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8822,7 +8785,7 @@
    "url": "https://katrina.ae/single/6235"
   },
   "boys-birthday-cake-b032-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B032 2 KG",
+   "name": "Boys Birthday Cake B032 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8831,7 +8794,7 @@
    "url": "https://katrina.ae/single/6242"
   },
   "boys-birthday-cake-b033-2-kg": {
-   "name": "BOYS BIRTHDAY CAKE B033 2 KG",
+   "name": "Boys Birthday Cake B033 2 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8840,7 +8803,7 @@
    "url": "https://katrina.ae/single/6243"
   },
   "design-cake-120": {
-   "name": "DESIGN CAKE 120",
+   "name": "Design Cake 120",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8849,7 +8812,7 @@
    "url": "https://katrina.ae/single/5059"
   },
   "design-cake-14": {
-   "name": "DESIGN CAKE 14",
+   "name": "Design Cake 14",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8858,7 +8821,7 @@
    "url": "https://katrina.ae/single/2680"
   },
   "design-cake-32": {
-   "name": "DESIGN CAKE 32",
+   "name": "Design Cake 32",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8867,7 +8830,7 @@
    "url": "https://katrina.ae/single/2747"
   },
   "design-cake-52": {
-   "name": "DESIGN CAKE 52",
+   "name": "Design Cake 52",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8876,7 +8839,7 @@
    "url": "https://katrina.ae/single/2839"
   },
   "design-cake-63": {
-   "name": "DESIGN CAKE 63",
+   "name": "Design Cake 63",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8885,7 +8848,7 @@
    "url": "https://katrina.ae/single/2862"
   },
   "design-cake-73": {
-   "name": "DESIGN CAKE 73",
+   "name": "Design Cake 73",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8894,7 +8857,7 @@
    "url": "https://katrina.ae/single/2907"
   },
   "design-cake-81": {
-   "name": "DESIGN CAKE 81",
+   "name": "Design Cake 81",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8903,7 +8866,7 @@
    "url": "https://katrina.ae/single/2915"
   },
   "design-cake-84": {
-   "name": "DESIGN CAKE 84",
+   "name": "Design Cake 84",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8912,7 +8875,7 @@
    "url": "https://katrina.ae/single/2918"
   },
   "design-cake-94": {
-   "name": "DESIGN CAKE 94",
+   "name": "Design Cake 94",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8921,7 +8884,7 @@
    "url": "https://katrina.ae/single/2968"
   },
   "design-cake-99": {
-   "name": "DESIGN CAKE 99",
+   "name": "Design Cake 99",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8930,7 +8893,7 @@
    "url": "https://katrina.ae/single/2988"
   },
   "football-birthday-cake-fb001-1-5-kg": {
-   "name": "FOOTBALL BIRTHDAY CAKE FB001 1.5 KG",
+   "name": "Football Birthday Cake Fb001 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8940,7 +8903,7 @@
    "url": "https://katrina.ae/single/5600"
   },
   "football-birthday-cake-fb002-1-5-kg": {
-   "name": "FOOTBALL BIRTHDAY CAKE FB002 1.5 KG",
+   "name": "Football Birthday Cake Fb002 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8950,7 +8913,7 @@
    "url": "https://katrina.ae/single/5601"
   },
   "football-birthday-cake-fb003-1-5-kg": {
-   "name": "FOOTBALL BIRTHDAY CAKE FB003 1.5 KG",
+   "name": "Football Birthday Cake Fb003 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8960,7 +8923,7 @@
    "url": "https://katrina.ae/single/5602"
   },
   "space-theme-birthday-cake-st001-1-5-kg-w": {
-   "name": "SPACE THEME BIRTHDAY CAKE ST001 1.5 KG WITH TOYS",
+   "name": "Space Theme Birthday Cake St001 1.5 Kg with Toys",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8970,7 +8933,7 @@
    "url": "https://katrina.ae/single/5603"
   },
   "space-theme-birthday-cake-st002-1-5-kg": {
-   "name": "SPACE THEME BIRTHDAY CAKE ST002 1.5 KG",
+   "name": "Space Theme Birthday Cake St002 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8980,7 +8943,7 @@
    "url": "https://katrina.ae/single/5605"
   },
   "space-theme-birthday-cake-st003-1-5-kg": {
-   "name": "SPACE THEME BIRTHDAY CAKE ST003 1.5 KG",
+   "name": "Space Theme Birthday Cake St003 1.5 Kg",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8990,7 +8953,7 @@
    "url": "https://katrina.ae/single/5606"
   },
   "design-cake-04": {
-   "name": "DESIGN CAKE 04",
+   "name": "Design Cake 04",
    "themes": [
     "Cakes for Boys"
    ],
@@ -8999,7 +8962,7 @@
    "url": "https://katrina.ae/single/2128"
   },
   "design-cake-10": {
-   "name": "DESIGN CAKE 10",
+   "name": "Design Cake 10",
    "themes": [
     "Cakes for Boys"
    ],
@@ -9008,7 +8971,7 @@
    "url": "https://katrina.ae/single/2630"
   },
   "design-cake-104": {
-   "name": "DESIGN CAKE 104",
+   "name": "Design Cake 104",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9017,7 +8980,7 @@
    "url": "https://katrina.ae/single/2993"
   },
   "design-cake-122": {
-   "name": "DESIGN CAKE 122",
+   "name": "Design Cake 122",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9026,7 +8989,7 @@
    "url": "https://katrina.ae/single/5064"
   },
   "design-cake-20": {
-   "name": "DESIGN CAKE 20",
+   "name": "Design Cake 20",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9035,7 +8998,7 @@
    "url": "https://katrina.ae/single/2686"
   },
   "design-cake-29": {
-   "name": "DESIGN CAKE 29",
+   "name": "Design Cake 29",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9044,7 +9007,7 @@
    "url": "https://katrina.ae/single/2742"
   },
   "flowers-birthday-cake-f001-with-one-toy": {
-   "name": "FLOWERS BIRTHDAY CAKE F001 WITH ONE TOY 1.5 KG",
+   "name": "Flowers Birthday Cake F001 with One Toy 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9054,7 +9017,7 @@
    "url": "https://katrina.ae/single/4976"
   },
   "flowers-birthday-cake-f002-by-cream-1-5": {
-   "name": "FLOWERS BIRTHDAY CAKE F002 BY CREAM 1.5 KG",
+   "name": "Flowers Birthday Cake F002 By Cream 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9064,7 +9027,7 @@
    "url": "https://katrina.ae/single/4977"
   },
   "flowers-birthday-cake-f003-1-5-kg": {
-   "name": "FLOWERS BIRTHDAY CAKE F003 1.5 KG",
+   "name": "Flowers Birthday Cake F003 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9074,7 +9037,7 @@
    "url": "https://katrina.ae/single/4978"
   },
   "flowers-birthday-cake-f004-1-5-kg": {
-   "name": "FLOWERS BIRTHDAY CAKE F004 1.5 KG",
+   "name": "Flowers Birthday Cake F004 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9084,7 +9047,7 @@
    "url": "https://katrina.ae/single/5594"
   },
   "flowers-birthday-cake-f005-1-5-kg": {
-   "name": "FLOWERS BIRTHDAY CAKE F005 1.5 KG",
+   "name": "Flowers Birthday Cake F005 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9094,7 +9057,7 @@
    "url": "https://katrina.ae/single/5595"
   },
   "flowers-birthday-cake-f006-1-5-kg": {
-   "name": "FLOWERS BIRTHDAY CAKE F006 1.5 KG",
+   "name": "Flowers Birthday Cake F006 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9104,7 +9067,7 @@
    "url": "https://katrina.ae/single/5596"
   },
   "flowers-birthday-cake-f007-1-5-kg": {
-   "name": "FLOWERS BIRTHDAY CAKE F007 1.5 KG",
+   "name": "Flowers Birthday Cake F007 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9114,7 +9077,7 @@
    "url": "https://katrina.ae/single/5597"
   },
   "flowers-birthday-cake-f008-1-5-kg": {
-   "name": "FLOWERS BIRTHDAY CAKE F008 1.5 KG",
+   "name": "Flowers Birthday Cake F008 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9124,7 +9087,7 @@
    "url": "https://katrina.ae/single/5598"
   },
   "flowers-birthday-cake-f009-1-5-kg": {
-   "name": "FLOWERS BIRTHDAY CAKE F009 1.5 KG",
+   "name": "Flowers Birthday Cake F009 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9134,7 +9097,7 @@
    "url": "https://katrina.ae/single/5599"
   },
   "frozen-birthday-cake-fz001-1-5-kg-with-t": {
-   "name": "FROZEN BIRTHDAY CAKE FZ001 1.5 KG WITH TOYS",
+   "name": "Frozen Birthday Cake Fz001 1.5 Kg with Toys",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9144,7 +9107,7 @@
    "url": "https://katrina.ae/single/5613"
   },
   "frozen-birthday-cake-fz002-1-5-kg": {
-   "name": "FROZEN BIRTHDAY CAKE FZ002 1.5 KG",
+   "name": "Frozen Birthday Cake Fz002 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9154,7 +9117,7 @@
    "url": "https://katrina.ae/single/5615"
   },
   "frozen-birthday-cake-fz003-1-5-kg-by-cre": {
-   "name": "FROZEN BIRTHDAY CAKE FZ003 1.5 KG BY CREAM WITH PHOTO",
+   "name": "Frozen Birthday Cake Fz003 1.5 Kg By Cream with Photo",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9164,7 +9127,7 @@
    "url": "https://katrina.ae/single/5616"
   },
   "girls-birthday-cake-g001-1-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G001 1.5 KG",
+   "name": "Girls Birthday Cake G001 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9174,7 +9137,7 @@
    "url": "https://katrina.ae/single/4970"
   },
   "girls-birthday-cake-g003-1-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G003 1.5 KG",
+   "name": "Girls Birthday Cake G003 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9184,7 +9147,7 @@
    "url": "https://katrina.ae/single/4972"
   },
   "girls-birthday-cake-g004-1-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G004 1.5 KG",
+   "name": "Girls Birthday Cake G004 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9194,7 +9157,7 @@
    "url": "https://katrina.ae/single/5591"
   },
   "girls-birthday-cake-g005-1-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G005 1.5 KG",
+   "name": "Girls Birthday Cake G005 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9204,7 +9167,7 @@
    "url": "https://katrina.ae/single/5592"
   },
   "girls-birthday-cake-g006-1-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G006 1.5 KG",
+   "name": "Girls Birthday Cake G006 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9214,7 +9177,7 @@
    "url": "https://katrina.ae/single/5593"
   },
   "girls-birthday-cake-g007-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G007 2 KG",
+   "name": "Girls Birthday Cake G007 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9224,7 +9187,7 @@
    "url": "https://katrina.ae/single/5705"
   },
   "girls-birthday-cake-g008-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G008 2 KG",
+   "name": "Girls Birthday Cake G008 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9234,7 +9197,7 @@
    "url": "https://katrina.ae/single/5706"
   },
   "girls-birthday-cake-g009-2-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G009 2.5 KG",
+   "name": "Girls Birthday Cake G009 2.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9244,7 +9207,7 @@
    "url": "https://katrina.ae/single/5707"
   },
   "girls-birthday-cake-g010-3-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G010 3 KG",
+   "name": "Girls Birthday Cake G010 3 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9254,7 +9217,7 @@
    "url": "https://katrina.ae/single/5708"
   },
   "girls-birthday-cake-g011-3-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G011 3 KG",
+   "name": "Girls Birthday Cake G011 3 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9264,7 +9227,7 @@
    "url": "https://katrina.ae/single/5709"
   },
   "girls-birthday-cake-g012-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G012 4 KG",
+   "name": "Girls Birthday Cake G012 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9274,7 +9237,7 @@
    "url": "https://katrina.ae/single/5710"
   },
   "girls-birthday-cake-g013-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G013 4 KG",
+   "name": "Girls Birthday Cake G013 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9284,7 +9247,7 @@
    "url": "https://katrina.ae/single/5711"
   },
   "girls-birthday-cake-g014-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G014 4 KG",
+   "name": "Girls Birthday Cake G014 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9294,7 +9257,7 @@
    "url": "https://katrina.ae/single/5712"
   },
   "girls-birthday-cake-g015-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G015 4 KG",
+   "name": "Girls Birthday Cake G015 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9304,7 +9267,7 @@
    "url": "https://katrina.ae/single/5713"
   },
   "girls-birthday-cake-g016-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G016 2 KG",
+   "name": "Girls Birthday Cake G016 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9314,7 +9277,7 @@
    "url": "https://katrina.ae/single/5714"
   },
   "girls-birthday-cake-g017-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G017 2 KG",
+   "name": "Girls Birthday Cake G017 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9324,7 +9287,7 @@
    "url": "https://katrina.ae/single/5715"
   },
   "girls-birthday-cake-g018-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G018 2 KG",
+   "name": "Girls Birthday Cake G018 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9334,7 +9297,7 @@
    "url": "https://katrina.ae/single/5716"
   },
   "girls-birthday-cake-g019-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G019 2 KG",
+   "name": "Girls Birthday Cake G019 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9344,7 +9307,7 @@
    "url": "https://katrina.ae/single/5721"
   },
   "girls-birthday-cake-g020-3-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G020 3 KG",
+   "name": "Girls Birthday Cake G020 3 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9354,7 +9317,7 @@
    "url": "https://katrina.ae/single/5722"
   },
   "girls-birthday-cake-g021-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G021 4 KG",
+   "name": "Girls Birthday Cake G021 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9364,7 +9327,7 @@
    "url": "https://katrina.ae/single/5723"
   },
   "girls-birthday-cake-g022-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G022 4 KG",
+   "name": "Girls Birthday Cake G022 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9374,7 +9337,7 @@
    "url": "https://katrina.ae/single/5724"
   },
   "girls-birthday-cake-g023-10-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G023 10.5 KG",
+   "name": "Girls Birthday Cake G023 10.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9384,7 +9347,7 @@
    "url": "https://katrina.ae/single/5725"
   },
   "girls-birthday-cake-g024-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G024 4 KG",
+   "name": "Girls Birthday Cake G024 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9394,7 +9357,7 @@
    "url": "https://katrina.ae/single/5726"
   },
   "girls-birthday-cake-g025-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G025 2 KG",
+   "name": "Girls Birthday Cake G025 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9404,7 +9367,7 @@
    "url": "https://katrina.ae/single/5727"
   },
   "girls-birthday-cake-g026-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G026 2 KG",
+   "name": "Girls Birthday Cake G026 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9414,7 +9377,7 @@
    "url": "https://katrina.ae/single/5728"
   },
   "girls-birthday-cake-g027-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G027 2 KG",
+   "name": "Girls Birthday Cake G027 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9424,7 +9387,7 @@
    "url": "https://katrina.ae/single/5729"
   },
   "girls-birthday-cake-g028-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G028 2 KG",
+   "name": "Girls Birthday Cake G028 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9434,7 +9397,7 @@
    "url": "https://katrina.ae/single/5730"
   },
   "girls-birthday-cake-g029-2-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G029 2.5 KG",
+   "name": "Girls Birthday Cake G029 2.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9444,7 +9407,7 @@
    "url": "https://katrina.ae/single/5731"
   },
   "girls-birthday-cake-g030-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G030 2 KG",
+   "name": "Girls Birthday Cake G030 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9454,7 +9417,7 @@
    "url": "https://katrina.ae/single/5732"
   },
   "girls-birthday-cake-g031-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G031 2 KG",
+   "name": "Girls Birthday Cake G031 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9464,7 +9427,7 @@
    "url": "https://katrina.ae/single/5733"
   },
   "girls-birthday-cake-g033-2-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G033 2.5 KG",
+   "name": "Girls Birthday Cake G033 2.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9474,7 +9437,7 @@
    "url": "https://katrina.ae/single/5735"
   },
   "girls-birthday-cake-g034-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G034 4 KG",
+   "name": "Girls Birthday Cake G034 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9484,7 +9447,7 @@
    "url": "https://katrina.ae/single/5736"
   },
   "girls-birthday-cake-g035-4-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G035 4 KG",
+   "name": "Girls Birthday Cake G035 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9494,7 +9457,7 @@
    "url": "https://katrina.ae/single/5746"
   },
   "girls-birthday-cake-g036-2-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G036 2.5 KG",
+   "name": "Girls Birthday Cake G036 2.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9504,7 +9467,7 @@
    "url": "https://katrina.ae/single/5748"
   },
   "girls-birthday-cake-g037-10-5-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G037 10.5 KG",
+   "name": "Girls Birthday Cake G037 10.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9514,7 +9477,7 @@
    "url": "https://katrina.ae/single/5749"
   },
   "girls-birthday-cake-g038-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G038 2 KG",
+   "name": "Girls Birthday Cake G038 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9524,7 +9487,7 @@
    "url": "https://katrina.ae/single/6102"
   },
   "girls-birthday-cake-g039-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G039 2 KG",
+   "name": "Girls Birthday Cake G039 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9533,7 +9496,7 @@
    "url": "https://katrina.ae/single/6106"
   },
   "girls-birthday-cake-g040-2-kg": {
-   "name": "GIRLS BIRTHDAY CAKE G040 2 KG",
+   "name": "Girls Birthday Cake G040 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9542,7 +9505,7 @@
    "url": "https://katrina.ae/single/6107"
   },
   "hello-kitty-birthday-cake-hk001-1-5-kg": {
-   "name": "HELLO KITTY BIRTHDAY CAKE HK001 1.5 KG",
+   "name": "Hello Kitty Birthday Cake Hk001 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9552,7 +9515,7 @@
    "url": "https://katrina.ae/single/5620"
   },
   "hello-kitty-birthday-cake-hk002-1-1-5-kg": {
-   "name": "HELLO KITTY BIRTHDAY CAKE HK002/1 1.5 KG WITH TOY",
+   "name": "Hello Kitty Birthday Cake Hk002/1 1.5 Kg with Toy",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9562,7 +9525,7 @@
    "url": "https://katrina.ae/single/5622"
   },
   "hello-kitty-birthday-cake-hk003-1-5-kg": {
-   "name": "HELLO KITTY BIRTHDAY CAKE HK003 1.5 KG",
+   "name": "Hello Kitty Birthday Cake Hk003 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9572,7 +9535,7 @@
    "url": "https://katrina.ae/single/5623"
   },
   "lol-birthday-cake-l001-1-5-kg": {
-   "name": "LOL BIRTHDAY CAKE L001 1.5 KG",
+   "name": "Lol Birthday Cake L001 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9582,7 +9545,7 @@
    "url": "https://katrina.ae/single/5617"
   },
   "lol-birthday-cake-l002-1-5-kg-by-cream": {
-   "name": "LOL BIRTHDAY CAKE L002 1.5 KG BY CREAM",
+   "name": "Lol Birthday Cake L002 1.5 Kg By Cream",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9592,7 +9555,7 @@
    "url": "https://katrina.ae/single/5618"
   },
   "lol-birthday-cake-l003-1-5-kg": {
-   "name": "LOL BIRTHDAY CAKE L003 1.5 KG",
+   "name": "Lol Birthday Cake L003 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9602,7 +9565,7 @@
    "url": "https://katrina.ae/single/5619"
   },
   "mickey-minni-mouse-birthday-cake-mm001-1": {
-   "name": "MICKEY & MINNI MOUSE BIRTHDAY CAKE MM001 1.5 KG",
+   "name": "Mickey & Minni Mouse Birthday Cake Mm001 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9612,7 +9575,7 @@
    "url": "https://katrina.ae/single/5624"
   },
   "mickey-minni-mouse-birthday-cake-mm003-1": {
-   "name": "MICKEY & MINNI MOUSE BIRTHDAY CAKE MM003 1.5 KG",
+   "name": "Mickey & Minni Mouse Birthday Cake Mm003 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9622,7 +9585,7 @@
    "url": "https://katrina.ae/single/5626"
   },
   "unicorn-birthday-cake-u001-with-one-toy": {
-   "name": "UNICORN BIRTHDAY CAKE U001 WITH ONE TOY 1.5 KG",
+   "name": "Unicorn Birthday Cake U001 with One Toy 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9632,7 +9595,7 @@
    "url": "https://katrina.ae/single/4973"
   },
   "unicorn-birthday-cake-u002-by-cream-1-5": {
-   "name": "UNICORN BIRTHDAY CAKE U002 BY CREAM 1.5 KG",
+   "name": "Unicorn Birthday Cake U002 By Cream 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9642,7 +9605,7 @@
    "url": "https://katrina.ae/single/4974"
   },
   "unicorn-birthday-cake-u003-1-5-kg": {
-   "name": "UNICORN BIRTHDAY CAKE U003 1.5 KG",
+   "name": "Unicorn Birthday Cake U003 1.5 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9652,7 +9615,7 @@
    "url": "https://katrina.ae/single/4975"
   },
   "unicorn-birthday-cake-u004-2-kg": {
-   "name": "UNICORN BIRTHDAY CAKE U004 2 KG",
+   "name": "Unicorn Birthday Cake U004 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9662,7 +9625,7 @@
    "url": "https://katrina.ae/single/5717"
   },
   "unicorn-birthday-cake-u005-2-kg": {
-   "name": "UNICORN BIRTHDAY CAKE U005 2 KG",
+   "name": "Unicorn Birthday Cake U005 2 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9672,7 +9635,7 @@
    "url": "https://katrina.ae/single/5718"
   },
   "unicorn-birthday-cake-u006-4-kg": {
-   "name": "UNICORN BIRTHDAY CAKE U006 4 KG",
+   "name": "Unicorn Birthday Cake U006 4 Kg",
    "themes": [
     "Cakes for Girls"
    ],
@@ -9682,7 +9645,7 @@
    "url": "https://katrina.ae/single/5719"
   },
   "design-cake-101": {
-   "name": "DESIGN CAKE 101",
+   "name": "Design Cake 101",
    "themes": [
     "Cakes for Men"
    ],
@@ -9691,7 +9654,7 @@
    "url": "https://katrina.ae/single/2990"
   },
   "design-cake-41": {
-   "name": "DESIGN CAKE 41",
+   "name": "Design Cake 41",
    "themes": [
     "Cakes for Men"
    ],
@@ -9700,7 +9663,7 @@
    "url": "https://katrina.ae/single/2749"
   },
   "design-cake-71": {
-   "name": "DESIGN CAKE 71",
+   "name": "Design Cake 71",
    "themes": [
     "Cakes for Men"
    ],
@@ -9709,7 +9672,7 @@
    "url": "https://katrina.ae/single/2905"
   },
   "design-cake-83": {
-   "name": "DESIGN CAKE 83",
+   "name": "Design Cake 83",
    "themes": [
     "Cakes for Men"
    ],
@@ -9718,7 +9681,7 @@
    "url": "https://katrina.ae/single/2917"
   },
   "design-cake-86": {
-   "name": "DESIGN CAKE 86",
+   "name": "Design Cake 86",
    "themes": [
     "Cakes for Men"
    ],
@@ -9727,7 +9690,7 @@
    "url": "https://katrina.ae/single/2920"
   },
   "man-s-cake-mc001-4-kg": {
-   "name": "MAN'S CAKE MC001 4 KG",
+   "name": "Man's Cake Mc001 4 Kg",
    "themes": [
     "Cakes for Men"
    ],
@@ -9737,7 +9700,7 @@
    "url": "https://katrina.ae/single/5756"
   },
   "man-s-cake-mc002-2-kg": {
-   "name": "MAN'S CAKE MC002 2 KG",
+   "name": "Man's Cake Mc002 2 Kg",
    "themes": [
     "Cakes for Men"
    ],
@@ -9747,7 +9710,7 @@
    "url": "https://katrina.ae/single/5772"
   },
   "man-s-cake-mc003-2-kg": {
-   "name": "MAN'S CAKE MC003 2 KG",
+   "name": "Man's Cake Mc003 2 Kg",
    "themes": [
     "Cakes for Men"
    ],
@@ -9757,7 +9720,7 @@
    "url": "https://katrina.ae/single/5776"
   },
   "man-s-cake-mc004-2-kg": {
-   "name": "MAN'S CAKE MC004 2 KG",
+   "name": "Man's Cake Mc004 2 Kg",
    "themes": [
     "Cakes for Men"
    ],
@@ -9767,7 +9730,7 @@
    "url": "https://katrina.ae/single/5777"
   },
   "man-s-cake-mc005-2-kg": {
-   "name": "MAN'S CAKE MC005 2 KG",
+   "name": "Man's Cake Mc005 2 Kg",
    "themes": [
     "Cakes for Men"
    ],
@@ -9777,7 +9740,7 @@
    "url": "https://katrina.ae/single/5780"
   },
   "man-s-cake-mc006-2-kg": {
-   "name": "MAN'S CAKE MC006 2 KG",
+   "name": "Man's Cake Mc006 2 Kg",
    "themes": [
     "Cakes for Men"
    ],
@@ -9787,7 +9750,7 @@
    "url": "https://katrina.ae/single/5782"
   },
   "man-s-cake-mc007-2-kg": {
-   "name": "MAN'S CAKE MC007 2 KG",
+   "name": "Man's Cake Mc007 2 Kg",
    "themes": [
     "Cakes for Men"
    ],
@@ -9796,7 +9759,7 @@
    "url": "https://katrina.ae/single/6100"
   },
   "man-s-cake-mc008-2-kg": {
-   "name": "MAN'S CAKE MC008 2 KG",
+   "name": "Man's Cake Mc008 2 Kg",
    "themes": [
     "Cakes for Men"
    ],
@@ -9805,7 +9768,7 @@
    "url": "https://katrina.ae/single/6241"
   },
   "design-cake-23": {
-   "name": "DESIGN CAKE 23",
+   "name": "Design Cake 23",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9814,7 +9777,7 @@
    "url": "https://katrina.ae/single/2736"
   },
   "design-cake-42": {
-   "name": "DESIGN CAKE 42",
+   "name": "Design Cake 42",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9823,7 +9786,7 @@
    "url": "https://katrina.ae/single/2750"
   },
   "design-cake-51": {
-   "name": "DESIGN CAKE 51",
+   "name": "Design Cake 51",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9832,7 +9795,7 @@
    "url": "https://katrina.ae/single/2838"
   },
   "design-cake-61": {
-   "name": "DESIGN CAKE 61",
+   "name": "Design Cake 61",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9841,7 +9804,7 @@
    "url": "https://katrina.ae/single/2856"
   },
   "design-cake-74": {
-   "name": "DESIGN CAKE 74",
+   "name": "Design Cake 74",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9850,7 +9813,7 @@
    "url": "https://katrina.ae/single/2908"
   },
   "design-cake-82": {
-   "name": "DESIGN CAKE 82",
+   "name": "Design Cake 82",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9859,7 +9822,7 @@
    "url": "https://katrina.ae/single/2916"
   },
   "lady-s-birthday-cake-l001-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L001 2 KG",
+   "name": "Lady's Birthday Cake L001 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9869,7 +9832,7 @@
    "url": "https://katrina.ae/single/5696"
   },
   "lady-s-birthday-cake-l002-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L002 2 KG",
+   "name": "Lady's Birthday Cake L002 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9879,7 +9842,7 @@
    "url": "https://katrina.ae/single/5697"
   },
   "lady-s-birthday-cake-l003-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L003 2 KG",
+   "name": "Lady's Birthday Cake L003 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9889,7 +9852,7 @@
    "url": "https://katrina.ae/single/5698"
   },
   "lady-s-birthday-cake-l004-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L004 2 KG",
+   "name": "Lady's Birthday Cake L004 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9899,7 +9862,7 @@
    "url": "https://katrina.ae/single/5699"
   },
   "lady-s-birthday-cake-l005-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L005 2 KG",
+   "name": "Lady's Birthday Cake L005 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9909,7 +9872,7 @@
    "url": "https://katrina.ae/single/5700"
   },
   "lady-s-birthday-cake-l006-4-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L006 4 KG",
+   "name": "Lady's Birthday Cake L006 4 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9919,7 +9882,7 @@
    "url": "https://katrina.ae/single/5701"
   },
   "lady-s-birthday-cake-l008-4-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L008 4 KG",
+   "name": "Lady's Birthday Cake L008 4 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9929,7 +9892,7 @@
    "url": "https://katrina.ae/single/5702"
   },
   "lady-s-birthday-cake-l009-4-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L009 4 KG",
+   "name": "Lady's Birthday Cake L009 4 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9939,7 +9902,7 @@
    "url": "https://katrina.ae/single/5703"
   },
   "lady-s-birthday-cake-l011-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L011 2 KG",
+   "name": "Lady's Birthday Cake L011 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9949,7 +9912,7 @@
    "url": "https://katrina.ae/single/5737"
   },
   "lady-s-birthday-cake-l012-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L012 2 KG",
+   "name": "Lady's Birthday Cake L012 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9959,7 +9922,7 @@
    "url": "https://katrina.ae/single/5738"
   },
   "lady-s-birthday-cake-l013-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L013 2 KG",
+   "name": "Lady's Birthday Cake L013 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9969,7 +9932,7 @@
    "url": "https://katrina.ae/single/5739"
   },
   "lady-s-birthday-cake-l014-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L014 2 KG",
+   "name": "Lady's Birthday Cake L014 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9979,7 +9942,7 @@
    "url": "https://katrina.ae/single/5740"
   },
   "lady-s-birthday-cake-l015-4-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L015 4 KG",
+   "name": "Lady's Birthday Cake L015 4 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9989,7 +9952,7 @@
    "url": "https://katrina.ae/single/5741"
   },
   "lady-s-birthday-cake-l016-4-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L016 4 KG",
+   "name": "Lady's Birthday Cake L016 4 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -9999,7 +9962,7 @@
    "url": "https://katrina.ae/single/5743"
   },
   "lady-s-birthday-cake-l017-4-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L017 4 KG",
+   "name": "Lady's Birthday Cake L017 4 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10009,7 +9972,7 @@
    "url": "https://katrina.ae/single/5744"
   },
   "lady-s-birthday-cake-l018-4-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L018 4 KG",
+   "name": "Lady's Birthday Cake L018 4 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10019,7 +9982,7 @@
    "url": "https://katrina.ae/single/5745"
   },
   "lady-s-birthday-cake-l019-4-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L019 4 KG",
+   "name": "Lady's Birthday Cake L019 4 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10029,7 +9992,7 @@
    "url": "https://katrina.ae/single/5747"
   },
   "lady-s-birthday-cake-l020-5-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L020 5 KG",
+   "name": "Lady's Birthday Cake L020 5 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10039,7 +10002,7 @@
    "url": "https://katrina.ae/single/5750"
   },
   "lady-s-birthday-cake-l021-2-5-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L021 2.5 KG",
+   "name": "Lady's Birthday Cake L021 2.5 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10049,7 +10012,7 @@
    "url": "https://katrina.ae/single/5751"
   },
   "lady-s-birthday-cake-l022-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L022 2 KG",
+   "name": "Lady's Birthday Cake L022 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10059,7 +10022,7 @@
    "url": "https://katrina.ae/single/6095"
   },
   "lady-s-birthday-cake-l0223-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L0223 2 KG",
+   "name": "Lady's Birthday Cake L0223 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10068,7 +10031,7 @@
    "url": "https://katrina.ae/single/6096"
   },
   "lady-s-birthday-cake-l0224-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L0224 2 KG",
+   "name": "Lady's Birthday Cake L0224 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10077,7 +10040,7 @@
    "url": "https://katrina.ae/single/6237"
   },
   "lady-s-birthday-cake-l0226-2-kg": {
-   "name": "LADY'S BIRTHDAY CAKE L0226 2 KG",
+   "name": "Lady's Birthday Cake L0226 2 Kg",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10086,7 +10049,7 @@
    "url": "https://katrina.ae/single/6240"
   },
   "design-cake-03": {
-   "name": "DESIGN CAKE 03",
+   "name": "Design Cake 03",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10095,7 +10058,7 @@
    "url": "https://katrina.ae/single/2127"
   },
   "design-cake-12": {
-   "name": "DESIGN CAKE 12",
+   "name": "Design Cake 12",
    "themes": [
     "Cakes for Ladies"
    ],
@@ -10104,7 +10067,7 @@
    "url": "https://katrina.ae/single/2301"
   },
   "baby-shower-cake-bsw001-1-5-kg": {
-   "name": "BABY SHOWER CAKE BSW001 1.5 KG",
+   "name": "Baby Shower Cake Bsw001 1.5 Kg",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10113,7 +10076,7 @@
    "url": "https://katrina.ae/single/5610"
   },
   "baby-shower-cake-bsw002-1-5-kg": {
-   "name": "BABY SHOWER CAKE BSW002 1.5 KG",
+   "name": "Baby Shower Cake Bsw002 1.5 Kg",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10122,7 +10085,7 @@
    "url": "https://katrina.ae/single/5611"
   },
   "baby-shower-cake-bsw003-by-cream-1-5-kg": {
-   "name": "BABY SHOWER CAKE BSW003 BY CREAM 1.5 KG",
+   "name": "Baby Shower Cake Bsw003 By Cream 1.5 Kg",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10131,7 +10094,7 @@
    "url": "https://katrina.ae/single/5612"
   },
   "baby-shower-cake-bsw004": {
-   "name": "BABY SHOWER CAKE BSW004",
+   "name": "Baby Shower Cake Bsw004",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10140,7 +10103,7 @@
    "url": "https://katrina.ae/single/6075"
   },
   "baby-shower-cake-bsw005": {
-   "name": "BABY SHOWER CAKE BSW005",
+   "name": "Baby Shower Cake Bsw005",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10149,7 +10112,7 @@
    "url": "https://katrina.ae/single/6077"
   },
   "baby-shower-cake-bsw006": {
-   "name": "BABY SHOWER CAKE BSW006",
+   "name": "Baby Shower Cake Bsw006",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10158,7 +10121,7 @@
    "url": "https://katrina.ae/single/6078"
   },
   "baby-shower-cake-bsw007": {
-   "name": "BABY SHOWER CAKE BSW007",
+   "name": "Baby Shower Cake Bsw007",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10167,7 +10130,7 @@
    "url": "https://katrina.ae/single/6079"
   },
   "baby-shower-cake-bsw008": {
-   "name": "BABY SHOWER CAKE BSW008",
+   "name": "Baby Shower Cake Bsw008",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10176,7 +10139,7 @@
    "url": "https://katrina.ae/single/6080"
   },
   "baby-shower-cake-bsw009": {
-   "name": "BABY SHOWER CAKE BSW009",
+   "name": "Baby Shower Cake Bsw009",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10185,7 +10148,7 @@
    "url": "https://katrina.ae/single/6081"
   },
   "baby-shower-cake-bsw010": {
-   "name": "BABY SHOWER CAKE BSW010",
+   "name": "Baby Shower Cake Bsw010",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10194,7 +10157,7 @@
    "url": "https://katrina.ae/single/6082"
   },
   "baby-shower-cake-bsw011": {
-   "name": "BABY SHOWER CAKE BSW011",
+   "name": "Baby Shower Cake Bsw011",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10203,7 +10166,7 @@
    "url": "https://katrina.ae/single/6083"
   },
   "baby-shower-cake-bsw012": {
-   "name": "BABY SHOWER CAKE BSW012",
+   "name": "Baby Shower Cake Bsw012",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10212,7 +10175,7 @@
    "url": "https://katrina.ae/single/6084"
   },
   "baby-shower-cake-bsw013-2-kg": {
-   "name": "BABY SHOWER CAKE BSW013 2 KG",
+   "name": "Baby Shower Cake Bsw013 2 Kg",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10222,7 +10185,7 @@
    "url": "https://katrina.ae/single/6098"
   },
   "design-cake-07": {
-   "name": "DESIGN CAKE 07",
+   "name": "Design Cake 07",
    "themes": [
     "Baby Shower Cakes"
    ],
@@ -10231,7 +10194,7 @@
    "url": "https://katrina.ae/single/2298"
   },
   "design-cake-116": {
-   "name": "DESIGN CAKE 116",
+   "name": "Design Cake 116",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10240,7 +10203,7 @@
    "url": "https://katrina.ae/single/3565"
   },
   "design-cake-33-education": {
-   "name": "DESIGN CAKE 33 EDUCATION",
+   "name": "Design Cake 33 Education",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10249,7 +10212,7 @@
    "url": "https://katrina.ae/single/2631"
   },
   "graduation-cake-gc001": {
-   "name": "GRADUATION CAKE GC001",
+   "name": "Graduation Cake Gc001",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10258,7 +10221,7 @@
    "url": "https://katrina.ae/single/6035"
   },
   "graduation-cake-gc002": {
-   "name": "GRADUATION CAKE GC002",
+   "name": "Graduation Cake Gc002",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10267,7 +10230,7 @@
    "url": "https://katrina.ae/single/6036"
   },
   "graduation-cake-gc003": {
-   "name": "GRADUATION CAKE GC003",
+   "name": "Graduation Cake Gc003",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10276,7 +10239,7 @@
    "url": "https://katrina.ae/single/6037"
   },
   "graduation-cake-gc004": {
-   "name": "GRADUATION CAKE GC004",
+   "name": "Graduation Cake Gc004",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10285,7 +10248,7 @@
    "url": "https://katrina.ae/single/6038"
   },
   "graduation-cake-gc005": {
-   "name": "GRADUATION CAKE GC005",
+   "name": "Graduation Cake Gc005",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10294,7 +10257,7 @@
    "url": "https://katrina.ae/single/6039"
   },
   "graduation-cake-gc006": {
-   "name": "GRADUATION CAKE GC006",
+   "name": "Graduation Cake Gc006",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10303,7 +10266,7 @@
    "url": "https://katrina.ae/single/6040"
   },
   "graduation-cake-gc007": {
-   "name": "GRADUATION CAKE GC007",
+   "name": "Graduation Cake Gc007",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10312,7 +10275,7 @@
    "url": "https://katrina.ae/single/6041"
   },
   "graduation-cake-gc008": {
-   "name": "GRADUATION CAKE GC008",
+   "name": "Graduation Cake Gc008",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10321,7 +10284,7 @@
    "url": "https://katrina.ae/single/6042"
   },
   "graduation-cake-gc009": {
-   "name": "GRADUATION CAKE GC009",
+   "name": "Graduation Cake Gc009",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10330,7 +10293,7 @@
    "url": "https://katrina.ae/single/6043"
   },
   "graduation-cake-gc010": {
-   "name": "GRADUATION CAKE GC010",
+   "name": "Graduation Cake Gc010",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10339,7 +10302,7 @@
    "url": "https://katrina.ae/single/6044"
   },
   "graduation-cake-gc011": {
-   "name": "GRADUATION CAKE GC011",
+   "name": "Graduation Cake Gc011",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10348,7 +10311,7 @@
    "url": "https://katrina.ae/single/6045"
   },
   "graduation-cake-gc012": {
-   "name": "GRADUATION CAKE GC012",
+   "name": "Graduation Cake Gc012",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10357,7 +10320,7 @@
    "url": "https://katrina.ae/single/6046"
   },
   "graduation-cake-gc013": {
-   "name": "GRADUATION CAKE GC013",
+   "name": "Graduation Cake Gc013",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10366,7 +10329,7 @@
    "url": "https://katrina.ae/single/6047"
   },
   "graduation-cake-gc014": {
-   "name": "GRADUATION CAKE GC014",
+   "name": "Graduation Cake Gc014",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10375,7 +10338,7 @@
    "url": "https://katrina.ae/single/6048"
   },
   "graduation-cake-gc015": {
-   "name": "GRADUATION CAKE GC015",
+   "name": "Graduation Cake Gc015",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10384,7 +10347,7 @@
    "url": "https://katrina.ae/single/6049"
   },
   "graduation-cake-gc016": {
-   "name": "GRADUATION CAKE GC016",
+   "name": "Graduation Cake Gc016",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10393,7 +10356,7 @@
    "url": "https://katrina.ae/single/6050"
   },
   "graduation-cake-gc017": {
-   "name": "GRADUATION CAKE GC017",
+   "name": "Graduation Cake Gc017",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10402,7 +10365,7 @@
    "url": "https://katrina.ae/single/6051"
   },
   "graduation-cake-gc018": {
-   "name": "GRADUATION CAKE GC018",
+   "name": "Graduation Cake Gc018",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10411,7 +10374,7 @@
    "url": "https://katrina.ae/single/6052"
   },
   "graduation-cake-gc019": {
-   "name": "GRADUATION CAKE GC019",
+   "name": "Graduation Cake Gc019",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10420,7 +10383,7 @@
    "url": "https://katrina.ae/single/6053"
   },
   "graduation-cake-gc020": {
-   "name": "GRADUATION CAKE GC020",
+   "name": "Graduation Cake Gc020",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10429,7 +10392,7 @@
    "url": "https://katrina.ae/single/6054"
   },
   "graduation-cake-gc021": {
-   "name": "GRADUATION CAKE GC021",
+   "name": "Graduation Cake Gc021",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10438,7 +10401,7 @@
    "url": "https://katrina.ae/single/6055"
   },
   "graduation-cake-gc022": {
-   "name": "GRADUATION CAKE GC022",
+   "name": "Graduation Cake Gc022",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10447,7 +10410,7 @@
    "url": "https://katrina.ae/single/6056"
   },
   "graduation-cake-gc023": {
-   "name": "GRADUATION CAKE GC023",
+   "name": "Graduation Cake Gc023",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10456,7 +10419,7 @@
    "url": "https://katrina.ae/single/6057"
   },
   "graduation-cake-gc024": {
-   "name": "GRADUATION CAKE GC024",
+   "name": "Graduation Cake Gc024",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10465,7 +10428,7 @@
    "url": "https://katrina.ae/single/6058"
   },
   "graduation-cake-gc025": {
-   "name": "GRADUATION CAKE GC025",
+   "name": "Graduation Cake Gc025",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10474,7 +10437,7 @@
    "url": "https://katrina.ae/single/6059"
   },
   "graduation-cake-gc026": {
-   "name": "GRADUATION CAKE GC026",
+   "name": "Graduation Cake Gc026",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10483,7 +10446,7 @@
    "url": "https://katrina.ae/single/6060"
   },
   "graduation-cake-gc027": {
-   "name": "GRADUATION CAKE GC027",
+   "name": "Graduation Cake Gc027",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10492,7 +10455,7 @@
    "url": "https://katrina.ae/single/6061"
   },
   "graduation-cake-gc028": {
-   "name": "GRADUATION CAKE GC028",
+   "name": "Graduation Cake Gc028",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10501,7 +10464,7 @@
    "url": "https://katrina.ae/single/6062"
   },
   "graduation-cake-gc029": {
-   "name": "GRADUATION CAKE GC029",
+   "name": "Graduation Cake Gc029",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10510,7 +10473,7 @@
    "url": "https://katrina.ae/single/6063"
   },
   "graduation-cake-gc030": {
-   "name": "GRADUATION CAKE GC030",
+   "name": "Graduation Cake Gc030",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10519,7 +10482,7 @@
    "url": "https://katrina.ae/single/6064"
   },
   "graduation-cake-gc031": {
-   "name": "GRADUATION CAKE GC031",
+   "name": "Graduation Cake Gc031",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10528,7 +10491,7 @@
    "url": "https://katrina.ae/single/6065"
   },
   "graduation-cake-gc033": {
-   "name": "GRADUATION CAKE GC033",
+   "name": "Graduation Cake Gc033",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10537,7 +10500,7 @@
    "url": "https://katrina.ae/single/6067"
   },
   "graduation-cake-gc034": {
-   "name": "GRADUATION CAKE GC034",
+   "name": "Graduation Cake Gc034",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10546,7 +10509,7 @@
    "url": "https://katrina.ae/single/6069"
   },
   "graduation-cake-gc035": {
-   "name": "GRADUATION CAKE GC035",
+   "name": "Graduation Cake Gc035",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10555,7 +10518,7 @@
    "url": "https://katrina.ae/single/6071"
   },
   "graduation-cake-gc036": {
-   "name": "GRADUATION CAKE GC036",
+   "name": "Graduation Cake Gc036",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10564,7 +10527,7 @@
    "url": "https://katrina.ae/single/6072"
   },
   "graduation-cake-gc037": {
-   "name": "GRADUATION CAKE GC037",
+   "name": "Graduation Cake Gc037",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10573,7 +10536,7 @@
    "url": "https://katrina.ae/single/6073"
   },
   "graduation-cake-gc038": {
-   "name": "GRADUATION CAKE GC038",
+   "name": "Graduation Cake Gc038",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10582,7 +10545,7 @@
    "url": "https://katrina.ae/single/6099"
   },
   "graduation-cake-gc039-2-kg": {
-   "name": "GRADUATION CAKE GC039 2 KG",
+   "name": "Graduation Cake Gc039 2 Kg",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10591,7 +10554,7 @@
    "url": "https://katrina.ae/single/6103"
   },
   "graduation-cake-gc041-2-kg": {
-   "name": "GRADUATION CAKE GC041 2 KG",
+   "name": "Graduation Cake Gc041 2 Kg",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10600,7 +10563,7 @@
    "url": "https://katrina.ae/single/6105"
   },
   "graduation-cake-gc042-2-kg": {
-   "name": "GRADUATION CAKE GC042 2 KG",
+   "name": "Graduation Cake Gc042 2 Kg",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10609,7 +10572,7 @@
    "url": "https://katrina.ae/single/6233"
   },
   "graduation-cake-gc043-4-kg": {
-   "name": "GRADUATION CAKE GC043 4 KG",
+   "name": "Graduation Cake Gc043 4 Kg",
    "themes": [
     "Graduation Cakes"
    ],
@@ -10618,511 +10581,511 @@
    "url": "https://katrina.ae/single/6234"
   },
   "baby-shark-birthday-cake-bs-002-1-5-kg": {
-   "name": "BABY SHARK BIRTHDAY CAKE BS 002 1.5 KG",
+   "name": "Baby Shark Birthday Cake Bs 002 1.5 Kg",
    "themes": [],
    "price_1_5kg": 275.63,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/5608"
   },
   "design-cake-05": {
-   "name": "DESIGN CAKE 05",
+   "name": "Design Cake 05",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2134"
   },
   "design-cake-06": {
-   "name": "DESIGN CAKE 06",
+   "name": "Design Cake 06",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2135"
   },
   "design-cake-08": {
-   "name": "DESIGN CAKE 08",
+   "name": "Design Cake 08",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2137"
   },
   "design-cake-102": {
-   "name": "DESIGN CAKE 102",
+   "name": "Design Cake 102",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2991"
   },
   "design-cake-103": {
-   "name": "DESIGN CAKE 103",
+   "name": "Design Cake 103",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2992"
   },
   "design-cake-105": {
-   "name": "DESIGN CAKE 105",
+   "name": "Design Cake 105",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2994"
   },
   "design-cake-108": {
-   "name": "DESIGN CAKE 108",
+   "name": "Design Cake 108",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2997"
   },
   "design-cake-109": {
-   "name": "DESIGN CAKE 109",
+   "name": "Design Cake 109",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2998"
   },
   "design-cake-113": {
-   "name": "DESIGN CAKE 113",
+   "name": "Design Cake 113",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/3562"
   },
   "design-cake-114": {
-   "name": "DESIGN CAKE 114",
+   "name": "Design Cake 114",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/3563"
   },
   "design-cake-115": {
-   "name": "DESIGN CAKE 115",
+   "name": "Design Cake 115",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/3564"
   },
   "design-cake-117": {
-   "name": "DESIGN CAKE 117",
+   "name": "Design Cake 117",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/4003"
   },
   "design-cake-118": {
-   "name": "DESIGN CAKE 118",
+   "name": "Design Cake 118",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/4033"
   },
   "design-cake-13": {
-   "name": "DESIGN CAKE 13",
+   "name": "Design Cake 13",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2627"
   },
   "design-cake-16": {
-   "name": "DESIGN CAKE 16",
+   "name": "Design Cake 16",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2682"
   },
   "design-cake-17": {
-   "name": "DESIGN CAKE 17",
+   "name": "Design Cake 17",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2683"
   },
   "design-cake-18": {
-   "name": "DESIGN CAKE 18",
+   "name": "Design Cake 18",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2684"
   },
   "design-cake-19": {
-   "name": "DESIGN CAKE 19",
+   "name": "Design Cake 19",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2685"
   },
   "design-cake-21": {
-   "name": "DESIGN CAKE 21",
+   "name": "Design Cake 21",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2687"
   },
   "design-cake-22": {
-   "name": "DESIGN CAKE 22",
+   "name": "Design Cake 22",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2735"
   },
   "design-cake-25": {
-   "name": "DESIGN CAKE 25",
+   "name": "Design Cake 25",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2738"
   },
   "design-cake-26": {
-   "name": "DESIGN CAKE 26",
+   "name": "Design Cake 26",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2739"
   },
   "design-cake-27": {
-   "name": "DESIGN CAKE 27",
+   "name": "Design Cake 27",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2740"
   },
   "design-cake-28": {
-   "name": "DESIGN CAKE 28",
+   "name": "Design Cake 28",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2741"
   },
   "design-cake-30": {
-   "name": "DESIGN CAKE 30",
+   "name": "Design Cake 30",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2743"
   },
   "design-cake-31": {
-   "name": "DESIGN CAKE 31",
+   "name": "Design Cake 31",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2744"
   },
   "design-cake-32-2": {
-   "name": "DESIGN CAKE 32",
+   "name": "Design Cake 32",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2746"
   },
   "design-cake-34-mario": {
-   "name": "DESIGN CAKE 34 MARIO",
+   "name": "Design Cake 34 Mario",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2634"
   },
   "design-cake-35-military": {
-   "name": "DESIGN CAKE 35 MILITARY",
+   "name": "Design Cake 35 Military",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2632"
   },
   "design-cake-36-minion": {
-   "name": "DESIGN CAKE 36 MINION",
+   "name": "Design Cake 36 Minion",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2628"
   },
   "design-cake-37-princess-moana": {
-   "name": "DESIGN CAKE 37 PRINCESS MOANA",
+   "name": "Design Cake 37 Princess Moana",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2299"
   },
   "design-cake-38-soccer-ball": {
-   "name": "DESIGN CAKE 38 SOCCER BALL",
+   "name": "Design Cake 38 Soccer Ball",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2125"
   },
   "design-cake-39-spiderman": {
-   "name": "DESIGN CAKE 39 SPIDERMAN",
+   "name": "Design Cake 39 Spiderman",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2626"
   },
   "design-cake-40-berry-chocolate": {
-   "name": "DESIGN CAKE 40 BERRY CHOCOLATE",
+   "name": "Design Cake 40 Berry Chocolate",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2633"
   },
   "design-cake-43": {
-   "name": "DESIGN CAKE 43",
+   "name": "Design Cake 43",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2751"
   },
   "design-cake-45": {
-   "name": "DESIGN CAKE 45",
+   "name": "Design Cake 45",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2753"
   },
   "design-cake-46-halloween": {
-   "name": "DESIGN CAKE 46 HALLOWEEN",
+   "name": "Design Cake 46 Halloween",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2830"
   },
   "design-cake-47-halloween": {
-   "name": "DESIGN CAKE 47 HALLOWEEN",
+   "name": "Design Cake 47 Halloween",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2831"
   },
   "design-cake-48-halloween": {
-   "name": "DESIGN CAKE 48 HALLOWEEN",
+   "name": "Design Cake 48 Halloween",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2832"
   },
   "design-cake-49": {
-   "name": "DESIGN CAKE 49",
+   "name": "Design Cake 49",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2836"
   },
   "design-cake-50": {
-   "name": "DESIGN CAKE 50",
+   "name": "Design Cake 50",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2837"
   },
   "design-cake-53-halloween": {
-   "name": "DESIGN CAKE 53 HALLOWEEN",
+   "name": "Design Cake 53 Halloween",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2842"
   },
   "design-cake-54-halloween": {
-   "name": "DESIGN CAKE 54 HALLOWEEN",
+   "name": "Design Cake 54 Halloween",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2844"
   },
   "design-cake-55": {
-   "name": "DESIGN CAKE 55",
+   "name": "Design Cake 55",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2845"
   },
   "design-cake-56": {
-   "name": "DESIGN CAKE 56",
+   "name": "Design Cake 56",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2846"
   },
   "design-cake-57": {
-   "name": "DESIGN CAKE 57",
+   "name": "Design Cake 57",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2847"
   },
   "design-cake-58": {
-   "name": "DESIGN CAKE 58",
+   "name": "Design Cake 58",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2848"
   },
   "design-cake-59": {
-   "name": "DESIGN CAKE 59",
+   "name": "Design Cake 59",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2849"
   },
   "design-cake-60": {
-   "name": "DESIGN CAKE 60",
+   "name": "Design Cake 60",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2855"
   },
   "design-cake-62": {
-   "name": "DESIGN CAKE 62",
+   "name": "Design Cake 62",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2857"
   },
   "design-cake-64": {
-   "name": "DESIGN CAKE 64",
+   "name": "Design Cake 64",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2863"
   },
   "design-cake-65": {
-   "name": "DESIGN CAKE 65",
+   "name": "Design Cake 65",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2864"
   },
   "design-cake-66": {
-   "name": "DESIGN CAKE 66",
+   "name": "Design Cake 66",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2865"
   },
   "design-cake-67": {
-   "name": "DESIGN CAKE 67",
+   "name": "Design Cake 67",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2866"
   },
   "design-cake-68": {
-   "name": "DESIGN CAKE 68",
+   "name": "Design Cake 68",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2867"
   },
   "design-cake-69": {
-   "name": "DESIGN CAKE 69",
+   "name": "Design Cake 69",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2868"
   },
   "design-cake-70": {
-   "name": "DESIGN CAKE 70",
+   "name": "Design Cake 70",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2869"
   },
   "design-cake-72": {
-   "name": "DESIGN CAKE 72",
+   "name": "Design Cake 72",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2906"
   },
   "design-cake-76": {
-   "name": "DESIGN CAKE 76",
+   "name": "Design Cake 76",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2910"
   },
   "design-cake-79": {
-   "name": "DESIGN CAKE 79",
+   "name": "Design Cake 79",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2913"
   },
   "design-cake-80": {
-   "name": "DESIGN CAKE 80",
+   "name": "Design Cake 80",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2914"
   },
   "design-cake-85": {
-   "name": "DESIGN CAKE 85",
+   "name": "Design Cake 85",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2919"
   },
   "design-cake-88": {
-   "name": "DESIGN CAKE 88",
+   "name": "Design Cake 88",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2962"
   },
   "design-cake-89": {
-   "name": "DESIGN CAKE 89",
+   "name": "Design Cake 89",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2963"
   },
   "design-cake-90": {
-   "name": "DESIGN CAKE 90",
+   "name": "Design Cake 90",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2964"
   },
   "design-cake-91": {
-   "name": "DESIGN CAKE 91",
+   "name": "Design Cake 91",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2965"
   },
   "design-cake-92": {
-   "name": "DESIGN CAKE 92",
+   "name": "Design Cake 92",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2966"
   },
   "design-cake-93": {
-   "name": "DESIGN CAKE 93",
+   "name": "Design Cake 93",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2967"
   },
   "design-cake-95": {
-   "name": "DESIGN CAKE 95",
+   "name": "Design Cake 95",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2969"
   },
   "design-cake-97": {
-   "name": "DESIGN CAKE 97",
+   "name": "Design Cake 97",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2971"
   },
   "design-cake-98": {
-   "name": "DESIGN CAKE 98",
+   "name": "Design Cake 98",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2986"
   },
   "design-cake-fb001": {
-   "name": "DESIGN CAKE FB001",
+   "name": "Design Cake Fb001",
    "themes": [],
    "price_1_5kg": 275.63,
    "extra_per_half_kg": null,
@@ -11130,7 +11093,7 @@
    "url": "https://katrina.ae/single/5654"
   },
   "design-cake-fb002": {
-   "name": "DESIGN CAKE FB002",
+   "name": "Design Cake Fb002",
    "themes": [],
    "price_1_5kg": 275.63,
    "extra_per_half_kg": null,
@@ -11138,7 +11101,7 @@
    "url": "https://katrina.ae/single/5653"
   },
   "design-cake-fb003": {
-   "name": "DESIGN CAKE FB003",
+   "name": "Design Cake Fb003",
    "themes": [],
    "price_1_5kg": 236.25,
    "extra_per_half_kg": 78.75,
@@ -11146,7 +11109,7 @@
    "url": "https://katrina.ae/single/5652"
   },
   "design-cake-st001": {
-   "name": "DESIGN CAKE ST001",
+   "name": "Design Cake St001",
    "themes": [],
    "price_1_5kg": 307.13,
    "extra_per_half_kg": null,
@@ -11154,7 +11117,7 @@
    "url": "https://katrina.ae/single/5655"
   },
   "design-cake-st002": {
-   "name": "DESIGN CAKE ST002",
+   "name": "Design Cake St002",
    "themes": [],
    "price_1_5kg": 275.63,
    "extra_per_half_kg": null,
@@ -11162,7 +11125,7 @@
    "url": "https://katrina.ae/single/5656"
   },
   "design-cake-st003": {
-   "name": "DESIGN CAKE ST003",
+   "name": "Design Cake St003",
    "themes": [],
    "price_1_5kg": 307.13,
    "extra_per_half_kg": null,
@@ -11170,7 +11133,7 @@
    "url": "https://katrina.ae/single/5657"
   },
   "girls-birthday-cake-g002-with-one-toy-1": {
-   "name": "GIRLS BIRTHDAY CAKE G002 WITH ONE TOY 1.5 KG",
+   "name": "Girls Birthday Cake G002 with One Toy 1.5 Kg",
    "themes": [],
    "price_1_5kg": 307.13,
    "extra_per_half_kg": 102.4,
@@ -11178,7 +11141,7 @@
    "url": "https://katrina.ae/single/4971"
   },
   "spiderman-birthday-cake-s005-1-5-kg": {
-   "name": "SPIDERMAN BIRTHDAY CAKE S005 1.5 KG",
+   "name": "Spiderman Birthday Cake S005 1.5 Kg",
    "themes": [],
    "price_1_5kg": 275.63,
    "extra_per_half_kg": 91.88,
@@ -11186,7 +11149,7 @@
    "url": "https://katrina.ae/single/5577"
   },
   "design-cake-01": {
-   "name": "DESIGN CAKE 01",
+   "name": "Design Cake 01",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
@@ -11194,42 +11157,42 @@
    "url": "https://katrina.ae/single/2136"
   },
   "design-cake-02": {
-   "name": "DESIGN CAKE 02",
+   "name": "Design Cake 02",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2126"
   },
   "design-cake-11": {
-   "name": "DESIGN CAKE 11",
+   "name": "Design Cake 11",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2300"
   },
   "design-cake-78": {
-   "name": "DESIGN CAKE 78",
+   "name": "Design Cake 78",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2912"
   },
   "design-cake-100": {
-   "name": "DESIGN CAKE 100",
+   "name": "Design Cake 100",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2989"
   },
   "design-cake-110": {
-   "name": "DESIGN CAKE 110",
+   "name": "Design Cake 110",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,
    "url": "https://katrina.ae/single/2999"
   },
   "design-cake-111": {
-   "name": "DESIGN CAKE 111",
+   "name": "Design Cake 111",
    "themes": [],
    "price_1_5kg": null,
    "extra_per_half_kg": null,

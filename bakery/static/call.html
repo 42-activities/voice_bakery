@@ -26,6 +26,7 @@
   .errmsg { color:var(--err); }
   aside { display:flex; flex-direction:column; gap:12px; min-height:0; }
   .panel { background:var(--card); border:1px solid #e8dfd4; border-radius:10px; padding:12px; }
+  body:not(.debug) #tools { display:none; }
   #tools { flex:1; overflow-y:auto; font:12px/1.4 ui-monospace, Menlo, monospace; }
   #tools details { border-bottom:1px solid #f0e9e0; padding:4px 0; }
   #tools summary { cursor:pointer; }
@@ -71,6 +72,10 @@
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
+// Technical details (tool calls, voice engine) only with ?debug=1, so the call looks like a call.
+const DEBUG = new URLSearchParams(location.search).has("debug");
+if (DEBUG) document.body.classList.add("debug");
+const debugMsg = (text) => (DEBUG ? addMsg("sys", text) : console.info(text));
 const RECOG_LANG = { en: "en-US", ar: "ar-AE", hi: "hi-IN", ur: "ur-PK", ru: "ru-RU" };
 const TTS_LANG = { en: ["en-GB", "en-US", "en"], ar: ["ar-AE", "ar-SA", "ar"], hi: ["hi-IN", "hi"], ur: ["ur-PK", "ur-IN", "ur", "hi-IN"], ru: ["ru-RU", "ru"] };
 
@@ -119,7 +124,7 @@ async function fetchSpeech(text, lang, previous) {
       if (r.ok) return URL.createObjectURL(await r.blob());
       if (r.status === 429 || r.status === 404 || r.status === 503) {
         const reason = (await r.json().catch(() => ({}))).detail || r.status;
-        if (neuralVoice) { neuralVoice = false; addMsg("sys", `Natural voice unavailable (${reason}); using the browser voice for the rest of the call.`); }
+        if (neuralVoice) { neuralVoice = false; debugMsg(`Natural voice unavailable (${reason}); using the browser voice for the rest of the call.`); }
         return null;
       }
     } catch (e) { /* network hiccup: retry */ }
@@ -161,7 +166,7 @@ async function pumpSpeech() {
   if (gen === speechGen) {
     if (url) await playUrl(url);
     else {
-      if (neuralVoice) { neuralVoice = false; addMsg("sys", "Natural voice failed repeatedly; using the browser voice for the rest of the call."); }
+      if (neuralVoice) { neuralVoice = false; debugMsg("Natural voice failed repeatedly; using the browser voice for the rest of the call."); }
       await browserSay(item.text, item.lang);
     }
   } else if (url) URL.revokeObjectURL(url);
@@ -281,7 +286,7 @@ async function startCall() {
   $("start").disabled = true;
   if (!SR) { $("mic").disabled = true; setStatus("Speech recognition not available in this browser – type instead."); }
   updateMicUi();
-  addMsg("sys", neuralVoice ? "Voice: natural (ElevenLabs)" : "Voice: browser built-in");
+  debugMsg(neuralVoice ? "Voice: natural (ElevenLabs)" : "Voice: browser built-in");
   addMsg("agent", data.greeting);
   speak(data.greeting);
 }
