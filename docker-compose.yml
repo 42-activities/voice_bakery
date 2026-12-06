@@ -1,0 +1,16 @@
+services:
+  bakery:
+    build: .
+    image: voice-bakery:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "1"            # nginx sets X-Real-IP; used for rate limits
+      BAKERY_DB: /data/bakery.db
+    volumes:
+      - bakery-data:/data
+    ports:
+      - "127.0.0.1:8010:8000"     # only nginx on the host can reach it
+
+volumes:
+  bakery-data:

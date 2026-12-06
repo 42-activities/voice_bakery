@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakery orders – staff dashboard</title>
+<style>
+  :root { --bg:#faf7f2; --ink:#2b2118; --muted:#7a6c5d; --line:#e8dfd4; --accent:#b8692e; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0 10px 0 0; } h2 { font-size:15px; margin:22px 0 8px; }
+  select { font:inherit; padding:5px 8px; border:1px solid #d9cdbf; border-radius:6px; background:#fff; }
+  main { padding:4px 20px 40px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #f1ebe3; vertical-align:top; }
+  th { background:#f6efe6; font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+  td.items { max-width:380px; unicode-bidi:plaintext; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:#efe3d4; }
+  .tag.custom { background:#f6d9c4; } .tag.delivery { background:#dbe9f6; } .tag.pickup { background:#e1f1de; }
+  .muted { color:var(--muted); font-size:12px; }
+  #updated { margin-left:auto; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🥐 <span id="bakery">Bakery</span> — orders</h1>
+  <label>Branch <select id="branch"><option value="">All branches</option></select></label>
+  <label>Status <select id="status"><option value="">All statuses</option></select></label>
+  <span id="updated"></span>
+</header>
+<main>
+  <table>
+    <thead><tr><th>Order</th><th>When</th><th>Customer</th><th>Details</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody id="orders"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+  </table>
+  <h2>Callback requests</h2>
+  <table>
+    <thead><tr><th>#</th><th>Created</th><th>Customer</th><th>Branch</th><th>Reason</th><th>Status</th></tr></thead>
+    <tbody id="callbacks"></tbody>
+  </table>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let meta = { branches: {}, statuses: [] };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (iso) => iso ? iso.replace("T", " ").slice(0, 16) : "";
+
+function details(o) {
+  if (o.kind === "standard") return (o.items || []).map((i) => `${i.quantity} × ${esc(i.name)}`).join("<br>");
+  const s = (o.custom && o.custom.spec) || {}, q = (o.custom && o.custom.quote) || {};
+  const parts = s.product === "cake"
+    ? [`${q.weight_kg} kg ${esc(q.flavor)} cake`, q.tiers > 1 ? `${q.tiers} tiers` : "", s.filling && `filling: ${esc(s.filling)}`,
+       `design: ${esc(q.design_style)}`, s.design_notes && esc(s.design_notes), s.message_on_cake && `message: “${esc(s.message_on_cake)}”`,
+       s.eggless && "EGGLESS", s.sugar_free && "SUGAR-FREE"]
+    : [`${q.quantity} × ${esc(q.pie_size)} ${esc(q.pie_flavor)} pie`, s.lattice_top && "lattice top"];
+  return parts.filter(Boolean).join("<br>") + `<br><span class="muted">deposit due ${o.deposit_due} AED</span>`;
+}
+
+async function load() {
+  const qs = new URLSearchParams({ branch: $("branch").value, status: $("status").value });
+  const [orders, callbacks] = await Promise.all([fetch("/api/orders?" + qs).then((r) => r.json()), fetch("/api/callbacks").then((r) => r.json())]);
+  $("orders").innerHTML = orders.length ? orders.map((o) => `
+    <tr>
+      <td><b>${esc(o.code)}</b><br><span class="tag ${o.kind}">${o.kind}</span> <span class="tag ${o.fulfilment}">${o.fulfilment}</span><br><span class="muted">${esc(meta.branches[o.branch_id] || o.branch_id)}</span></td>
+      <td>${o.scheduled_for ? fmt(o.scheduled_for) : "<b>ASAP</b>"}<br><span class="muted">placed ${fmt(o.created_at)}</span></td>
+      <td>${esc(o.customer_name)}<br><span class="muted">${esc(o.phone)}</span>${o.address ? `<br><span class="muted">${esc(o.area)} – ${esc(o.address)}</span>` : ""}</td>
+      <td class="items">${details(o)}${o.notes ? `<br><i>${esc(o.notes)}</i>` : ""}</td>
+      <td>${o.total} AED<br><span class="muted">${esc(o.payment_method).replace(/_/g, " ")}</span></td>
+      <td><select data-code="${esc(o.code)}">${meta.statuses.map((s) => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    </tr>`).join("") : `<tr><td colspan="6" class="muted">No orders yet.</td></tr>`;
+  $("callbacks").innerHTML = callbacks.map((c) => `
+    <tr><td>${c.id}</td><td>${fmt(c.created_at)}</td><td>${esc(c.customer_name)}<br><span class="muted">${esc(c.phone)}</span></td>
+      <td>${esc(meta.branches[c.branch_id] || "")}</td><td>${esc(c.reason)}</td>
+      <td><select data-cb="${c.id}"><option ${c.status === "open" ? "selected" : ""}>open</option><option ${c.status === "done" ? "selected" : ""}>done</option></select></td></tr>`).join("")
+    || `<tr><td colspan="6" class="muted">None.</td></tr>`;
+  $("updated").textContent = "Updated " + new Date().toLocaleTimeString();
+}
+
+document.addEventListener("change", async (e) => {
+  const t = e.target;
+  if (t.dataset.code) await fetch("/api/orders/" + t.dataset.code, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: t.value }) });
+  else if (t.dataset.cb) await fetch("/api/callbacks/" + t.dataset.cb, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: t.value }) });
+  else return;
+  load();
+});
+$("branch").onchange = $("status").onchange = load;
+
+(async () => {
+  meta = await fetch("/api/meta").then((r) => r.json());
+  $("bakery").textContent = meta.bakery;
+  for (const [id, name] of Object.entries(meta.branches)) $("branch").add(new Option(name, id));
+  for (const s of meta.statuses) $("status").add(new Option(s, s));
+  load(); setInterval(load, 5000);
+})();
+</script>
+</body>
+</html>
