@@ -293,8 +293,15 @@ function onResult(e) {
   if (!liveBubble) liveBubble = addMsg("me", "");
   liveBubble.textContent = heard; liveBubble.scrollIntoView({ block: "end" });
   clearTimeout(commitTimer);
-  // end of the caller's turn: a short pause after final words, a longer one mid-phrase
-  commitTimer = setTimeout(commitUtterance, interim ? 1600 : 800);
+  // End of the caller's turn: a short pause after final words, a longer one mid-phrase or
+  // when the last word says more is coming ("small one or…", "and", "um").
+  commitTimer = setTimeout(commitUtterance, interim ? 1600 : (soundsUnfinished(heard) ? 2200 : 900));
+}
+const TRAILING = new Set(["or", "and", "but", "with", "the", "a", "an", "to", "for", "of", "um", "uh", "er", "erm", "so", "like", "maybe",
+  "и", "или", "а", "но", "с", "в", "на", "ну", "э", "это", "و", "أو", "او", "يعني", "مع", "और", "या", "के", "की", "का", "اور", "یا"]);
+function soundsUnfinished(text) {
+  const last = text.toLowerCase().replace(/[.,!?؟۔।…]+$/, "").split(/\s+/).pop() || "";
+  return TRAILING.has(last) || /[,…]$/.test(text.trim());
 }
 
 function commitUtterance() {
