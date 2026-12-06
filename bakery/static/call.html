@@ -13,11 +13,14 @@
   #demo { display:none; background:#fff4d6; border-bottom:1px solid #ecd9a0; padding:8px 20px; font-size:13px; }
   header a { color:var(--accent); margin-left:auto; }
   label { font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center; }
-  select, input[type=text] { font:inherit; padding:6px 8px; border:1px solid #d9cdbf; border-radius:6px; background:#fff; }
+  #settings { display:contents; }
+  #settingsBtn { display:none; }
+  select, input[type=text], input[type=password] { font:inherit; padding:6px 8px; border:1px solid #d9cdbf; border-radius:6px; background:#fff; }
   button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
   button.secondary { background:#fff; color:var(--accent); }
   button:disabled { opacity:.45; cursor:default; }
-  main { display:grid; grid-template-columns: minmax(0,1fr) 360px; gap:16px; padding:16px 20px; height:calc(100vh - 64px); }
+  body { height:100vh; height:100dvh; display:flex; flex-direction:column; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 360px; gap:16px; padding:16px 20px; flex:1 1 0; min-height:0; }
   #transcript { background:var(--card); border:1px solid #e8dfd4; border-radius:10px; padding:16px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
   .msg { max-width:78%; padding:9px 13px; border-radius:12px; white-space:pre-wrap; unicode-bidi:plaintext; }
   .agent { background:var(--agent); align-self:flex-start; }
@@ -36,12 +39,37 @@
   #mic.listening { background:#2e7d32; border-color:#2e7d32; }
   #status { font-size:12px; color:var(--muted); min-height:18px; }
   form { display:flex; gap:6px; } form input { flex:1; }
+
+  /* phones and narrow windows: one column, transcript first, controls stuck to the bottom */
+  @media (max-width: 800px) {
+    body { height:auto; }
+    header { padding:10px 12px; gap:8px; }
+    header h1 { flex:1 1 auto; margin:0; font-size:17px; }
+    #settingsBtn { display:inline-block; }
+    #settings { display:none; width:100%; flex-wrap:wrap; gap:8px; }
+    header.open #settings { display:flex; }
+    #settings label { flex:1 1 45%; }
+    #settings label:has(input[type=checkbox]) { flex-basis:100%; }
+    #settings input[type=text], #settings input[type=password], #settings select { width:100%; min-width:0; font-size:16px; }
+    #start, #hangup { flex:1 1 40%; }
+    header a { margin-left:0; width:100%; font-size:13px; }
+    button { min-height:44px; }
+    main { display:flex; flex-direction:column; height:calc(100dvh - 20px); padding:10px 12px; gap:10px; }
+    #transcript { flex:1 1 auto; min-height:45dvh; padding:12px; }
+    .msg { max-width:90%; }
+    aside { flex:0 0 auto; position:sticky; bottom:0; background:var(--bg); padding-bottom:env(safe-area-inset-bottom); }
+    #mic { padding:14px; }
+    form input { font-size:16px; min-width:0; }
+    #tools { max-height:30dvh; }
+  }
 </style>
 </head>
 <body>
 <div id="demo"></div>
 <header>
   <h1>📞 Call simulator</h1>
+  <button id="settingsBtn" class="secondary" type="button" aria-expanded="false" aria-controls="settings">⚙︎ Settings</button>
+  <div id="settings">
   <label>Language
     <select id="lang">
       <option value="en">English</option>
@@ -55,6 +83,7 @@
   <label>Caller ID <input id="callerId" type="text" value="050 123 4567" size="13"></label>
   <label title="Talk over the agent to interrupt it. Use headphones, or it will hear itself."><input id="bargeIn" type="checkbox"> Interrupt by speaking (headphones)</label>
   <label><input id="autoLang" type="checkbox" checked> Follow reply language</label>
+  </div>
   <button id="start">Start call</button>
   <button id="hangup" class="secondary" disabled>Hang up</button>
   <a href="/admin" target="_blank">Staff dashboard →</a>
@@ -362,6 +391,12 @@ async function sendTurn(text, echo = true) {
 }
 
 $("code").value = new URLSearchParams(location.search).get("code") || localStorage.getItem("accessCode") || "";
+function toggleSettings(open) {
+  const h = document.querySelector("header");
+  h.classList.toggle("open", open); $("settingsBtn").setAttribute("aria-expanded", String(h.classList.contains("open")));
+}
+$("settingsBtn").onclick = () => toggleSettings();
+if (!$("code").value) toggleSettings(true);  // first visit: the access code must be entered
 fetch("/api/public").then((r) => r.json()).then((p) => {
   document.title = p.bakery + " – voice agent demo";
   if (p.demo_notice) { $("demo").textContent = "⚠ " + p.demo_notice; $("demo").style.display = "block"; }
