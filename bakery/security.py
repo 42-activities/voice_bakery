@@ -108,5 +108,9 @@ class Budget:
             q.append((now, amount))
             return True
 
+    def refund(self, key: str, amount: int) -> None:
+        with self._lock:
+            self._events[key].append((time.time(), -amount))
+
 
 daily_tts_chars = Budget(TTS_DAILY_CHAR_BUDGET, 86400)

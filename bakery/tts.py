@@ -7,6 +7,7 @@ back to the browser's built-in voice.
 from __future__ import annotations
 
 import os
+import time
 from typing import Optional
 
 import httpx
@@ -29,7 +30,20 @@ def enabled() -> bool:
 
 
 class TTSError(Exception):
-    pass
+    def __init__(self, message: str, status: int = 0):
+        super().__init__(message)
+        self.status = status
+
+    @property
+    def quota(self) -> bool:  # out of characters or plan limits: retrying won't help
+        return self.status == 402 or "quota" in str(self).lower()
+
+    @property
+    def permanent(self) -> bool:  # bad key, voice not allowed, quota: retrying won't help
+        return self.quota or (400 <= self.status < 500 and self.status != 429)
+
+
+RETRY_DELAYS = (0.4, 1.0, 2.0)  # free plans allow ~2 concurrent requests; a 429 usually clears quickly
 
 
 def stream(text: str, lang: Optional[str] = None, previous_text: Optional[str] = None) -> httpx.Response:
@@ -51,9 +65,14 @@ def stream(text: str, lang: Optional[str] = None, previous_text: Optional[str] =
         headers={"xi-api-key": API_KEY, "accept": "audio/mpeg"},
         json=body,
     )
-    resp = _client.send(req, stream=True)
-    if resp.status_code != 200:
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        resp = _client.send(req, stream=True)
+        if resp.status_code == 200:
+            return resp
         detail = resp.read()[:300].decode("utf-8", "replace")
         resp.close()
-        raise TTSError(f"ElevenLabs {resp.status_code}: {detail}")
-    return resp
+        err = TTSError(f"ElevenLabs {resp.status_code}: {detail}", resp.status_code)
+        if err.permanent or attempt == len(RETRY_DELAYS):
+            raise err
+        time.sleep(RETRY_DELAYS[attempt])
+    raise err  # unreachable
