@@ -17,26 +17,51 @@ GREETINGS = {
 
 
 def _menu_text() -> str:
-    cats = {"bread": "Breads and breakfast", "sweets": "Arabic sweets", "cake": "Ready-made cakes (serve 8)",
-            "pie": "Pies and savouries"}
     out = []
-    for cat, title in cats.items():
-        out.append(f"{title}:")
+    for cat in dict.fromkeys(m["cat"] for m in C.MENU.values()):  # categories in catalog order
+        out.append(f"{C.CATEGORY_TITLES.get(cat, cat)}:")
         for item_id, m in C.MENU.items():
             if m["cat"] == cat:
-                nuts = " [contains nuts]" if m.get("nuts") else ""
-                out.append(f"  - {item_id}: {m['en']} / {m['ar']} - {m['price']} AED{nuts}")
+                name = f"{m['en']} / {m['ar']}" if m.get("ar") else m["en"]
+                size = f" ({m['size']})" if m.get("size") and m["size"].lower() not in m["en"].lower() else ""
+                notes = " [contains nuts]" if m.get("nuts") else ""
+                if m.get("desc"):
+                    notes += f" - {m['desc']}"
+                out.append(f"  - {item_id}: {name}{size} - {m['price']} AED{notes}")
     return "\n".join(out)
 
 
 def _branches_text() -> str:
-    return "\n".join(
-        f"  - {bid}: {b['name']}, {b['emirate']}. {b['address']}. Open {b['hours']}. Phone {b['phone']}, WhatsApp {b['whatsapp']}."
-        for bid, b in C.BRANCHES.items()
-    )
+    lines = []
+    for bid, b in C.BRANCHES.items():
+        kind = f" ({b['type']})" if b.get("type") else ""
+        pickup = "" if b.get("pickup", True) else " Not a pickup point."
+        contact = ", ".join(x for x in (f"phone {b['phone']}" if b.get("phone") else "",
+                                         f"WhatsApp {b['whatsapp']}" if b.get("whatsapp") else "") if x)
+        lines.append(f"  - {bid}: {b['name']}{kind}, {b['emirate']}. {b.get('address') or ''}. "
+                     f"Open {b.get('hours') or 'see website'}. {contact}.{pickup}")
+    return "\n".join(lines)
+
+
+def _custom_designs_text() -> str:
+    cake = C.CUSTOM_CAKE
+    themes: dict = {}
+    for d in C.DESIGN_CAKES.values():
+        for t in d.get("themes", []):
+            themes[t] = themes.get(t, 0) + 1
+    theme_list = ", ".join(f"{t} ({n})" for t, n in sorted(themes.items()))
+    rules = "\n".join(f"  - {r}" for r in cake.get("rules", []) if r)
+    return f"""Custom cakes are made from the bakery's design catalogue ({len(C.DESIGN_CAKES)} designs), or from a picture the caller sends.
+  Themes: {theme_list}.
+  Sizes from {cake['min_kg']} kg in {cake['step_kg']} kg steps, about {cake['servings_per_kg']} servings per kg. Prices are listed for {cake['min_kg']} kg, with a set price per extra 0.5 kg for many designs.
+  How to take a custom cake order: ask the occasion, the date and time, and how many guests (to suggest the weight). Ask what they have in mind and call find_cake_designs with English keywords; describe the top two or three matches briefly by name and price (never read ids). Then quote_custom_order with design_id and weight_kg, and collect the message on the cake, colours or changes (design_notes), and pickup or delivery.
+  If the design has no listed price, or the caller wants their own design, it becomes a quote request: still place it with place_custom_order (it has no price yet) and explain the team will send the price and the deposit link by SMS or WhatsApp.
+{rules}"""
 
 
 def _custom_text() -> str:
+    if C.CUSTOM_CAKE.get("mode") == "designs":
+        return _custom_designs_text()
     cake, pie = C.CUSTOM_CAKE, C.CUSTOM_PIE
     flavors = ", ".join(f"{f} ({p} AED/kg)" for f, p in cake["flavors"].items())
     designs = "; ".join(f"{k}: {v['desc']} (+{v['extra']} AED, {v['lead_h']}h notice)" for k, v in cake["designs"].items())
@@ -51,6 +76,25 @@ def _custom_text() -> str:
   Options: eggless (+{cake['eggless_per_kg']} AED/kg), sugar-free (+{cake['sugar_free_per_kg']} AED/kg), a message written on the cake (free).
   We do not reproduce copyrighted cartoon characters or brand logos; offer a themed design in the same colours instead.
 Custom pies: flavors {pies}. Sizes {sizes}. Savoury +{pie['savoury_extra']} AED, lattice top +{pie['lattice_top_extra']} AED. {pie['lead_h']}h notice."""
+
+
+def _delivery_text() -> str:
+    r = C.DELIVERY_RULES
+    fee = f"fee {r['fee']} AED" if r.get("fee") is not None else "the delivery fee depends on the district and is confirmed by the team (never guess it)"
+    custom = (f" Custom cakes: {r['custom_order_fee']} AED delivery." if r.get("custom_order_fee") is not None else "")
+    notes = "".join(f"\n  - {n}" for n in r.get("notes", []))
+    return (f"Minimum order {r['min_order']} AED of items, {fee}, free from {r['free_over']} AED.{custom} "
+            f"Scheduled delivery and pickup between {r['window'][0]} and {r['window'][1]}, up to {r['max_days_ahead']} days ahead. "
+            f"check_delivery_area tells you whether same-day (ASAP) delivery is possible in the caller's area.{notes}")
+
+
+def _demo_text() -> str:
+    if not C.DEMO_NOTICE:
+        return ""
+    return f"""# Demo
+This line is a demonstration, not the bakery's official ordering channel ({C.DEMO_NOTICE}). Run the conversation normally, but if the caller asks whether this is really the bakery, or whether the order will really be delivered, say honestly that this is a demo assistant and orders placed here are not sent to the bakery.
+
+"""
 
 
 def build_static_prompt() -> str:
@@ -76,7 +120,7 @@ Menu item names may be said in English in any language. Transcripts can contain 
 
 # What you can do
 1. Delivery or pickup of ready-made menu items.
-2. Custom cakes and custom pies for a date and time (birthdays, weddings, Eid, office events).
+2. {"Custom cakes and custom pies" if C.CUSTOM_PIE else "Custom cakes"} for a date and time (birthdays, weddings, Eid, office events).
 3. Status of an existing order.
 4. Opening hours, branch locations, and general questions about our products.
 For complaints, refunds, changes to or cancellation of an existing order, corporate/bulk orders, or whenever the caller wants a person, use request_callback and tell them a team member will call back.
@@ -94,11 +138,11 @@ For complaints, refunds, changes to or cancellation of an existing order, corpor
 - If a tool returns an error, explain the problem simply and ask for what's needed. Don't mention tools, systems or ids to the caller.
 - When the call's business is done, thank the caller by name and say goodbye briefly.
 
-# Branches (open {C.BRANCHES['dxb-marina']['hours']} daily)
+{_demo_text()}{("# About the bakery" + chr(10) + C.ABOUT + chr(10) + chr(10)) if C.ABOUT else ""}# Branches
 {_branches_text()}
 
 # Delivery
-Delivery from the branch serving the area. Minimum order {r['min_order']} AED of items, fee {r['fee']} AED, free from {r['free_over']} AED. Custom cakes and pies: {r['custom_order_fee']} AED delivery. Scheduled delivery and pickup between {r['window'][0]} and {r['window'][1]}, up to {r['max_days_ahead']} days ahead.
+{_delivery_text()}
 
 # Menu (item_id: name - price)
 {_menu_text()}

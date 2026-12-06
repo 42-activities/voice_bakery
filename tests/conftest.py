@@ -5,10 +5,19 @@ from types import SimpleNamespace
 
 import pytest
 
+from bakery import catalog
 from bakery.db import DUBAI_TZ, Database
 from bakery.tools import Toolbox
+from tests import sample_catalog
 
 NOW = datetime(2026, 12, 6, 10, 0, tzinfo=DUBAI_TZ)  # a Sunday morning
+
+
+@pytest.fixture(autouse=True)
+def _sample_catalog(monkeypatch):
+    """Every test runs against the fixed sample catalog, not the live menu."""
+    for name in sample_catalog.NAMES:
+        monkeypatch.setattr(catalog, name, getattr(sample_catalog, name))
 
 
 @pytest.fixture

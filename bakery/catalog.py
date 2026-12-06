@@ -10,6 +10,9 @@ import os
 
 BAKERY_NAME = os.environ.get("BAKERY_NAME", "Golden Crust Bakery")
 CURRENCY = "AED"
+# Shown on the call page and given to the agent. Set it whenever the page uses a real
+# business's name without being that business's official channel.
+DEMO_NOTICE = os.environ.get("BAKERY_DEMO_NOTICE", "")
 
 # --------------------------------------------------------------------------- branches
 BRANCHES = {
@@ -83,6 +86,9 @@ DELIVERY_RULES = {
 PAYMENT_METHODS = ["cash_on_delivery", "card_on_delivery", "payment_link"]
 
 # -------------------------------------------------------------------------------- menu
+CATEGORY_TITLES = {"bread": "Breads and breakfast", "sweets": "Arabic sweets",
+                   "cake": "Ready-made cakes (serve 8)", "pie": "Pies and savouries"}
+
 # price is per unit; unit says what one unit is.
 MENU = {
     # breads & breakfast
@@ -155,14 +161,48 @@ POLICIES = [
 ]
 
 
-def find_area(text: str) -> tuple[str, dict] | None:
-    """Match a caller-provided area name (English or Arabic) to a delivery area."""
+def find_area(text: str, emirate: str | None = None) -> tuple[str, dict] | None:
+    """Match a caller-provided area name (English or Arabic) to a delivery area.
+    `emirate` narrows the search where the same district name exists in several emirates."""
     t = " ".join(text.lower().replace(",", " ").split())
-    for key, info in DELIVERY_AREAS.items():
+    em = (emirate or "").lower().strip()
+    areas = [(k, v) for k, v in DELIVERY_AREAS.items() if not em or not v.get("emirate") or v["emirate"].lower() == em]
+    for key, info in areas:
         if t == key or t in info["aliases"]:
             return key, info
-    for key, info in DELIVERY_AREAS.items():  # looser: contained matches
+    for key, info in areas:  # looser: contained matches
         for name in [key, *info["aliases"]]:
             if (len(name) >= 4 and name in t) or (len(t) >= 4 and t in name):
                 return key, info
     return None
+
+
+# ------------------------------------------------------------- real catalog file
+# bakery/data/catalog.json (built by scripts/build_katrina_catalog.py) replaces the
+# sample data above. Set BAKERY_CATALOG=sample to use the sample instead.
+DESIGN_CAKES: dict = {}
+ABOUT = ""
+CENTRAL_BRANCH: str | None = None
+CATALOG_PATH = os.environ.get("BAKERY_CATALOG", os.path.join(os.path.dirname(__file__), "data", "catalog.json"))
+
+
+def _load_catalog(path: str) -> None:
+    import json
+    global BAKERY_NAME, DEMO_NOTICE, ABOUT, CATEGORY_TITLES, MENU, BRANCHES, CENTRAL_BRANCH, DELIVERY_AREAS
+    global DELIVERY_RULES, CUSTOM_CAKE, DESIGN_CAKES, CUSTOM_PIE, DEPOSIT_RATE, POLICIES
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    BAKERY_NAME = d["name"]  # the catalog decides whose bakery this is
+    DEMO_NOTICE = os.environ.get("BAKERY_DEMO_NOTICE") or d.get("demo_notice", "")
+    ABOUT = d.get("about") or ""
+    CATEGORY_TITLES, MENU = d["category_titles"], d["menu"]
+    BRANCHES, CENTRAL_BRANCH = d["branches"], d.get("central_branch")
+    DELIVERY_AREAS = d["delivery_areas"]
+    DELIVERY_RULES = {**d["delivery_rules"], "window": tuple(d["delivery_rules"]["window"])}
+    CUSTOM_CAKE, DESIGN_CAKES, CUSTOM_PIE = d["custom_cake"], d.get("design_cakes", {}), d.get("custom_pie", {})
+    DEPOSIT_RATE = CUSTOM_CAKE.get("deposit_rate", DEPOSIT_RATE)
+    POLICIES = d.get("policies", [])
+
+
+if CATALOG_PATH != "sample" and os.path.exists(CATALOG_PATH):
+    _load_catalog(CATALOG_PATH)
