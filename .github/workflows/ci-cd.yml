@@ -13,8 +13,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -42,6 +42,11 @@ jobs:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
         run: |
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::warning::Deploy secrets are not set yet, skipping deploy (see README, CI/CD)."
+            echo "SKIPPED=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
@@ -49,6 +54,7 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
               -o ConnectTimeout=20 "$DEPLOY_USER@$DEPLOY_HOST" deploy
       - name: Check the public site
+        if: env.SKIPPED != '1'
         run: |
           for i in $(seq 1 10); do
             curl -fsS https://bakery.naurzalinov.me/healthz && exit 0
