@@ -123,3 +123,8 @@ def test_speech_disabled_without_key(client):
     call = client.post("/api/calls", json={}, headers=CODE).json()
     assert call["voice"] == "browser"
     assert client.post(f"/api/calls/{call['call_id']}/speech", json={"text": "hi"}).status_code == 404
+
+
+def test_russian_call(client):
+    r = client.post("/api/calls", json={"language": "ru"}, headers=CODE)
+    assert r.json()["language"] == "ru" and "Чем могу помочь" in r.json()["greeting"]

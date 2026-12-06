@@ -19,7 +19,7 @@ OUTPUT_FORMAT = os.environ.get("ELEVENLABS_OUTPUT_FORMAT", "mp3_44100_64")
 BASE_URL = os.environ.get("ELEVENLABS_BASE_URL", "https://api.elevenlabs.io")
 
 MAX_CHARS_PER_REQUEST = 500
-LANG_CODES = {"en": "en", "ar": "ar", "hi": "hi", "ur": "ur"}  # ISO 639-1
+LANG_CODES = {"en": "en", "ar": "ar", "hi": "hi", "ur": "ur", "ru": "ru"}  # ISO 639-1
 
 _client = httpx.Client(timeout=httpx.Timeout(20.0, connect=5.0))
 
