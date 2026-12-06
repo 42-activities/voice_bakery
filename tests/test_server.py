@@ -114,7 +114,7 @@ def test_speech_limits_and_errors(client, fake_elevenlabs, monkeypatch):
     cid = client.post("/api/calls", json={}, headers=CODE).json()["call_id"]
     assert client.post("/api/calls/nope/speech", json={"text": "hi"}).status_code == 404
     assert client.post(f"/api/calls/{cid}/speech", json={"text": "x" * 600}).status_code == 413
-    assert client.post(f"/api/calls/{cid}/speech", json={"text": "FAIL"}).status_code == 502
+    assert client.post(f"/api/calls/{cid}/speech", json={"text": "FAIL"}).status_code == 503
     monkeypatch.setattr(sec, "TTS_CHARS_PER_CALL", 10)
     assert client.post(f"/api/calls/{cid}/speech", json={"text": "more than ten chars"}).status_code == 429
 
@@ -134,3 +134,31 @@ def test_public_info_and_demo_notice(client, monkeypatch):
     from bakery import catalog
     monkeypatch.setattr(catalog, "DEMO_NOTICE", "Demo, not affiliated")
     assert client.get("/api/public").json()["demo_notice"] == "Demo, not affiliated"
+
+
+def test_speech_retries_when_busy_and_reports_quota(client, monkeypatch):
+    import httpx
+    from bakery import tts
+    calls = {"n": 0}
+
+    def handler(request):
+        calls["n"] += 1
+        text = json.loads(request.content)["text"]
+        if text == "quota":
+            return httpx.Response(401, json={"detail": {"status": "quota_exceeded"}})
+        if calls["n"] < 3:  # concurrency limit twice, then fine
+            return httpx.Response(429, json={"detail": {"status": "too_many_concurrent_requests"}})
+        return httpx.Response(200, content=b"mp3")
+
+    monkeypatch.setattr(tts, "_client", httpx.Client(transport=httpx.MockTransport(handler)))
+    monkeypatch.setattr(tts, "API_KEY", "k"); monkeypatch.setattr(tts, "VOICE_ID", "v")
+    monkeypatch.setattr(tts, "RETRY_DELAYS", (0, 0, 0))
+    cid = client.post("/api/calls", json={"language": "en"}, headers=CODE).json()["call_id"]
+    r = client.post(f"/api/calls/{cid}/speech", json={"text": "hello"})
+    assert r.status_code == 200 and r.content == b"mp3" and calls["n"] == 3
+    calls["n"] = 10
+    r = client.post(f"/api/calls/{cid}/speech", json={"text": "quota"})
+    assert r.status_code == 429 and calls["n"] == 11  # no retry on quota
+    calls["n"] = 0
+    monkeypatch.setattr(tts, "RETRY_DELAYS", ())
+    assert client.post(f"/api/calls/{cid}/speech", json={"text": "busy"}).status_code == 502  # transient: page retries

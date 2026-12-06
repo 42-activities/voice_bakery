@@ -168,6 +168,12 @@ def speech(call_id: str, body: SpeakRequest):
         resp = tts.stream(text, body.lang, body.previous_text)
     except (tts.TTSError, tts.httpx.HTTPError) as e:
         logging.getLogger(__name__).warning("tts failed: %s", e)
+        session.tts_chars -= len(text)
+        sec.daily_tts_chars.refund("global", len(text))
+        if isinstance(e, tts.TTSError) and e.quota:
+            raise HTTPException(429, "voice quota exhausted")
+        if isinstance(e, tts.TTSError) and e.permanent:
+            raise HTTPException(503, "voice service rejected the request (check key and voice)")
         raise HTTPException(502, "voice service unavailable")
     return StreamingResponse(resp.iter_bytes(), media_type="audio/mpeg", background=BackgroundTask(resp.close))
 

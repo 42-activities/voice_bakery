@@ -107,11 +107,33 @@ function pickVoice(lang) {
 let neuralVoice = false, speechGen = 0, playing = false, currentAudio = null, lastSpoken = "";
 const speechQueue = [];
 
-function fetchSpeech(text, lang, previous) {
-  if (!neuralVoice || !callId) return Promise.resolve(null);
-  return fetch("/api/calls/" + callId + "/speech", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, lang, previous_text: previous || null }) })
-    .then((r) => (r.ok ? r.blob() : null)).then((b) => (b ? URL.createObjectURL(b) : null)).catch(() => null);
+// The voice must not change mid-call: requests are limited to the one playing next plus one
+// ahead (ElevenLabs free plans allow ~2 at a time), a failed one is retried, and if the
+// natural voice is really unavailable (quota, limit) the rest of the call uses the browser voice.
+async function fetchSpeech(text, lang, previous) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (!neuralVoice || !callId) return null;
+    try {
+      const r = await fetch("/api/calls/" + callId + "/speech", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, lang, previous_text: previous || null }) });
+      if (r.ok) return URL.createObjectURL(await r.blob());
+      if (r.status === 429 || r.status === 404 || r.status === 503) {
+        const reason = (await r.json().catch(() => ({}))).detail || r.status;
+        if (neuralVoice) { neuralVoice = false; addMsg("sys", `Natural voice unavailable (${reason}); using the browser voice for the rest of the call.`); }
+        return null;
+      }
+    } catch (e) { /* network hiccup: retry */ }
+    await new Promise((res) => setTimeout(res, 600 * (attempt + 1)));
+  }
+  console.warn("speech failed after retries:", text);
+  return null;
+}
+function loadSpeech(item) {
+  if (!item.audio) item.audio = fetchSpeech(item.text, item.lang, item.previous);
+  return item.audio;
+}
+function prefetch() {  // the item about to play, plus one ahead while nothing is playing
+  speechQueue.slice(0, playing ? 1 : 2).forEach(loadSpeech);
 }
 function playUrl(url) {
   return new Promise((resolve) => {
@@ -134,9 +156,14 @@ async function pumpSpeech() {
   const gen = speechGen, item = speechQueue.shift();
   if (!item) return;
   playing = true; updateMicUi();
+  loadSpeech(item); prefetch();
   const url = await item.audio;
   if (gen === speechGen) {
-    if (url) await playUrl(url); else await browserSay(item.text, item.lang);
+    if (url) await playUrl(url);
+    else {
+      if (neuralVoice) { neuralVoice = false; addMsg("sys", "Natural voice failed repeatedly; using the browser voice for the rest of the call."); }
+      await browserSay(item.text, item.lang);
+    }
   } else if (url) URL.revokeObjectURL(url);
   if (gen !== speechGen) return;  // stopped meanwhile; stopSpeaking reset the state
   playing = false; speaking--;
@@ -146,7 +173,8 @@ function speak(sentence) {
   sentence = sentence.trim();
   if (!sentence) return;
   const lang = detectLang(sentence);
-  speechQueue.push({ text: sentence, lang, audio: fetchSpeech(sentence, lang, lastSpoken) });
+  speechQueue.push({ text: sentence, lang, previous: lastSpoken, audio: null });
+  prefetch();
   lastSpoken = sentence;
   speaking++;
   if ($("autoLang").checked) recogLang = lang;
